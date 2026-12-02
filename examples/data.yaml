@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-01T23:14:56Z
+  pushed_at: 2026-12-02T11:16:56Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-02T11:16:53Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-01T23:14:54Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-11-28T11:10:25Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-11-27T23:11:30Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-11-27T11:12:05Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -213,6 +213,101 @@
 
     - New external dependencies → trait (port) in domain layer first
     - Implementations → adapters in
+- name: taskit
+  description: Config-driven cargo xtask runner with affected-crate detection, protocol-drift tracking, and CI pipeline orchestration
+  url: https://github.com/89jobrien/taskit
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-02T20:18:08Z
+  version: v0.10.0
+  stars: 1
+  downloads: 594
+  recent_commits:
+  - message: 'fix(taskit-types): derive package name from last dir component'
+    date: 2026-11-23T05:48:11Z
+  - message: 'fix(taskit): name surfaces under crates/ by crate, not by the ''crates'' dir'
+    date: 2026-11-20T04:07:03Z
+  - message: 'flow: promote release into main'
+    date: 2026-11-03T20:11:52Z
+  - message: 'flow: promote staging into release'
+    date: 2026-11-03T16:17:54Z
+  - message: 'flow: promote develop into staging'
+    date: 2026-11-03T08:51:24Z
+  - message: 'fix(ci): discard Cargo.lock drift from CI gate before promoting develop'
+    date: 2026-11-03T08:45:57Z
+  - message: 'feat(ci): automate develop -> staging -> release promotion with docs and publish'
+    date: 2026-11-03T08:37:12Z
+  - message: 'chore: ignore local mcpmem database files'
+    date: 2026-11-03T07:56:56Z
+  - message: 'feat(taskit-engine): add --features passthrough to check lint and test run'
+    date: 2026-11-03T07:50:21Z
+  - message: Merge branch 'develop'
+    date: 2026-11-01T05:59:10Z
+  readme: |-
+    # taskit
+
+    Config-driven CI pipeline runner with affected-crate detection, protocol-drift tracking,
+    and pipeline orchestration for Rust workspaces.
+
+    ## Install
+
+    ```bash
+    cargo install taskit
+    ```
+
+    ## Quick start
+
+    Run from the root of any Rust workspace:
+
+    ```bash
+    taskit check fmt    # format all crates
+    taskit check lint   # clippy on all crates
+    taskit test run     # nextest on all crates
+    taskit check ci     # full local CI pipeline
+    taskit check quick  # fast feedback: fmt-check + lint + test (affected crates, offline)
+    taskit changelog preview  # preview unreleased changelog entries
+    ```
+
+    Subcommands are grouped by category: `dev` (build/cleanup/setup), `check` (fmt/lint/CI
+    gates), `test` (nextest/coverage/proptest/fuzz/bench), `health` (baselines/metrics),
+    `protocol` (contract drift/TODO sync/dependency audit), `release` (version bumps/publish),
+    `flow` (git branching), and `self` (taskit installation/testing/tool checks), plus top-level
+    `dashboard`, `init`, and `changelog`. Run `taskit --help` or `taskit <category> --help` to
+    see each group.
+
+    Add `--dry-run` to any command to print the commands that would run without executing them.
+
+    ## Configuration
+
+    Create `taskit.toml` at the workspace root to customise behaviour. Every field is optional —
+    taskit works without any configuration by discovering crates via `cargo metadata`.
+
+    ```toml
+    [workspace]
+    # Ordered list of crates for affected-crate detection.
+    # 'dir' is the directory name relative to workspace root.
+    # 'pkg' is the Cargo package name (defaults to dir if omitted).
+    [[workspace.crates]]
+    dir = "my-common"
+
+    [[workspace.crates]]
+    dir = "my-api"
+
+    # If 'source' changes, 'dependents' are also treated as affected.
+    [[workspace.propagation]]
+    source = "my-common"
+    dependents = ["my-api", "my-cli"]
+
+    # Protocol-drift: files whose content hash is tracked in a lockfile.
+    # CI fails when any surface changes without updating the lock.
+    [[protocol.surfaces]]
+    name = "api-types"
+    path = "my-api/src/types.rs"
+
+    [[protocol.surfaces]]
+    name = "c
 - name: 89jobrien.github.io
   description: Personal site
   url: https://github.com/89jobrien/89jobrien.github.io
@@ -567,7 +662,7 @@
   pushed_at: 2026-11-28T21:12:34Z
   version: v0.1.0
   stars: 1
-  downloads: 219
+  downloads: 222
   recent_commits:
   - message: Add keyword-anchored password assignment rule
     date: 2026-11-28T19:30:23Z
@@ -652,101 +747,6 @@
 
     # Write to output file
     obfs
-- name: taskit
-  description: Config-driven cargo xtask runner with affected-crate detection, protocol-drift tracking, and CI pipeline orchestration
-  url: https://github.com/89jobrien/taskit
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-11-24T22:40:29Z
-  version: v0.10.0
-  stars: 1
-  downloads: 593
-  recent_commits:
-  - message: 'fix(taskit-types): derive package name from last dir component'
-    date: 2026-11-23T05:48:11Z
-  - message: 'fix(taskit): name surfaces under crates/ by crate, not by the ''crates'' dir'
-    date: 2026-11-20T04:07:03Z
-  - message: 'flow: promote release into main'
-    date: 2026-11-03T20:11:52Z
-  - message: 'flow: promote staging into release'
-    date: 2026-11-03T16:17:54Z
-  - message: 'flow: promote develop into staging'
-    date: 2026-11-03T08:51:24Z
-  - message: 'fix(ci): discard Cargo.lock drift from CI gate before promoting develop'
-    date: 2026-11-03T08:45:57Z
-  - message: 'feat(ci): automate develop -> staging -> release promotion with docs and publish'
-    date: 2026-11-03T08:37:12Z
-  - message: 'chore: ignore local mcpmem database files'
-    date: 2026-11-03T07:56:56Z
-  - message: 'feat(taskit-engine): add --features passthrough to check lint and test run'
-    date: 2026-11-03T07:50:21Z
-  - message: Merge branch 'develop'
-    date: 2026-11-01T05:59:10Z
-  readme: |-
-    # taskit
-
-    Config-driven CI pipeline runner with affected-crate detection, protocol-drift tracking,
-    and pipeline orchestration for Rust workspaces.
-
-    ## Install
-
-    ```bash
-    cargo install taskit
-    ```
-
-    ## Quick start
-
-    Run from the root of any Rust workspace:
-
-    ```bash
-    taskit check fmt    # format all crates
-    taskit check lint   # clippy on all crates
-    taskit test run     # nextest on all crates
-    taskit check ci     # full local CI pipeline
-    taskit check quick  # fast feedback: fmt-check + lint + test (affected crates, offline)
-    taskit changelog preview  # preview unreleased changelog entries
-    ```
-
-    Subcommands are grouped by category: `dev` (build/cleanup/setup), `check` (fmt/lint/CI
-    gates), `test` (nextest/coverage/proptest/fuzz/bench), `health` (baselines/metrics),
-    `protocol` (contract drift/TODO sync/dependency audit), `release` (version bumps/publish),
-    `flow` (git branching), and `self` (taskit installation/testing/tool checks), plus top-level
-    `dashboard`, `init`, and `changelog`. Run `taskit --help` or `taskit <category> --help` to
-    see each group.
-
-    Add `--dry-run` to any command to print the commands that would run without executing them.
-
-    ## Configuration
-
-    Create `taskit.toml` at the workspace root to customise behaviour. Every field is optional —
-    taskit works without any configuration by discovering crates via `cargo metadata`.
-
-    ```toml
-    [workspace]
-    # Ordered list of crates for affected-crate detection.
-    # 'dir' is the directory name relative to workspace root.
-    # 'pkg' is the Cargo package name (defaults to dir if omitted).
-    [[workspace.crates]]
-    dir = "my-common"
-
-    [[workspace.crates]]
-    dir = "my-api"
-
-    # If 'source' changes, 'dependents' are also treated as affected.
-    [[workspace.propagation]]
-    source = "my-common"
-    dependents = ["my-api", "my-cli"]
-
-    # Protocol-drift: files whose content hash is tracked in a lockfile.
-    # CI fails when any surface changes without updating the lock.
-    [[protocol.surfaces]]
-    name = "api-types"
-    path = "my-api/src/types.rs"
-
-    [[protocol.surfaces]]
-    name = "c
 - name: notfiles
   description: Nix-based dotfiles and system configuration
   url: https://github.com/89jobrien/notfiles
@@ -1176,7 +1176,7 @@
   pushed_at: 2026-11-08T07:27:30.066897Z
   version: 0.2.0
   stars: null
-  downloads: 223
+  downloads: 225
   recent_commits: []
 - name: slash-core
   description: Orchestration layer for the slash-command language
@@ -1187,7 +1187,7 @@
   pushed_at: 2026-11-08T07:27:21.349543Z
   version: 0.2.0
   stars: null
-  downloads: 146
+  downloads: 149
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1198,7 +1198,7 @@
   pushed_at: 2026-11-08T07:27:12.735235Z
   version: 0.2.0
   stars: null
-  downloads: 483
+  downloads: 487
   recent_commits: []
 - name: ltmx
   description: Local-first activity retrieval over Claude transcripts, git history, and notes.
@@ -1241,7 +1241,7 @@
   pushed_at: 2026-11-01T05:58:09.373384Z
   version: 0.10.0
   stars: null
-  downloads: 364
+  downloads: 366
   recent_commits: []
 - name: taskit-engine
   description: CI pipeline engine for taskit
@@ -1252,7 +1252,7 @@
   pushed_at: 2026-11-01T05:58:02.169257Z
   version: 0.10.0
   stars: null
-  downloads: 415
+  downloads: 418
   recent_commits: []
 - name: taskit-init
   description: Config and Cruxfile generator for taskit
@@ -1263,7 +1263,7 @@
   pushed_at: 2026-11-01T05:57:54.516883Z
   version: 0.10.0
   stars: null
-  downloads: 359
+  downloads: 361
   recent_commits: []
 - name: taskit-output
   description: Structured output, message sinks, and formatters for taskit
@@ -1274,7 +1274,7 @@
   pushed_at: 2026-11-01T05:57:48.279273Z
   version: 0.10.0
   stars: null
-  downloads: 495
+  downloads: 499
   recent_commits: []
 - name: taskit-macros
   description: 'Proc macros for taskit: #[taskit_test], #[derive(ConfigDefaults)]'
@@ -1285,7 +1285,7 @@
   pushed_at: 2026-11-01T05:57:34.227144Z
   version: 0.10.0
   stars: null
-  downloads: 163
+  downloads: 165
   recent_commits: []
 - name: taskit-crux
   description: Embedded Cruxfile runner for taskit (behind feature flag)
@@ -1307,7 +1307,7 @@
   pushed_at: 2026-11-01T05:57:27.384001Z
   version: 0.10.0
   stars: null
-  downloads: 310
+  downloads: 313
   recent_commits: []
 - name: taskit-core
   description: Core types and traits for taskit
@@ -1318,7 +1318,7 @@
   pushed_at: 2026-11-01T05:57:24.108567Z
   version: 0.10.0
   stars: null
-  downloads: 539
+  downloads: 544
   recent_commits: []
 - name: taskit-types
   description: Shared types and error definitions for taskit
@@ -1329,7 +1329,7 @@
   pushed_at: 2026-11-01T05:57:20.105763Z
   version: 0.10.0
   stars: null
-  downloads: 823
+  downloads: 830
   recent_commits: []
 - name: praxis
   description: Self-improving agent runtime for the cruxx agentic DSL
@@ -1555,7 +1555,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 533
+  downloads: 535
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -1577,7 +1577,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 589
+  downloads: 591
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -1610,7 +1610,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 726
+  downloads: 728
   recent_commits: []
 - name: evidra
   description: Local-first operational intelligence. Append-only observation ledger plus validated, idempotent persistence for redacted agent-harness evidence.
@@ -1707,7 +1707,7 @@
   pushed_at: 2026-10-10T05:07:11Z
   version: 0.1.2
   stars: null
-  downloads: 4944
+  downloads: 4952
   recent_commits:
   - message: 'chore(release): v0.2.0'
     date: 2026-10-10T05:04:57Z
@@ -1782,7 +1782,7 @@
   pushed_at: 2026-10-08T07:20:03Z
   version: v0.5.5
   stars: 1
-  downloads: 282
+  downloads: 284
   recent_commits:
   - message: 'Merge pull request #65 from 89jobrien/release'
     date: 2026-10-08T07:20:02Z
@@ -1975,7 +1975,7 @@
   pushed_at: 2026-10-04T00:26:42.198833Z
   version: 0.8.1
   stars: null
-  downloads: 51
+  downloads: 52
   recent_commits: []
 - name: devobs
   description: Public Obsidian vault for open-source project tracking
@@ -2747,7 +2747,7 @@
   pushed_at: 2026-09-28T11:14:55.567884Z
   version: 0.1.4
   stars: null
-  downloads: 126
+  downloads: 127
   recent_commits: []
 - name: hj
   description: Handoff state, reconciliation, rendering, and handup surveys
@@ -4095,7 +4095,7 @@
   pushed_at: 2026-09-22T06:08:02Z
   version: v0.5.0
   stars: null
-  downloads: 189
+  downloads: 190
   recent_commits:
   - message: 'chore: checkpoint workspace and Rust documentation'
     date: 2026-09-21T22:20:58Z
@@ -4679,7 +4679,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 181
+  downloads: 183
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -4701,7 +4701,7 @@
   pushed_at: 2026-09-10T00:32:30.983491Z
   version: 0.5.4
   stars: null
-  downloads: 103
+  downloads: 104
   recent_commits: []
 - name: looprs-core
   description: Domain types, ports, and macros for looprs
@@ -4712,7 +4712,7 @@
   pushed_at: 2026-09-10T00:32:24.817094Z
   version: 0.5.4
   stars: null
-  downloads: 319
+  downloads: 321
   recent_commits: []
 - name: looprs-macros
   description: Reusable macro_rules! macros for looprs
@@ -4723,7 +4723,7 @@
   pushed_at: 2026-09-09T22:39:00.077887Z
   version: 0.5.4
   stars: null
-  downloads: 193
+  downloads: 196
   recent_commits: []
 - name: minibox-mcp
   description: MCP stdio server exposing minibox daemon operations
@@ -4745,7 +4745,7 @@
   pushed_at: 2026-09-06T09:35:09.342551Z
   version: 0.33.1
   stars: null
-  downloads: 577
+  downloads: 583
   recent_commits: []
 - name: minibox-domain
   description: Pure domain values and ports for the minibox container runtime
@@ -4756,7 +4756,7 @@
   pushed_at: 2026-09-06T09:33:53.764918Z
   version: 0.33.1
   stars: null
-  downloads: 234
+  downloads: 238
   recent_commits: []
 - name: minibox-macros
   description: Procedural macros for the minibox container runtime
@@ -4767,7 +4767,7 @@
   pushed_at: 2026-09-06T09:33:20.863262Z
   version: 0.33.1
   stars: null
-  downloads: 807
+  downloads: 814
   recent_commits: []
 - name: minibox-cli
   description: User-facing CLI for the minibox container runtime daemon
@@ -4789,7 +4789,7 @@
   pushed_at: 2026-08-26T22:35:58.085752Z
   version: 0.33.0
   stars: null
-  downloads: 61
+  downloads: 62
   recent_commits: []
 - name: minibox-crux-plugin
   description: Crux plugin binary exposing minibox container operations via JSON-RPC stdio
@@ -4963,7 +4963,7 @@
   pushed_at: 2026-08-22T04:09:53.925880Z
   version: 0.2.2
   stars: null
-  downloads: 86
+  downloads: 87
   recent_commits: []
 - name: trace-lang-core
   description: Core Trace<T> type — reasoning provenance as a first-class value
@@ -4974,7 +4974,7 @@
   pushed_at: 2026-08-22T04:09:49.374662Z
   version: 0.2.2
   stars: null
-  downloads: 167
+  downloads: 169
   recent_commits: []
 - name: fraude
   description: Fraude — Rust port of the claw-code agent runtime
@@ -5140,7 +5140,7 @@
   pushed_at: 2026-07-16T14:08:42.342099Z
   version: 0.2.0
   stars: null
-  downloads: 158
+  downloads: 159
   recent_commits: []
 - name: secx
   description: Security scanning and audit reporting for Rust workspaces
@@ -5802,7 +5802,7 @@
   pushed_at: 2026-04-24T19:55:52.356041Z
   version: 0.19.0
   stars: null
-  downloads: 110
+  downloads: 111
   recent_commits: []
 - name: minibox-client
   description: Unix socket client for the minibox container runtime daemon
@@ -5824,7 +5824,7 @@
   pushed_at: 2026-04-24T19:51:23.920171Z
   version: 0.19.0
   stars: null
-  downloads: 203
+  downloads: 206
   recent_commits: []
 - name: mlrs-core
   description: Core RLM engine — recursive LLM inference via Rhai scripting
@@ -5868,7 +5868,7 @@
   pushed_at: 2026-04-18T07:04:12.919826Z
   version: 0.1.0
   stars: null
-  downloads: 197
+  downloads: 199
   recent_commits: []
 - name: cruxai
   description: An agentic DSL for Rust — inspectable, serializable, replayable agent execution
@@ -5934,7 +5934,7 @@
   pushed_at: 2026-04-16T10:48:40.318249Z
   version: 0.1.2
   stars: null
-  downloads: 139
+  downloads: 140
   recent_commits: []
 - name: hj-doob
   description: Doob integration helpers for hj handoff workflows
@@ -5945,7 +5945,7 @@
   pushed_at: 2026-04-16T10:48:40.097995Z
   version: 0.1.2
   stars: null
-  downloads: 142
+  downloads: 143
   recent_commits: []
 - name: hj-sqlite
   description: SQLite backing stores for hj handoff workflows
@@ -5956,7 +5956,7 @@
   pushed_at: 2026-04-16T10:48:39.860929Z
   version: 0.1.2
   stars: null
-  downloads: 137
+  downloads: 138
   recent_commits: []
 - name: hj-git
   description: Git and repo discovery utilities for hj handoff workflows
@@ -5967,7 +5967,7 @@
   pushed_at: 2026-04-16T10:48:37.111269Z
   version: 0.1.2
   stars: null
-  downloads: 137
+  downloads: 138
   recent_commits: []
 - name: hj-core
   description: Core data types for hj handoff workflows
@@ -5978,7 +5978,7 @@
   pushed_at: 2026-04-16T10:48:15.416904Z
   version: 0.1.2
   stars: null
-  downloads: 478
+  downloads: 480
   recent_commits: []
 - name: rx-install
   description: Install rust-script scripts from local directories, files, and URLs
