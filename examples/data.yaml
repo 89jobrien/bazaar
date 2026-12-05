@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-04T11:12:07Z
+  pushed_at: 2026-12-04T23:11:47Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-04T23:11:45Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-04T11:12:05Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-11-30T23:12:10Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-11-30T11:12:52Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-11-29T23:11:16Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -117,102 +117,135 @@
     | forge     | Dev companion — design, debug, refactor            |
     | herald    | Cross-repo syn
 - name: orca-strait
-  description: Parallel TDD sub-agent orchestrator for Rust workspaces
+  description: Parallel TDD orchestrator for Rust workspaces
   url: https://github.com/89jobrien/orca-strait
   kinds:
-  - GitHubRepo
   - ClaudePlugin
-  language: Shell
-  pushed_at: 2026-06-08T06:45:35Z
+  language: null
+  pushed_at: null
+  version: null
+  stars: null
+  downloads: null
+  recent_commits: []
+  tags:
+  - plugins
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2026-12-05T06:42:48Z
   version: null
   stars: null
   downloads: null
   recent_commits:
-  - message: 'chore: set plugin version to b7d1ec6'
-    date: 2026-06-08T06:45:31Z
-  - message: 'fix: add recursion guard to pre-commit hook'
-    date: 2026-06-08T06:45:26Z
-  - message: 'chore: set plugin version to b388aa0'
-    date: 2026-04-18T09:05:03Z
-  - message: 'fix: inline hooks into plugin.json for Claude Code compatibility'
-    date: 2026-04-18T09:05:02Z
-  - message: 'chore: set plugin version to 167d8a3'
-    date: 2026-04-13T23:48:56Z
-  - message: Merge branch 'main' of https://github.com/89jobrien/orca-strait
-    date: 2026-04-13T23:48:55Z
-  - message: 'chore: set plugin version to 5b10fd6'
-    date: 2026-04-13T23:48:48Z
-  - message: 'chore: add pre-push version-stamp hook, switch install to bazaar'
-    date: 2026-04-13T23:48:39Z
-  - message: Fix formatting in solid-principles.md
-    date: 2026-04-07T18:01:43Z
-  - message: 'refactor: flatten plugin structure, remove nested orca-strait/ subdirectory'
-    date: 2026-04-05T23:23:25Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-05T06:42:47Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-04T06:45:35Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-03T06:57:59Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-02T06:56:20Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-01T06:57:09Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-11-30T06:55:24Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-11-29T06:42:45Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-11-28T06:42:25Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-11-27T06:45:33Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-11-26T06:45:36Z
+- name: minibox
+  description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
+  url: https://github.com/89jobrien/minibox
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-05T02:28:15Z
+  version: v0.34.1
+  stars: 1
+  downloads: null
+  recent_commits:
+  - message: 'Merge pull request #599 from 89jobrien/release'
+    date: 2026-10-15T16:30:52Z
+  - message: 'chore(release): update protocol drift lock for v0.34.1'
+    date: 2026-10-15T16:22:09Z
+  - message: Merge branch staging into release
+    date: 2026-10-15T16:11:24Z
+  - message: Merge branch develop into staging
+    date: 2026-10-15T16:11:24Z
+  - message: 'fix(minibox-tui): resolve clippy warnings in test module'
+    date: 2026-10-15T16:07:20Z
+  - message: Merge branch 'staging' of github.com:89jobrien/minibox into staging
+    date: 2026-10-15T15:56:51Z
+  - message: Merge branch 'staging' into release
+    date: 2026-10-15T15:56:27Z
+  - message: Merge branch 'develop' into staging
+    date: 2026-10-15T15:56:11Z
+  - message: 'refactor(ops): simplify e2e-local.nu daemon lifecycle with scoped with-env blocks'
+    date: 2026-10-15T15:55:54Z
+  - message: 'fix(minibox-signpost): suppress missing-const-for-fn clippy lint on cfg-gated functions'
+    date: 2026-10-15T15:48:37Z
   tags:
-  - plugins
+  - infra
+  topics:
+  - cgroups
+  - container-runtime
+  - linux
+  - namespaces
+  - oci
+  - rust
+  - systems-programming
   readme: |-
-    # orca-strait
+    # minibox
 
-    Parallel sub-agent orchestrator for Rust workspaces.
+    [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
-    Reads open GitHub issues, `HANDOFF.*` files, and an implementation plan; decomposes
-    work by crate; spawns independent sub-agents with strict test-first discipline and
-    hexagonal architecture enforcement; then integrates the results.
+    > **Status**: The stabilization freeze was lifted on 2026-08-18. The standing promotion
+    > gates remain in force; see [CONTRIBUTING.md](CONTRIBUTING.md) and
+    > [docs/core/STABILITY_CHECKLIST.mbx.md](docs/core/STABILITY_CHECKLIST.mbx.md).
 
-    ## Installation
+    An agent-controllable container runtime written in Rust. Daemon/CLI split, OCI image pulling,
+    Linux namespace isolation, cgroups v2 resource limits, and overlay filesystem support. Hexagonal
+    architecture keeps adapter suites swappable at startup with no recompile. A built-in MCP stdio
+    server exposes policy-gated daemon operations directly to MCP clients so agents can drive container
+    lifecycle without shelling out to the CLI.
 
-    ```bash
-    claude plugin add github:89jobrien/orca-strait
-    ```
+    **Status:** Active development — `v0.33.0`. Linux runs natively and is production-ready; macOS feels like native but requires `smolvm`
+    (VM-backed). See the [Platform Support](#platform-support) table.
 
-    ## Components
+    ---
 
-    | Component | Type | Purpose |
-    |-----------|------|---------|
-    | `orca-strait` | Skill + Command | Full workflow — gather context, decompose, dispatch, integrate |
-    | `tdd-crate-agent` | Agent | Per-crate TDD implementor |
-    | `check-blocked` | Hook (PostToolUse/Agent) | Surfaces BLOCKED.md immediately after any agent call |
+    ## Why
 
-    ## Usage
+    Most container runtimes are large, opaque, and hard to embed or extend. Minibox is an
+    intentionally small Rust implementation where every layer — protocol, domain traits, adapters,
+    daemon — is readable and swappable. It exists as both a working runtime and a reference for
+    how I structure systems software in Rust: hexagonal architecture, async/sync boundaries,
+    structured tracing, property testing.
 
-    ### Slash command
+    ---
 
-    ```
-    /orca-strait
-    /orca-strait /path/to/repo
-    /orca-strait --dry-run
-    ```
+    ## What Works Today
 
-    ### Prose (skill trigger)
+    ### Linux (production)
 
-    > "Implement the open issues in parallel using TDD agents"
-    > "Run the handoff tasks across the workspace"
-    > "Spawn crate agents for the implementation plan"
+    - Container lifecycle — pull, run, stop, rm, ps, pause/resume
+    - OCI image pull — Docker Hub v2 + ghcr.io, anonymous auth, parallel layers
+    - Image management — local `search`, `prune` / `rmi` with lease-based GC
+    - Bind mounts and privileged mode — `-v`/`--mount`, `--privileged`
+    - Log capture — `mbx logs <id>` for stored stdout/stderr
+    - Container events — `mbx events` streams lifecycle events
 
-    ## Workflow
+    ### Experimental-ish
 
-    ```
-    gh issue list → .ctx/git/issues/open.json
-    HANDOFF.*   ──┐
-    PLAN.md     ──┴── decompose.sh → task list → dispatch.sh → waves
-                                                    │
-                                  ┌─────────────────┼──────────────────┐
-                              Wave 1             Wave 2 ...          Blocked
-                           (≤5 agents)        (after wave 1)    (after deps)
-                                  │
-                             tdd-crate-agent × N
-                             (RED → GREEN → CLEAN → commit)
-                                  │
-                        cargo nextest --workspace
-                        cargo clippy --workspace -- -D warnings
-    ```
-
-    ## Architecture Enforcement
-
-    Every sub-agent is required to follow SOLID/hexagonal architecture:
-
-    - New external dependencies → trait (port) in domain layer first
-    - Implementations → adapters in
+    - **Container exec** — `setns`-based exec with PTY support (`-it`); Linux (`native`) only
+    - **Bridge networking** — veth pa
 - name: notfiles
   description: Nix-based dotfiles and system configuration
   url: https://github.com/89jobrien/notfiles
@@ -350,123 +383,6 @@
         let count: usize = x.step("count_words", || async {
             Ok(input.split_whitespace().count())
         }).awai
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
-  kinds:
-  - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-04T06:45:37Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-04T06:45:35Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-03T06:57:59Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-02T06:56:20Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-01T06:57:09Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-30T06:55:24Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-29T06:42:45Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-28T06:42:25Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-27T06:45:33Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-26T06:45:36Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-25T06:45:42Z
-- name: minibox
-  description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
-  url: https://github.com/89jobrien/minibox
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-04T02:26:21Z
-  version: v0.34.1
-  stars: 1
-  downloads: null
-  recent_commits:
-  - message: 'Merge pull request #599 from 89jobrien/release'
-    date: 2026-10-15T16:30:52Z
-  - message: 'chore(release): update protocol drift lock for v0.34.1'
-    date: 2026-10-15T16:22:09Z
-  - message: Merge branch staging into release
-    date: 2026-10-15T16:11:24Z
-  - message: Merge branch develop into staging
-    date: 2026-10-15T16:11:24Z
-  - message: 'fix(minibox-tui): resolve clippy warnings in test module'
-    date: 2026-10-15T16:07:20Z
-  - message: Merge branch 'staging' of github.com:89jobrien/minibox into staging
-    date: 2026-10-15T15:56:51Z
-  - message: Merge branch 'staging' into release
-    date: 2026-10-15T15:56:27Z
-  - message: Merge branch 'develop' into staging
-    date: 2026-10-15T15:56:11Z
-  - message: 'refactor(ops): simplify e2e-local.nu daemon lifecycle with scoped with-env blocks'
-    date: 2026-10-15T15:55:54Z
-  - message: 'fix(minibox-signpost): suppress missing-const-for-fn clippy lint on cfg-gated functions'
-    date: 2026-10-15T15:48:37Z
-  tags:
-  - infra
-  topics:
-  - cgroups
-  - container-runtime
-  - linux
-  - namespaces
-  - oci
-  - rust
-  - systems-programming
-  readme: |-
-    # minibox
-
-    [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-
-    > **Status**: The stabilization freeze was lifted on 2026-08-18. The standing promotion
-    > gates remain in force; see [CONTRIBUTING.md](CONTRIBUTING.md) and
-    > [docs/core/STABILITY_CHECKLIST.mbx.md](docs/core/STABILITY_CHECKLIST.mbx.md).
-
-    An agent-controllable container runtime written in Rust. Daemon/CLI split, OCI image pulling,
-    Linux namespace isolation, cgroups v2 resource limits, and overlay filesystem support. Hexagonal
-    architecture keeps adapter suites swappable at startup with no recompile. A built-in MCP stdio
-    server exposes policy-gated daemon operations directly to MCP clients so agents can drive container
-    lifecycle without shelling out to the CLI.
-
-    **Status:** Active development — `v0.33.0`. Linux runs natively and is production-ready; macOS feels like native but requires `smolvm`
-    (VM-backed). See the [Platform Support](#platform-support) table.
-
-    ---
-
-    ## Why
-
-    Most container runtimes are large, opaque, and hard to embed or extend. Minibox is an
-    intentionally small Rust implementation where every layer — protocol, domain traits, adapters,
-    daemon — is readable and swappable. It exists as both a working runtime and a reference for
-    how I structure systems software in Rust: hexagonal architecture, async/sync boundaries,
-    structured tracing, property testing.
-
-    ---
-
-    ## What Works Today
-
-    ### Linux (production)
-
-    - Container lifecycle — pull, run, stop, rm, ps, pause/resume
-    - OCI image pull — Docker Hub v2 + ghcr.io, anonymous auth, parallel layers
-    - Image management — local `search`, `prune` / `rmi` with lease-based GC
-    - Bind mounts and privileged mode — `-v`/`--mount`, `--privileged`
-    - Log capture — `mbx logs <id>` for stored stdout/stderr
-    - Container events — `mbx events` streams lifecycle events
-
-    ### Experimental-ish
-
-    - **Container exec** — `setns`-based exec with PTY support (`-it`); Linux (`native`) only
-    - **Bridge networking** — veth pa
 - name: coursers
   description: Claude Code hook — blocks anti-pattern CLI commands and tracks failures
   url: https://github.com/89jobrien/coursers
@@ -1456,7 +1372,7 @@
   pushed_at: 2026-10-21T15:18:58.580158Z
   version: 0.5.0
   stars: null
-  downloads: 263
+  downloads: 265
   recent_commits: []
 - name: crux-plugin
   description: Subprocess plugin host for crux pipelines
@@ -1467,7 +1383,7 @@
   pushed_at: 2026-10-21T15:18:33.863232Z
   version: 0.5.0
   stars: null
-  downloads: 103
+  downloads: 106
   recent_commits: []
 - name: crux-stdlib
   description: Standard library handlers for crux-script pipelines (fs, git, json, text, ctrl)
@@ -1478,7 +1394,7 @@
   pushed_at: 2026-10-21T15:18:25.883489Z
   version: 0.5.0
   stars: null
-  downloads: 101
+  downloads: 104
   recent_commits: []
 - name: crux-typesafe
   description: TypeSafe System One judgment handlers for crux-script pipelines (calibrated score, choice, and noul)
@@ -1489,7 +1405,7 @@
   pushed_at: 2026-10-21T15:18:17.671439Z
   version: 0.5.0
   stars: null
-  downloads: 63
+  downloads: 66
   recent_commits: []
 - name: crux-baml
   description: BAML-powered LLM handlers for crux-script pipelines (analyze, confidence, complete, extract, decompose, plan)
@@ -1500,7 +1416,7 @@
   pushed_at: 2026-10-21T15:17:53.824838Z
   version: 0.5.0
   stars: null
-  downloads: 119
+  downloads: 123
   recent_commits: []
 - name: crux-regression
   description: Golden trace regression storage and evaluation for Crux
@@ -1511,7 +1427,7 @@
   pushed_at: 2026-10-21T15:11:28.352847Z
   version: 0.5.0
   stars: null
-  downloads: 30
+  downloads: 31
   recent_commits: []
 - name: crux-improve
   description: Improvement protocol types for the crux agent runtime
@@ -1522,7 +1438,7 @@
   pushed_at: 2026-10-21T15:11:14.640357Z
   version: 0.5.0
   stars: null
-  downloads: 121
+  downloads: 123
   recent_commits: []
 - name: crux-task
   description: Project task management for crux
@@ -1533,7 +1449,7 @@
   pushed_at: 2026-10-21T15:11:06.092988Z
   version: 0.5.0
   stars: null
-  downloads: 116
+  downloads: 119
   recent_commits: []
 - name: crux-script
   description: YAML-driven pipeline scripting for the crux agentic DSL
@@ -1544,7 +1460,7 @@
   pushed_at: 2026-10-21T15:10:51.008547Z
   version: 0.5.0
   stars: null
-  downloads: 257
+  downloads: 264
   recent_commits: []
 - name: crux-runtime
   description: Core types, traits, and runtime for the crux agentic DSL
@@ -1555,7 +1471,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 537
+  downloads: 545
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -1566,7 +1482,7 @@
   pushed_at: 2026-10-21T15:10:21.276792Z
   version: 0.5.0
   stars: null
-  downloads: 92
+  downloads: 93
   recent_commits: []
 - name: crux-domain
   description: Pure domain types for the crux agentic DSL — no async, no LLM deps
@@ -1577,7 +1493,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 593
+  downloads: 602
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -1588,7 +1504,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 251
+  downloads: 262
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -1599,7 +1515,7 @@
   pushed_at: 2026-10-21T15:09:57.606285Z
   version: 0.5.0
   stars: null
-  downloads: 228
+  downloads: 235
   recent_commits: []
 - name: crux-types
   description: Serializable wire-format types for the crux agentic DSL
@@ -1610,7 +1526,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 731
+  downloads: 744
   recent_commits: []
 - name: evidra
   description: Local-first operational intelligence. Append-only observation ledger plus validated, idempotent persistence for redacted agent-harness evidence.
@@ -1707,7 +1623,7 @@
   pushed_at: 2026-10-10T05:07:11Z
   version: 0.1.2
   stars: null
-  downloads: 4977
+  downloads: 5001
   recent_commits:
   - message: 'chore(release): v0.2.0'
     date: 2026-10-10T05:04:57Z
@@ -4095,7 +4011,7 @@
   pushed_at: 2026-09-22T06:08:02Z
   version: v0.5.0
   stars: null
-  downloads: 191
+  downloads: 193
   recent_commits:
   - message: 'chore: checkpoint workspace and Rust documentation'
     date: 2026-09-21T22:20:58Z
@@ -4679,7 +4595,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 192
+  downloads: 194
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -4811,7 +4727,7 @@
   pushed_at: 2026-08-26T20:14:35.927497Z
   version: 0.1.0
   stars: null
-  downloads: 54
+  downloads: 55
   recent_commits: []
 - name: coursers-types
   description: Domain types and port traits for the coursers workspace
@@ -4822,7 +4738,7 @@
   pushed_at: 2026-08-26T20:14:08.806708Z
   version: 0.1.0
   stars: null
-  downloads: 89
+  downloads: 91
   recent_commits: []
 - name: prefixe-cli
   description: CLI binary for the prefixe command-rewriting system
@@ -5140,7 +5056,7 @@
   pushed_at: 2026-07-16T14:08:42.342099Z
   version: 0.2.0
   stars: null
-  downloads: 159
+  downloads: 160
   recent_commits: []
 - name: secx
   description: Security scanning and audit reporting for Rust workspaces
@@ -5239,7 +5155,7 @@
   pushed_at: 2026-07-13T07:35:29.534149Z
   version: 0.3.0
   stars: null
-  downloads: 54
+  downloads: 55
   recent_commits: []
 - name: braid-ports
   description: Port traits for the braid agent platform (Provider, ToolExecutor, EventSink, ComponentRegistry)
@@ -5250,7 +5166,7 @@
   pushed_at: 2026-07-13T07:34:30.277211Z
   version: 0.3.0
   stars: null
-  downloads: 330
+  downloads: 337
   recent_commits: []
 - name: braid-model
   description: Canonical domain types for the braid agent platform
@@ -5261,7 +5177,7 @@
   pushed_at: 2026-07-13T07:33:22.653887Z
   version: 0.3.0
   stars: null
-  downloads: 416
+  downloads: 425
   recent_commits: []
 - name: claude-code-statusline
   description: Supercharge your Claude Code CLI experience with a powerful statusline that displays key session metrics (Git state, context usage, model info and cost) at a glance — minimal setup, maximum insight.
@@ -5438,75 +5354,6 @@
     - **`git list`** - Shows the status of all your repositories at a glance
 
     _Note: Both commands are provided by a single `git-get` binary that automatically detects how it was invoked (either directly or via sym
-- name: sanctum
-  description: Personal Claude Code plugin — 1Password and direnv session management
-  url: https://github.com/89jobrien/sanctum
-  kinds:
-  - GitHubRepo
-  - ClaudePlugin
-  language: Go
-  pushed_at: 2026-06-08T06:45:58Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: Merge remote-tracking branch 'origin/main'
-    date: 2026-06-08T06:45:51Z
-  - message: 'chore: set plugin version to bf007be'
-    date: 2026-06-08T06:45:36Z
-  - message: 'fix: add recursion guard to pre-commit hook'
-    date: 2026-06-08T06:45:27Z
-  - message: Delete .DS_Store
-    date: 2026-05-09T22:08:15Z
-  - message: 'docs: migrate handoff to HANDOFF.<name>.<base>.yaml'
-    date: 2026-04-19T20:25:39Z
-  - message: 'chore: set plugin version to 75cbf7e'
-    date: 2026-04-13T23:48:44Z
-  - message: 'chore: add pre-push version-stamp hook, switch install to bazaar'
-    date: 2026-04-13T23:48:35Z
-  - message: 'docs: sanctum binary design spec + handoff update'
-    date: 2026-04-06T16:00:35Z
-  - message: 'fix: auto-bump version in pre-commit — patch on modify, minor on new files'
-    date: 2026-04-05T22:42:58Z
-  - message: 'feat: add justfile init, .githooks, and onboard skill'
-    date: 2026-04-05T20:54:34Z
-  tags:
-  - plugins
-  readme: |
-    # sanctum
-
-    1Password and direnv session management — secrets validation and env chain tracing.
-
-    ## Installation
-
-    ```bash
-    claude plugin add github:89jobrien/sanctum
-    ```
-
-    ## Skills
-
-    | Skill | Trigger |
-    |-------|---------|
-    | op-resolver | "resolve secrets", "check 1password", "debug env", `/sanctum:op-resolver` |
-
-    ## Hooks
-
-    `SessionStart` — runs automatically on every new Claude session:
-
-    1. Validates `op account list`
-    2. Traces `.envrc` `source_up` chain from CWD
-    3. Counts `op://` refs and detects literal URIs in environment
-    4. Returns system message to Claude with readiness summary
-
-    ## Slash Command
-
-    `/sanctum:op-resolver` — invoke op-resolver on demand mid-session.
-
-    ## Prerequisites
-
-    - 1Password CLI (`op`) installed and on PATH
-    - `direnv` installed (optional — chain tracing degrades gracefully without it)
-    - Install `atelier` for `handon` skill that session-start chains into
 - name: disyn-app
   description: Orchestrator and CLI for the disyn hybrid symbolic-neural agent pipeline
   url: https://crates.io/crates/disyn-app
@@ -5604,7 +5451,7 @@
   pushed_at: 2026-05-18T05:22:46.040541Z
   version: 0.2.6
   stars: null
-  downloads: 130
+  downloads: 131
   recent_commits: []
 - name: cruxx-agentic
   description: Built-in step handlers for cruxx-script pipelines
@@ -5615,7 +5462,7 @@
   pushed_at: 2026-05-18T05:22:28.264138Z
   version: 0.2.6
   stars: null
-  downloads: 208
+  downloads: 210
   recent_commits: []
 - name: cruxx-plugin
   description: Subprocess plugin host for cruxx pipelines
@@ -5626,7 +5473,7 @@
   pushed_at: 2026-05-18T05:21:57.540178Z
   version: 0.2.6
   stars: null
-  downloads: 302
+  downloads: 305
   recent_commits: []
 - name: cruxx-script
   description: YAML-driven pipeline scripting for the cruxx agentic DSL
@@ -5637,7 +5484,7 @@
   pushed_at: 2026-05-18T05:21:50.865259Z
   version: 0.2.6
   stars: null
-  downloads: 465
+  downloads: 470
   recent_commits: []
 - name: cruxx-core
   description: Core types, traits, and runtime for the cruxx agentic DSL
@@ -5648,7 +5495,7 @@
   pushed_at: 2026-05-18T05:18:38.899927Z
   version: 0.2.6
   stars: null
-  downloads: 634
+  downloads: 640
   recent_commits: []
 - name: cruxx-domain
   description: Pure domain types for the cruxx agentic DSL — no async, no LLM deps
@@ -5659,7 +5506,7 @@
   pushed_at: 2026-05-18T05:12:27.135394Z
   version: 0.2.6
   stars: null
-  downloads: 521
+  downloads: 528
   recent_commits: []
 - name: cruxx-model
   description: Canonical model ID types and provider-specific parsers for cruxx
@@ -5670,7 +5517,7 @@
   pushed_at: 2026-05-18T05:11:58.442747Z
   version: 0.2.6
   stars: null
-  downloads: 301
+  downloads: 304
   recent_commits: []
 - name: cruxx-macros
   description: Proc macros for the cruxx agentic DSL
@@ -5681,7 +5528,7 @@
   pushed_at: 2026-05-18T05:11:55.864725Z
   version: 0.2.6
   stars: null
-  downloads: 142
+  downloads: 143
   recent_commits: []
 - name: cruxx-types
   description: Serializable wire-format types for the cruxx agentic DSL
@@ -5692,7 +5539,7 @@
   pushed_at: 2026-05-18T05:11:52.924923Z
   version: 0.2.6
   stars: null
-  downloads: 15708
+  downloads: 15715
   recent_commits: []
 - name: agentlint-opencode
   description: agentlint validator for OpenCode AGENTS.md and opencode.json files
@@ -5703,7 +5550,7 @@
   pushed_at: 2026-05-16T04:04:45.475950Z
   version: 0.3.0
   stars: null
-  downloads: 153
+  downloads: 154
   recent_commits: []
 - name: agentlint-pi
   description: agentlint validator for Pi AGENTS.md and SYSTEM.md files
@@ -5714,7 +5561,7 @@
   pushed_at: 2026-05-16T04:04:23.718026Z
   version: 0.3.0
   stars: null
-  downloads: 155
+  downloads: 156
   recent_commits: []
 - name: agentlint-gemini
   description: agentlint validator for Google Gemini GEMINI.md files
@@ -5725,7 +5572,7 @@
   pushed_at: 2026-05-16T04:04:00.508658Z
   version: 0.3.0
   stars: null
-  downloads: 177
+  downloads: 178
   recent_commits: []
 - name: agentlint-codex
   description: agentlint validator for OpenAI Codex AGENTS.md files
@@ -5736,7 +5583,7 @@
   pushed_at: 2026-05-16T04:03:38.113837Z
   version: 0.3.0
   stars: null
-  downloads: 175
+  downloads: 176
   recent_commits: []
 - name: agentlint-cursor
   description: agentlint validator for Cursor rule files (.mdc, .md, .cursorrules)
@@ -5747,7 +5594,7 @@
   pushed_at: 2026-05-16T04:03:15.391246Z
   version: 0.3.0
   stars: null
-  downloads: 176
+  downloads: 177
   recent_commits: []
 - name: agentlint-claude
   description: agentlint validator for Claude Code agent harness files (agents, skills, commands, hooks, settings)
@@ -5758,7 +5605,7 @@
   pushed_at: 2026-05-16T04:02:52.382445Z
   version: 0.3.0
   stars: null
-  downloads: 152
+  downloads: 153
   recent_commits: []
 - name: agentlint-frontmatter
   description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
@@ -5769,7 +5616,7 @@
   pushed_at: 2026-05-16T04:02:28.958456Z
   version: 0.3.0
   stars: null
-  downloads: 342
+  downloads: 345
   recent_commits: []
 - name: agentlint-core
   description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
@@ -5780,7 +5627,7 @@
   pushed_at: 2026-05-16T04:02:06.365522Z
   version: 0.3.0
   stars: null
-  downloads: 665
+  downloads: 673
   recent_commits: []
 - name: tailbox
   description: Tailscale-rs network adapter for minibox containers
@@ -5890,7 +5737,7 @@
   pushed_at: 2026-04-17T20:22:19.898003Z
   version: 0.2.1
   stars: null
-  downloads: 342
+  downloads: 343
   recent_commits: []
 - name: cruxai-macros
   description: Proc macros for the cruxai agentic DSL
@@ -5901,7 +5748,7 @@
   pushed_at: 2026-04-17T20:22:07.564880Z
   version: 0.2.1
   stars: null
-  downloads: 168
+  downloads: 169
   recent_commits: []
 - name: cruxai-core
   description: Core types, traits, and runtime for the cruxai agentic DSL
@@ -5912,7 +5759,7 @@
   pushed_at: 2026-04-17T20:21:56.223989Z
   version: 0.2.1
   stars: null
-  downloads: 435
+  downloads: 437
   recent_commits: []
 - name: hj-cli
   description: CLI for handoff state, reconciliation, and handup surveys
@@ -6002,6 +5849,19 @@
   stars: null
   downloads: 21
   recent_commits: []
+- name: sanctum
+  description: 1Password auth and .envrc chain tracing
+  url: https://github.com/89jobrien/sanctum
+  kinds:
+  - ClaudePlugin
+  language: null
+  pushed_at: null
+  version: null
+  stars: null
+  downloads: null
+  recent_commits: []
+  tags:
+  - plugins
 - name: valerie
   description: Claude Code plugin for task and todo management via doob
   url: https://github.com/89jobrien/valerie
