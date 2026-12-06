@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-05T23:10:24Z
+  pushed_at: 2026-12-06T11:10:27Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-06T11:10:25Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-05T23:10:22Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-02T11:16:53Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-01T23:14:54Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-01T11:16:05Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,6 +129,118 @@
   recent_commits: []
   tags:
   - plugins
+- name: reap
+  description: List and close memory-hungry dev processes (Claude sessions, rust-analyzer, cargo/rustc)
+  url: https://github.com/89jobrien/reap
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-06T20:51:23Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'test: correct etime expectation for 1-02:03:04 to 93784'
+    date: 2026-12-06T20:51:18Z
+  - message: 'ci: add minimal fmt/clippy/test workflow'
+    date: 2026-12-06T20:50:19Z
+  - message: 'feat: initial reap CLI for listing and closing dev processes'
+    date: 2026-12-06T20:42:36Z
+- name: obfsck
+  description: Secret-detection and redaction CLI for pre-commit hooks
+  url: https://github.com/89jobrien/obfsck
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-06T18:38:12Z
+  version: v0.1.0
+  stars: 1
+  downloads: 225
+  recent_commits:
+  - message: Add keyword-anchored password assignment rule
+    date: 2026-11-28T19:30:23Z
+  - message: 'feat(cli): add hidden session-scan subcommand'
+    date: 2026-11-24T23:01:20Z
+  - message: Merge branch 'docs/session-closeout-2026-09-13'
+    date: 2026-10-17T16:56:42Z
+  - message: 'ci(site): gate documentation drift in CI, just ci, and pre-push'
+    date: 2026-10-17T16:56:37Z
+  - message: Merge branch 'docs/session-closeout-2026-09-13'
+    date: 2026-10-17T15:09:59Z
+  - message: 'fix(site): correct help output and behavioural claims on the reference site'
+    date: 2026-10-17T15:09:53Z
+  - message: 'feat(cli): add obfsck scan subcommand; scan binary becomes a shim'
+    date: 2026-10-17T15:05:37Z
+  - message: Merge branch 'docs/session-closeout-2026-09-13'
+    date: 2026-10-16T06:22:30Z
+  - message: 'docs(site): add public reference site and GitHub Pages deploy'
+    date: 2026-10-16T06:22:26Z
+  - message: Merge branch 'docs/session-closeout-2026-09-13'
+    date: 2026-10-15T15:09:31Z
+  tags:
+  - cli
+  readme: |-
+    # obfsck
+
+    Redacts secrets and PII from log lines and structured text.
+
+    ## Install
+
+    ```bash
+    cargo install --path .
+    ```
+
+    ## What it does
+
+    - Replaces secrets with labeled tokens (for example `[REDACTED-AWS-KEY]`)
+    - Obfuscates identifiers with stable mappings (same input => same token)
+    - Supports privacy levels based on how aggressive redaction should be
+
+    ## Obfuscation levels
+
+    - `Minimal`: secret pattern redaction only
+    - `Standard`: adds IP, email, container ID, user, and PII obfuscation
+    - `Paranoid`: adds path, hostname, and high-entropy token redaction
+
+    Path obfuscation supports Unix, Windows drive paths, and UNC paths.
+    Sensitive system paths are preserved.
+
+    Preserved path segments include common roots like `home`, `usr`, `etc`,
+    `windows`, `users`, and `programdata`.
+
+    ### What each level redacts
+
+    | Pattern category | minimal | standard | paranoid |
+    |-----------------|---------|----------|----------|
+    | Prefixed API keys & tokens (AWS, GitHub, Stripe, …) | yes | yes | yes |
+    | Generic `password = …` / `api_key = …` in source | — | — | — |
+    | IPs, emails, container IDs, usernames | — | yes | yes |
+    | PII (names, SSN, phone, credit card) | — | yes | yes |
+    | Paths, hostnames, high-entropy strings | — | — | yes |
+    | Paranoid-only PII (IBAN, passport, DL) | — | — | yes |
+
+    `standard` is the privacy-forward default for sharing logs externally.
+    `minimal` is safe for internal tooling where structural identifiers are useful.
+
+    Generic keyword-anchored patterns (`password = …`, `api_key = …`) live in the
+    `code_context` group, which is disabled by default because it false-positives
+    heavily on source code. Enable it in a custom config when scanning `.env`
+    files, config dumps, or log output rather than code.
+
+    ## obfsck CLI
+
+    Redact secrets and PII from a file or stdin.
+
+    ```bash
+    # Stdin -> stdout (default level: minimal — secrets only)
+    echo "key=sk-ant-api03-ABCDEF..." | obfsck redact
+
+    # File input
+    obfsck redact path/to/logfile.txt
+
+    # Write to output file
+    obfs
 - name: 89jobrien.github.io
   description: Personal site
   url: https://github.com/89jobrien/89jobrien.github.io
@@ -484,7 +596,7 @@
   pushed_at: 2026-12-03T17:31:02Z
   version: v0.10.0
   stars: 1
-  downloads: 598
+  downloads: 599
   recent_commits:
   - message: 'fix(taskit-types): derive package name from last dir component'
     date: 2026-11-23T05:48:11Z
@@ -603,101 +715,6 @@
   readme: |
     # testes
     Rust testing declarations, reusable harnesses, and execution evidence for seven-dimensional testing and mutation analysis.
-- name: obfsck
-  description: Secret-detection and redaction CLI for pre-commit hooks
-  url: https://github.com/89jobrien/obfsck
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-11-28T21:12:34Z
-  version: v0.1.0
-  stars: 1
-  downloads: 225
-  recent_commits:
-  - message: Add keyword-anchored password assignment rule
-    date: 2026-11-28T19:30:23Z
-  - message: 'feat(cli): add hidden session-scan subcommand'
-    date: 2026-11-24T23:01:20Z
-  - message: Merge branch 'docs/session-closeout-2026-09-13'
-    date: 2026-10-17T16:56:42Z
-  - message: 'ci(site): gate documentation drift in CI, just ci, and pre-push'
-    date: 2026-10-17T16:56:37Z
-  - message: Merge branch 'docs/session-closeout-2026-09-13'
-    date: 2026-10-17T15:09:59Z
-  - message: 'fix(site): correct help output and behavioural claims on the reference site'
-    date: 2026-10-17T15:09:53Z
-  - message: 'feat(cli): add obfsck scan subcommand; scan binary becomes a shim'
-    date: 2026-10-17T15:05:37Z
-  - message: Merge branch 'docs/session-closeout-2026-09-13'
-    date: 2026-10-16T06:22:30Z
-  - message: 'docs(site): add public reference site and GitHub Pages deploy'
-    date: 2026-10-16T06:22:26Z
-  - message: Merge branch 'docs/session-closeout-2026-09-13'
-    date: 2026-10-15T15:09:31Z
-  tags:
-  - cli
-  readme: |-
-    # obfsck
-
-    Redacts secrets and PII from log lines and structured text.
-
-    ## Install
-
-    ```bash
-    cargo install --path .
-    ```
-
-    ## What it does
-
-    - Replaces secrets with labeled tokens (for example `[REDACTED-AWS-KEY]`)
-    - Obfuscates identifiers with stable mappings (same input => same token)
-    - Supports privacy levels based on how aggressive redaction should be
-
-    ## Obfuscation levels
-
-    - `Minimal`: secret pattern redaction only
-    - `Standard`: adds IP, email, container ID, user, and PII obfuscation
-    - `Paranoid`: adds path, hostname, and high-entropy token redaction
-
-    Path obfuscation supports Unix, Windows drive paths, and UNC paths.
-    Sensitive system paths are preserved.
-
-    Preserved path segments include common roots like `home`, `usr`, `etc`,
-    `windows`, `users`, and `programdata`.
-
-    ### What each level redacts
-
-    | Pattern category | minimal | standard | paranoid |
-    |-----------------|---------|----------|----------|
-    | Prefixed API keys & tokens (AWS, GitHub, Stripe, …) | yes | yes | yes |
-    | Generic `password = …` / `api_key = …` in source | — | — | — |
-    | IPs, emails, container IDs, usernames | — | yes | yes |
-    | PII (names, SSN, phone, credit card) | — | yes | yes |
-    | Paths, hostnames, high-entropy strings | — | — | yes |
-    | Paranoid-only PII (IBAN, passport, DL) | — | — | yes |
-
-    `standard` is the privacy-forward default for sharing logs externally.
-    `minimal` is safe for internal tooling where structural identifiers are useful.
-
-    Generic keyword-anchored patterns (`password = …`, `api_key = …`) live in the
-    `code_context` group, which is disabled by default because it false-positives
-    heavily on source code. Enable it in a custom config when scanning `.env`
-    files, config dumps, or log output rather than code.
-
-    ## obfsck CLI
-
-    Redact secrets and PII from a file or stdin.
-
-    ```bash
-    # Stdin -> stdout (default level: minimal — secrets only)
-    echo "key=sk-ant-api03-ABCDEF..." | obfsck redact
-
-    # File input
-    obfsck redact path/to/logfile.txt
-
-    # Write to output file
-    obfs
 - name: godmode
   description: Rust-native development methodology for Claude Code, Codex, and OpenCode
   url: https://github.com/89jobrien/godmode
@@ -1103,7 +1120,7 @@
   pushed_at: 2026-11-08T07:27:21.349543Z
   version: 0.2.0
   stars: null
-  downloads: 153
+  downloads: 154
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1114,7 +1131,7 @@
   pushed_at: 2026-11-08T07:27:12.735235Z
   version: 0.2.0
   stars: null
-  downloads: 492
+  downloads: 493
   recent_commits: []
 - name: ltmx
   description: Local-first activity retrieval over Claude transcripts, git history, and notes.
@@ -1157,7 +1174,7 @@
   pushed_at: 2026-11-01T05:58:09.373384Z
   version: 0.10.0
   stars: null
-  downloads: 371
+  downloads: 372
   recent_commits: []
 - name: taskit-engine
   description: CI pipeline engine for taskit
@@ -1168,7 +1185,7 @@
   pushed_at: 2026-11-01T05:58:02.169257Z
   version: 0.10.0
   stars: null
-  downloads: 424
+  downloads: 425
   recent_commits: []
 - name: taskit-init
   description: Config and Cruxfile generator for taskit
@@ -1179,7 +1196,7 @@
   pushed_at: 2026-11-01T05:57:54.516883Z
   version: 0.10.0
   stars: null
-  downloads: 366
+  downloads: 367
   recent_commits: []
 - name: taskit-output
   description: Structured output, message sinks, and formatters for taskit
@@ -1190,7 +1207,7 @@
   pushed_at: 2026-11-01T05:57:48.279273Z
   version: 0.10.0
   stars: null
-  downloads: 506
+  downloads: 507
   recent_commits: []
 - name: taskit-macros
   description: 'Proc macros for taskit: #[taskit_test], #[derive(ConfigDefaults)]'
@@ -1234,7 +1251,7 @@
   pushed_at: 2026-11-01T05:57:24.108567Z
   version: 0.10.0
   stars: null
-  downloads: 552
+  downloads: 553
   recent_commits: []
 - name: taskit-types
   description: Shared types and error definitions for taskit
@@ -1245,7 +1262,7 @@
   pushed_at: 2026-11-01T05:57:20.105763Z
   version: 0.10.0
   stars: null
-  downloads: 843
+  downloads: 844
   recent_commits: []
 - name: praxis
   description: Self-improving agent runtime for the cruxx agentic DSL
@@ -1438,7 +1455,7 @@
   pushed_at: 2026-10-21T15:11:14.640357Z
   version: 0.5.0
   stars: null
-  downloads: 123
+  downloads: 124
   recent_commits: []
 - name: crux-task
   description: Project task management for crux
@@ -1471,7 +1488,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 547
+  downloads: 548
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -1493,7 +1510,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 605
+  downloads: 606
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -1504,7 +1521,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 263
+  downloads: 264
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -1526,7 +1543,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 747
+  downloads: 749
   recent_commits: []
 - name: evidra
   description: Local-first operational intelligence. Append-only observation ledger plus validated, idempotent persistence for redacted agent-harness evidence.
@@ -1623,7 +1640,7 @@
   pushed_at: 2026-10-10T05:07:11Z
   version: 0.1.2
   stars: null
-  downloads: 5026
+  downloads: 5027
   recent_commits:
   - message: 'chore(release): v0.2.0'
     date: 2026-10-10T05:04:57Z
@@ -4391,7 +4408,7 @@
   pushed_at: 2026-09-22T06:07:43Z
   version: v0.5.0
   stars: null
-  downloads: 67
+  downloads: 68
   recent_commits:
   - message: 'chore: checkpoint workspace and Rust documentation'
     date: 2026-09-21T22:26:48Z
@@ -4595,7 +4612,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 201
+  downloads: 202
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -5550,7 +5567,7 @@
   pushed_at: 2026-05-16T04:04:45.475950Z
   version: 0.3.0
   stars: null
-  downloads: 154
+  downloads: 155
   recent_commits: []
 - name: agentlint-pi
   description: agentlint validator for Pi AGENTS.md and SYSTEM.md files
@@ -5561,7 +5578,7 @@
   pushed_at: 2026-05-16T04:04:23.718026Z
   version: 0.3.0
   stars: null
-  downloads: 156
+  downloads: 157
   recent_commits: []
 - name: agentlint-gemini
   description: agentlint validator for Google Gemini GEMINI.md files
@@ -5572,7 +5589,7 @@
   pushed_at: 2026-05-16T04:04:00.508658Z
   version: 0.3.0
   stars: null
-  downloads: 178
+  downloads: 179
   recent_commits: []
 - name: agentlint-codex
   description: agentlint validator for OpenAI Codex AGENTS.md files
@@ -5583,7 +5600,7 @@
   pushed_at: 2026-05-16T04:03:38.113837Z
   version: 0.3.0
   stars: null
-  downloads: 176
+  downloads: 177
   recent_commits: []
 - name: agentlint-cursor
   description: agentlint validator for Cursor rule files (.mdc, .md, .cursorrules)
@@ -5594,7 +5611,7 @@
   pushed_at: 2026-05-16T04:03:15.391246Z
   version: 0.3.0
   stars: null
-  downloads: 177
+  downloads: 178
   recent_commits: []
 - name: agentlint-claude
   description: agentlint validator for Claude Code agent harness files (agents, skills, commands, hooks, settings)
@@ -5605,7 +5622,7 @@
   pushed_at: 2026-05-16T04:02:52.382445Z
   version: 0.3.0
   stars: null
-  downloads: 153
+  downloads: 154
   recent_commits: []
 - name: agentlint-frontmatter
   description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
@@ -5616,7 +5633,7 @@
   pushed_at: 2026-05-16T04:02:28.958456Z
   version: 0.3.0
   stars: null
-  downloads: 345
+  downloads: 346
   recent_commits: []
 - name: agentlint-core
   description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
@@ -5627,7 +5644,7 @@
   pushed_at: 2026-05-16T04:02:06.365522Z
   version: 0.3.0
   stars: null
-  downloads: 673
+  downloads: 674
   recent_commits: []
 - name: tailbox
   description: Tailscale-rs network adapter for minibox containers
@@ -5847,7 +5864,7 @@
   pushed_at: 2026-04-12T22:31:24.579183Z
   version: 0.1.0
   stars: null
-  downloads: 21
+  downloads: 22
   recent_commits: []
 - name: sanctum
   description: 1Password auth and .envrc chain tracing
