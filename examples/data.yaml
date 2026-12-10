@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-09T23:12:51Z
+  pushed_at: 2026-12-10T11:13:48Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-10T11:13:46Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-09T23:12:49Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-06T11:10:25Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-05T23:10:22Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-05T11:10:26Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,6 +129,80 @@
   recent_commits: []
   tags:
   - plugins
+- name: slash
+  description: CLI for the slash-command language
+  url: https://github.com/89jobrien/slash
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-10T16:23:44Z
+  version: v0.2.0
+  stars: null
+  downloads: 2
+  recent_commits:
+  - message: 'feat: rename slash-cmd crate to slash'
+    date: 2026-12-10T16:17:32Z
+  - message: 'flow: promote release into main'
+    date: 2026-11-08T07:26:17Z
+  - message: 'flow: promote staging into release'
+    date: 2026-11-08T07:25:25Z
+  - message: 'flow: promote develop into staging'
+    date: 2026-11-08T07:24:46Z
+  - message: 'fix: drop unused slash-testing dev-deps blocking publish'
+    date: 2026-11-08T07:18:52Z
+  - message: 'chore(release): bump workspace to 0.2.0'
+    date: 2026-11-08T07:13:50Z
+  - message: 'fix: specify obfsck version for crates.io publishing'
+    date: 2026-11-08T07:12:02Z
+  - message: 'feat(cmd): merge --version flag into develop'
+    date: 2026-11-08T07:08:53Z
+  - message: 'docs: complete rustdoc examples, error docs, and TODO sweep'
+    date: 2026-11-08T07:08:42Z
+  - message: 'feat(cmd): add --version flag to the slash CLI'
+    date: 2026-10-02T10:00:56Z
+  readme: |-
+    <!-- cargo-rail-ci badge start -->
+
+    [![cargo-rail-ci](https://github.com/89jobrien/slash/actions/workflows/cargo-rail-ci.yml/badge.svg?branch=main&event=push)](https://github.com/89jobrien/slash/actions/workflows/cargo-rail-ci.yml)
+    <!-- cargo-rail-ci badge end -->
+
+    # slash
+
+    An AI agent tool orchestration language designed to be embedded in
+    configuration files (e.g., `settings.json`) and evaluated by a Rust hook
+    orchestration module.
+
+    ## Crates
+
+    | Crate                             | Description                                                 |
+    | --------------------------------- | ----------------------------------------------------------- |
+    | [`slash-lang`](crates/lang)       | Lexer, parser, and AST                                      |
+    | [`slash-lib`](crates/lib)         | Command registry, executor facade, and 5-6 builtins         |
+    | [`slash-core`](crates/core)       | Command ports, environment resolution, and execution engine |
+    | [`slash`](crates/slash)           | CLI binary (`slash`)                                        |
+    | [`slash-testing`](crates/testing) | Proptest strategies and harness                             |
+    | [`xtask`](xtask)                  | `cargo xtask` shim that delegates to `taskit`               |
+
+    Optional command outputs use `ExecutionContext` from the
+    [`slashcrux`](https://crates.io/crates/slashcrux) crate.
+
+    ## Language Overview
+
+    Commands split on ASCII whitespace outside balanced parentheses, with no quoting or escaping.
+    Variable references (`$KEY`, `${KEY}`) are recognized structurally at lex time but resolved at
+    execution. Priority is inferred from the **shape** of the command name. Urgency is a trailing
+    suffix.
+
+    ### Priority (inferred from casing)
+
+    | Token shape                    | Priority |
+    | ------------------------------ | -------- |
+    | `ALL_CAPS`                     | Max      |
+    | `TitleCase`                    | High     |
+    | `camelCase`                    | Medium   |
+    | `kebab-case` / plain lowercase | Low      |
+    | `snake
 - name: 89jobrien.github.io
   description: Personal site
   url: https://github.com/89jobrien/89jobrien.github.io
@@ -275,7 +349,7 @@
   pushed_at: 2026-12-06T18:38:12Z
   version: v0.1.0
   stars: 1
-  downloads: 229
+  downloads: 232
   recent_commits:
   - message: Add keyword-anchored password assignment rule
     date: 2026-11-28T19:30:23Z
@@ -1111,7 +1185,7 @@
   pushed_at: 2026-11-08T07:27:30.066897Z
   version: 0.2.0
   stars: null
-  downloads: 229
+  downloads: 233
   recent_commits: []
 - name: slash-core
   description: Orchestration layer for the slash-command language
@@ -1122,7 +1196,7 @@
   pushed_at: 2026-11-08T07:27:21.349543Z
   version: 0.2.0
   stars: null
-  downloads: 158
+  downloads: 162
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1133,7 +1207,7 @@
   pushed_at: 2026-11-08T07:27:12.735235Z
   version: 0.2.0
   stars: null
-  downloads: 498
+  downloads: 502
   recent_commits: []
 - name: ltmx
   description: Local-first activity retrieval over Claude transcripts, git history, and notes.
@@ -1642,7 +1716,7 @@
   pushed_at: 2026-10-10T05:07:11Z
   version: 0.1.2
   stars: null
-  downloads: 5085
+  downloads: 5094
   recent_commits:
   - message: 'chore(release): v0.2.0'
     date: 2026-10-10T05:04:57Z
@@ -4614,7 +4688,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 213
+  downloads: 214
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
