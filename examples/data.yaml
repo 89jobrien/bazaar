@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-09T11:13:40Z
+  pushed_at: 2026-12-09T23:12:51Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-09T23:12:49Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-09T11:13:38Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-05T23:10:22Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-05T11:10:26Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-04T23:11:45Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -135,11 +135,13 @@
   kinds:
   - GitHubRepo
   language: HTML
-  pushed_at: 2026-12-09T06:51:26Z
+  pushed_at: 2026-12-10T06:51:53Z
   version: null
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-10T06:51:53Z
   - message: 'chore: sync showcase from bazaar'
     date: 2026-12-09T06:51:25Z
   - message: 'chore: sync showcase from bazaar'
@@ -158,15 +160,13 @@
     date: 2026-12-02T06:56:20Z
   - message: 'chore: sync showcase from bazaar'
     date: 2026-12-01T06:57:09Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-11-30T06:55:24Z
 - name: minibox
   description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
   url: https://github.com/89jobrien/minibox
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-09T02:23:37Z
+  pushed_at: 2026-12-10T06:23:53Z
   version: v0.34.1
   stars: 1
   downloads: null
@@ -1122,7 +1122,7 @@
   pushed_at: 2026-11-08T07:27:21.349543Z
   version: 0.2.0
   stars: null
-  downloads: 157
+  downloads: 158
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1133,7 +1133,7 @@
   pushed_at: 2026-11-08T07:27:12.735235Z
   version: 0.2.0
   stars: null
-  downloads: 497
+  downloads: 498
   recent_commits: []
 - name: ltmx
   description: Local-first activity retrieval over Claude transcripts, git history, and notes.
@@ -1457,7 +1457,7 @@
   pushed_at: 2026-10-21T15:11:14.640357Z
   version: 0.5.0
   stars: null
-  downloads: 126
+  downloads: 127
   recent_commits: []
 - name: crux-task
   description: Project task management for crux
@@ -1490,7 +1490,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 562
+  downloads: 563
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -1512,7 +1512,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 622
+  downloads: 623
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -1523,7 +1523,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 276
+  downloads: 277
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -1545,7 +1545,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 768
+  downloads: 770
   recent_commits: []
 - name: evidra
   description: Local-first operational intelligence. Append-only observation ledger plus validated, idempotent persistence for redacted agent-harness evidence.
@@ -1642,7 +1642,7 @@
   pushed_at: 2026-10-10T05:07:11Z
   version: 0.1.2
   stars: null
-  downloads: 5078
+  downloads: 5085
   recent_commits:
   - message: 'chore(release): v0.2.0'
     date: 2026-10-10T05:04:57Z
@@ -4614,7 +4614,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 210
+  downloads: 213
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
