@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-11T11:13:42Z
+  pushed_at: 2026-12-11T23:13:41Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-11T23:13:39Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-11T11:13:40Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-07T23:13:01Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-07T11:12:32Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-06T23:10:45Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,6 +129,357 @@
   recent_commits: []
   tags:
   - plugins
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2026-12-12T06:48:24Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-12T06:48:23Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-11T06:52:05Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-10T06:51:53Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-09T06:51:25Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-08T06:44:53Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-07T06:55:04Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-06T06:42:33Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-05T06:42:47Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-04T06:45:35Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-03T06:57:59Z
+- name: minibox
+  description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
+  url: https://github.com/89jobrien/minibox
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-12T02:28:10Z
+  version: v0.34.1
+  stars: 1
+  downloads: null
+  recent_commits:
+  - message: 'Merge pull request #599 from 89jobrien/release'
+    date: 2026-10-15T16:30:52Z
+  - message: 'chore(release): update protocol drift lock for v0.34.1'
+    date: 2026-10-15T16:22:09Z
+  - message: Merge branch staging into release
+    date: 2026-10-15T16:11:24Z
+  - message: Merge branch develop into staging
+    date: 2026-10-15T16:11:24Z
+  - message: 'fix(minibox-tui): resolve clippy warnings in test module'
+    date: 2026-10-15T16:07:20Z
+  - message: Merge branch 'staging' of github.com:89jobrien/minibox into staging
+    date: 2026-10-15T15:56:51Z
+  - message: Merge branch 'staging' into release
+    date: 2026-10-15T15:56:27Z
+  - message: Merge branch 'develop' into staging
+    date: 2026-10-15T15:56:11Z
+  - message: 'refactor(ops): simplify e2e-local.nu daemon lifecycle with scoped with-env blocks'
+    date: 2026-10-15T15:55:54Z
+  - message: 'fix(minibox-signpost): suppress missing-const-for-fn clippy lint on cfg-gated functions'
+    date: 2026-10-15T15:48:37Z
+  tags:
+  - infra
+  topics:
+  - cgroups
+  - container-runtime
+  - linux
+  - namespaces
+  - oci
+  - rust
+  - systems-programming
+  readme: |-
+    # minibox
+
+    [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+
+    > **Status**: The stabilization freeze was lifted on 2026-08-18. The standing promotion
+    > gates remain in force; see [CONTRIBUTING.md](CONTRIBUTING.md) and
+    > [docs/core/STABILITY_CHECKLIST.mbx.md](docs/core/STABILITY_CHECKLIST.mbx.md).
+
+    An agent-controllable container runtime written in Rust. Daemon/CLI split, OCI image pulling,
+    Linux namespace isolation, cgroups v2 resource limits, and overlay filesystem support. Hexagonal
+    architecture keeps adapter suites swappable at startup with no recompile. A built-in MCP stdio
+    server exposes policy-gated daemon operations directly to MCP clients so agents can drive container
+    lifecycle without shelling out to the CLI.
+
+    **Status:** Active development — `v0.33.0`. Linux runs natively and is production-ready; macOS feels like native but requires `smolvm`
+    (VM-backed). See the [Platform Support](#platform-support) table.
+
+    ---
+
+    ## Why
+
+    Most container runtimes are large, opaque, and hard to embed or extend. Minibox is an
+    intentionally small Rust implementation where every layer — protocol, domain traits, adapters,
+    daemon — is readable and swappable. It exists as both a working runtime and a reference for
+    how I structure systems software in Rust: hexagonal architecture, async/sync boundaries,
+    structured tracing, property testing.
+
+    ---
+
+    ## What Works Today
+
+    ### Linux (production)
+
+    - Container lifecycle — pull, run, stop, rm, ps, pause/resume
+    - OCI image pull — Docker Hub v2 + ghcr.io, anonymous auth, parallel layers
+    - Image management — local `search`, `prune` / `rmi` with lease-based GC
+    - Bind mounts and privileged mode — `-v`/`--mount`, `--privileged`
+    - Log capture — `mbx logs <id>` for stored stdout/stderr
+    - Container events — `mbx events` streams lifecycle events
+
+    ### Experimental-ish
+
+    - **Container exec** — `setns`-based exec with PTY support (`-it`); Linux (`native`) only
+    - **Bridge networking** — veth pa
+- name: langchainx
+  description: Rust port of LangChain — LLMs, chains, agents, vector stores, document loaders
+  url: https://github.com/89jobrien/langchainx
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-12T02:27:40Z
+  version: v0.4.6
+  stars: 1
+  downloads: 1
+  recent_commits:
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:24:11Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:56:30Z
+  - message: Clarify changes in forked crate description
+    date: 2026-05-23T11:12:23Z
+  - message: 'Merge pull request #71 from 89jobrien/develop'
+    date: 2026-05-04T13:13:24Z
+  - message: 'fix(clippy): unnecessary_unwrap in text2speech and openai stream'
+    date: 2026-05-04T13:11:31Z
+  - message: 'Merge pull request #70 from 89jobrien/develop'
+    date: 2026-05-04T13:04:06Z
+  - message: 'fix(fmt): apply cargo fmt to fix CI fmt-check failures'
+    date: 2026-05-04T13:02:12Z
+  - message: 'fix(ci): add .cargo/config.toml with xtask alias'
+    date: 2026-05-04T13:00:52Z
+  - message: 'fix(ci): add .cargo/config.toml with xtask alias for CI runners'
+    date: 2026-05-04T12:59:43Z
+  - message: 'merge: harden loaders tools and vectorstores fixes #41'
+    date: 2026-05-04T12:54:46Z
+  readme: |-
+    # langchainx
+
+    Building applications with LLMs through composability, with Rust!
+
+    > **Upstream credit:** This crate is a fork of
+    > [langchain-rust](https://github.com/Abraxas-365/langchain-rust) by
+    > [Ryo Kanazawa (Abraxas-365)](https://github.com/Abraxas-365), used under the MIT License.
+    > Changes in this fork include custom error types, a three-tier e2e test suite, smolvm-based
+    > container tests, a Cargo workspace split into focused sub-crates, and ongoing architectural
+    > improvements tracked in [GitHub Issues](https://github.com/89jobrien/langchainx/issues).
+
+    ## What is this?
+
+    This is the Rust language implementation of [LangChain](https://github.com/langchain-ai/langchain).
+
+    ## Workspace Crates
+
+    The library is organized as a Cargo workspace. The root `langchainx` crate re-exports everything
+    for convenience; individual crates can be used directly for smaller dependency footprints.
+
+    | Crate                      | Contents                                              |
+    | -------------------------- | ----------------------------------------------------- |
+    | `langchainx-core`          | Shared schemas, document types, error primitives      |
+    | `langchainx-llm`           | LLM backends (OpenAI, Claude, DeepSeek, Qwen, Ollama) |
+    | `langchainx-prompt`        | Prompt templates and formatting macros                |
+    | `langchainx-memory`        | Conversation memory backends                          |
+    | `langchainx-embedding`     | Embedding backends (OpenAI, Ollama, FastEmbed, etc.)  |
+    | `langchainx-output-parsers`| Output parsers and structured extraction              |
+    | `langchainx-chain`         | Chain types (LLMChain, ConversationalChain, etc.)     |
+
+    ## Current Features
+
+    - LLMs
+        - [x] [OpenAI](https://github.com/89jobrien/langchainx/blob/main/examples/llm_openai.rs)
+        - [x] [Azure OpenAI](https://github.com/89jobrien/langchainx/blob/main/examples/llm_azure_open_ai.rs)
+        - [x] [Ollama](https://github.com/89jobrien/langchainx/blob/main/examples/llm_ollama.rs)
+- name: reap
+  description: List and close memory-hungry dev processes (Claude sessions, rust-analyzer, cargo/rustc)
+  url: https://github.com/89jobrien/reap
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-12T02:24:20Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'feat(scan): score stale dev processes and select them with close --stale'
+    date: 2026-12-12T02:24:09Z
+  - message: 'feat(close): add --pick interactive confirmation'
+    date: 2026-12-12T02:16:22Z
+  - message: 'feat(cli): add --json output for list and close plans'
+    date: 2026-12-12T02:14:34Z
+  - message: 'feat(domain): guard system users, paths, and critical services'
+    date: 2026-12-12T02:12:08Z
+  - message: 'refactor(domain): move orphan selection out of the composition root'
+    date: 2026-12-12T01:00:54Z
+  - message: 'ci: pin the fuzz target triple and scope RUSTFLAGS to the main job'
+    date: 2026-12-11T16:17:04Z
+  - message: 'ci: add fuzz smoke and Kani proof jobs'
+    date: 2026-12-11T16:06:27Z
+  - message: 'test: fuzz the process parsers and prove the etime arithmetic'
+    date: 2026-12-10T07:11:43Z
+  - message: 'test: cover remaining unit branches across domain, render, and adapters'
+    date: 2026-12-10T07:00:59Z
+  - message: 'test(domain): strengthen generated-table invariants'
+    date: 2026-12-10T06:58:41Z
+- name: hooklings
+  description: YAML-driven developer preflight checks via crux pipelines
+  url: https://github.com/89jobrien/hooklings
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-12T00:36:13Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'fix(test): give gix fixtures a local identity instead of relying on global git config'
+    date: 2026-12-12T00:35:27Z
+  - message: Merge branch 'chore/use-crates-io-crux' into main
+    date: 2026-12-11T23:39:33Z
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:23:57Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:42:19Z
+  - message: 'chore(hooklings): depend on crates.io crux 0.5 instead of local paths'
+    date: 2026-11-20T03:57:15Z
+  - message: 'chore: update handoff state after session close-out'
+    date: 2026-11-19T19:29:45Z
+  - message: 'fix: silence clippy warnings in new test files for pre-push'
+    date: 2026-11-19T19:21:50Z
+  - message: 'feat(cli): add config validate subcommand and expand test coverage'
+    date: 2026-11-19T19:20:47Z
+  - message: 'test(hooklings): add regression coverage for config-fallback fix'
+    date: 2026-11-04T07:53:16Z
+  - message: Merge branch 'feat/check-op-conflicts'
+    date: 2026-11-04T07:38:24Z
+  readme: "# hooklings\n\nYAML-driven developer preflight checks via [crux](https://github.com/89jobrien/crux) pipelines.\n\n## Install\n\n```bash\ncargo install --path crates/hooklings\n```\n\n## Usage\n\n```bash\nhooklings preflight              # run all checks, emit JSON + markdown table\nhooklings preflight --emit table # markdown table only\nhooklings check detect_shell     # run a single check\nhooklings config show            # print merged config\nhooklings record <path>...       # record paths an agent harness just touched\nhooklings checkpoint             # commit everything recorded since the last one\nhooklings status                 # show the recorded checkpoint state\n```\n\n## Checkpoint\n\nCoalesced commits for agent-driven edits. A harness records each path it touches\nwhile it works; nothing is committed at that point. At a turn boundary, one\ncheckpoint commit collects everything recorded since the last commit, so a\nfive-file refactor lands as one coherent commit instead of five broken ones.\n\n```toml\n# .hooklings.toml — opt-in per repo\n[checkpoint]\nenabled = true\n```\n\n```bash\nhooklings record src/a.rs src/b.rs   # or: hooklings record --stdin < hook.json\nhooklings checkpoint --dry-run       # preview without committing\nhooklings checkpoint                 # commit\n```\n\nCommits carry an inferred Conventional Commit subject plus a per-file stat body:\n\n```text\nfeat(src): add 2 files\n\nFiles:\n  A src/alpha.rs  +1 -0\n  M src/beta.rs   +8 -2\n\nCoalesced checkpoint: 14 edit(s) since 2026-10-02T21:37:00Z.\n```\n\nType inference is deliberately conservative. A single-file changeset classifies by\nthat file's role (tests, docs, manifests, lockfiles); all-added becomes `feat`,\nall-removed or renamed becomes `refactor`. Everything else is `chore`. `fix` is\n**never** inferred, because nothing in a diff distinguishes a repair from any other\nedit — pass `--type fix --message \"fix(parser): handle empty input\"` when it matters.\n\n### Guardrails\n\nA checkpoint refuses rather than guesses:\n\n| Refusal    "
+- name: crux
+  description: Inspectable, serializable, replayable agent execution.
+  url: https://github.com/89jobrien/crux
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-11T23:41:08Z
+  version: v0.4.2
+  stars: 1
+  downloads: null
+  recent_commits:
+  - message: 'fix(deps): bump rusqlite to 0.41 for bundled SQLite CVE-2026-119375'
+    date: 2026-12-11T23:36:36Z
+  - message: 'Merge pull request #141 from 89jobrien/develop'
+    date: 2026-12-11T15:26:09Z
+  - message: Merge branch main into develop
+    date: 2026-12-04T10:55:40Z
+  - message: 'docs: resolve TODO(docs) markers in AGENTS.md and walkthrough'
+    date: 2026-12-03T17:53:14Z
+  - message: 'docs(crux-script): mark TODO.md item 63 done'
+    date: 2026-12-03T17:53:12Z
+  - message: 'ci: add coverage report, validate examples, use RUNNER_TEMP'
+    date: 2026-12-03T17:52:44Z
+  - message: 'docs: move agent context into docs/agent-context and taskit pre-commit hook'
+    date: 2026-11-29T10:05:42Z
+  - message: 'chore(claude): remove hook entries for deleted nu scripts'
+    date: 2026-11-29T09:28:01Z
+  - message: 'docs: add crux-schema and crux-verify READMEs and fix doc drift'
+    date: 2026-11-24T00:24:32Z
+  - message: 'chore: update agent guides, drop stale test commands, extend handoff ignores'
+    date: 2026-11-23T05:26:59Z
+  tags:
+  - agents
+  readme: |-
+    # Crux
+
+    > **Website** &mdash; <https://89jobrien.github.io/crux/> &middot; source for the site is in [`site/`](site/)
+    > (landing, architecture, CLI reference, crate inventory, status, and FAQ)
+
+    Crux turns agentic execution into a typed Rust value.
+
+    Every run returns `Crux<T>`: a result or error together with the steps,
+    child runs, identity, and timing that produced it. That execution value is
+    inspectable in code, serializable as data, and replayable without
+    reconstructing the run from logs.
+
+    - **Start with YAML.** Define steps, fan-out, piping, and budgets in
+      `.crux` files while the runtime handles execution and recovery.
+    - **Use Rust when you need it.** Drop into `#[crux::agent]` for custom
+      logic, typed delegation, speculation, and confidence-based routing.
+    - **Keep execution as data.** YAML pipelines and Rust agents produce the
+      same `Crux<T>` value through the same runtime.
+
+    ## Why Crux?
+
+    A plain result tells you what happened. A trace helps explain why. A
+    checkpoint records where execution can continue. Crux keeps those concerns
+    connected instead of making callers correlate separate runtime systems:
+
+    ```text
+    Crux<T> = Result<T, CruxErr> + steps + child runs + run metadata
+    ```
+
+    The result remains typed as `T`, failures retain their causal steps,
+    delegations form a tree of child execution values, and snapshots can drive
+    replay. Observability is part of the value returned to the caller, not only
+    a side effect exported elsewhere.
+
+    ## Quick example
+
+    A pipeline as a `.crux` file:
+
+    ```yaml
+    pipeline: summarize
+    budget: { calls: 2 }
+
+    steps:
+      - step: count_words
+        handler: shell::capture
+        args:
+          cmd: "wc -w < input.txt"
+
+      - step: log_result
+        handler: ctrl::log
+    ```
+
+    Run it with the CLI:
+
+    ```bash
+    crux run pipeline.crux
+    ```
+
+    The same thing in Rust:
+
+    ```rust
+    use crux::prelude::*;
+
+    #[crux::agent]
+    async fn summarize(input: String) -> Crux<String> {
+        let count: usize = x.step("count_words", || async {
+            Ok(input.split_whitespace().count())
+        }).awai
 - name: obfsck
   description: Secret-detection and redaction CLI for pre-commit hooks
   url: https://github.com/89jobrien/obfsck
@@ -569,7 +920,7 @@
   pushed_at: 2026-12-11T19:43:15Z
   version: 0.1.0
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits:
   - message: 'fix(rslm-store): replace chunks_exact with as_chunks'
     date: 2026-12-11T19:42:44Z
@@ -601,7 +952,7 @@
   pushed_at: 2026-12-11T18:51:53.269518Z
   version: 0.4.6
   stars: null
-  downloads: 0
+  downloads: 5
   recent_commits: []
 - name: langchainx-macros
   description: Convenience macros for langchainx (tool!, etc.)
@@ -612,7 +963,7 @@
   pushed_at: 2026-12-11T18:40:19.052656Z
   version: 0.4.6
   stars: null
-  downloads: 0
+  downloads: 5
   recent_commits: []
 - name: langchainx-agent
   description: Agent abstractions and executors for langchainx
@@ -623,7 +974,7 @@
   pushed_at: 2026-12-11T18:28:51.964230Z
   version: 0.4.6
   stars: null
-  downloads: 0
+  downloads: 5
   recent_commits: []
 - name: langchainx-vectorstore
   description: Vector store backends for langchainx
@@ -634,7 +985,7 @@
   pushed_at: 2026-12-11T18:17:13.175481Z
   version: 0.4.6
   stars: null
-  downloads: 0
+  downloads: 5
   recent_commits: []
 - name: .github
   description: Default community templates (issues, PRs) for 89jobrien repositories
@@ -702,7 +1053,7 @@
   pushed_at: 2026-12-11T18:05:37.820733Z
   version: 0.4.6
   stars: null
-  downloads: 0
+  downloads: 5
   recent_commits: []
 - name: langchainx-chain
   description: Chain abstractions and implementations for langchainx
@@ -713,7 +1064,7 @@
   pushed_at: 2026-12-11T17:54:04.811713Z
   version: 0.4.6
   stars: null
-  downloads: 1
+  downloads: 13
   recent_commits: []
 - name: langchainx-tools
   description: Tool traits and implementations for langchainx
@@ -724,7 +1075,7 @@
   pushed_at: 2026-12-11T17:53:32.434477Z
   version: 0.4.6
   stars: null
-  downloads: 2
+  downloads: 6
   recent_commits: []
 - name: langchainx-text-splitter
   description: Text splitting utilities for langchainx
@@ -735,7 +1086,7 @@
   pushed_at: 2026-12-11T17:41:54.337222Z
   version: 0.4.6
   stars: null
-  downloads: 1
+  downloads: 8
   recent_commits: []
 - name: taskit
   description: Config-driven cargo xtask runner with affected-crate detection, protocol-drift tracking, and CI pipeline orchestration
@@ -1016,7 +1367,7 @@
   pushed_at: 2026-12-11T17:37:20Z
   version: 0.1.2
   stars: null
-  downloads: 5188
+  downloads: 5236
   recent_commits:
   - message: 'chore(automation): add reusable workflow caller stubs'
     date: 2026-12-11T17:37:14Z
@@ -1617,7 +1968,7 @@
   pushed_at: 2026-12-11T17:32:24Z
   version: 0.0.1
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits:
   - message: 'flow: finish release into main'
     date: 2026-09-28T13:21:42Z
@@ -1934,92 +2285,6 @@
   - message: 'docs: add gha-gen design spec'
     date: 2026-04-24T09:55:42Z
   readme: "# mlrs\n\n`mlrs` is an experimental Recursive Language Model (RLM) implementation in Rust. Rather than\nsending an entire context to a model, it asks the model to write one Rhai script at a time. Each\nscript can inspect the context, its output becomes a notebook cell, and the loop continues until\nthe script calls `done(answer)` or a safety limit is reached.\n\nThe workspace currently provides a reusable engine, OpenAI and Anthropic adapters, and an `mlrs`\nCLI with one-shot and interactive modes. Cancellation, per-cell output truncation, and notebook\ncompaction are implemented. Streaming, persistence, structured events, retry/backoff, and final\nanswer validation remain planned work.\n\n> **Implementation note:** the engine prompt advertises `rlm_call(query, ctx_fragment)`, but the\n> current Rhai environment does not register that function. Runs can inspect a context iteratively,\n> but model-requested recursive subcalls are not yet available.\n\n## How it works\n\n1. `Rlm` sends the query and notebook history to an `LlmProvider`.\n2. The provider returns a Rhai script rather than a prose answer.\n3. `mlrs-core` executes the script with a small context API.\n4. Script output is truncated if necessary and appended to the notebook.\n5. The next provider request includes the notebook; `done(...)` ends the run.\n6. After a notebook's token estimate exceeds the configured threshold, it is summarized before\n   the next provider request.\n\nThe Rhai API available to generated scripts is:\n\n| Function                | Purpose                                             |\n| ----------------------- | --------------------------------------------------- |\n| `ctx_len()`             | Return the context length in bytes.                 |\n| `ctx_slice(start, end)` | Return a byte range from the context.               |\n| `ctx_grep(pattern)`     | Return context lines matching a regular expression. |\n| `print_cell(message)`   | Add text to the current notebook cell output.       |\n| `done(answer)`      "
-- name: minibox
-  description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
-  url: https://github.com/89jobrien/minibox
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:31:27Z
-  version: v0.34.1
-  stars: 1
-  downloads: null
-  recent_commits:
-  - message: 'Merge pull request #599 from 89jobrien/release'
-    date: 2026-10-15T16:30:52Z
-  - message: 'chore(release): update protocol drift lock for v0.34.1'
-    date: 2026-10-15T16:22:09Z
-  - message: Merge branch staging into release
-    date: 2026-10-15T16:11:24Z
-  - message: Merge branch develop into staging
-    date: 2026-10-15T16:11:24Z
-  - message: 'fix(minibox-tui): resolve clippy warnings in test module'
-    date: 2026-10-15T16:07:20Z
-  - message: Merge branch 'staging' of github.com:89jobrien/minibox into staging
-    date: 2026-10-15T15:56:51Z
-  - message: Merge branch 'staging' into release
-    date: 2026-10-15T15:56:27Z
-  - message: Merge branch 'develop' into staging
-    date: 2026-10-15T15:56:11Z
-  - message: 'refactor(ops): simplify e2e-local.nu daemon lifecycle with scoped with-env blocks'
-    date: 2026-10-15T15:55:54Z
-  - message: 'fix(minibox-signpost): suppress missing-const-for-fn clippy lint on cfg-gated functions'
-    date: 2026-10-15T15:48:37Z
-  tags:
-  - infra
-  topics:
-  - cgroups
-  - container-runtime
-  - linux
-  - namespaces
-  - oci
-  - rust
-  - systems-programming
-  readme: |-
-    # minibox
-
-    [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-
-    > **Status**: The stabilization freeze was lifted on 2026-08-18. The standing promotion
-    > gates remain in force; see [CONTRIBUTING.md](CONTRIBUTING.md) and
-    > [docs/core/STABILITY_CHECKLIST.mbx.md](docs/core/STABILITY_CHECKLIST.mbx.md).
-
-    An agent-controllable container runtime written in Rust. Daemon/CLI split, OCI image pulling,
-    Linux namespace isolation, cgroups v2 resource limits, and overlay filesystem support. Hexagonal
-    architecture keeps adapter suites swappable at startup with no recompile. A built-in MCP stdio
-    server exposes policy-gated daemon operations directly to MCP clients so agents can drive container
-    lifecycle without shelling out to the CLI.
-
-    **Status:** Active development — `v0.33.0`. Linux runs natively and is production-ready; macOS feels like native but requires `smolvm`
-    (VM-backed). See the [Platform Support](#platform-support) table.
-
-    ---
-
-    ## Why
-
-    Most container runtimes are large, opaque, and hard to embed or extend. Minibox is an
-    intentionally small Rust implementation where every layer — protocol, domain traits, adapters,
-    daemon — is readable and swappable. It exists as both a working runtime and a reference for
-    how I structure systems software in Rust: hexagonal architecture, async/sync boundaries,
-    structured tracing, property testing.
-
-    ---
-
-    ## What Works Today
-
-    ### Linux (production)
-
-    - Container lifecycle — pull, run, stop, rm, ps, pause/resume
-    - OCI image pull — Docker Hub v2 + ghcr.io, anonymous auth, parallel layers
-    - Image management — local `search`, `prune` / `rmi` with lease-based GC
-    - Bind mounts and privileged mode — `-v`/`--mount`, `--privileged`
-    - Log capture — `mbx logs <id>` for stored stdout/stderr
-    - Container events — `mbx events` streams lifecycle events
-
-    ### Experimental-ish
-
-    - **Container exec** — `setns`-based exec with PTY support (`-it`); Linux (`native`) only
-    - **Bridge networking** — veth pa
 - name: langchainx-prompt
   description: Prompt templates and output parsers for langchainx
   url: https://crates.io/crates/langchainx-prompt
@@ -2029,7 +2294,7 @@
   pushed_at: 2026-12-11T17:30:27.493062Z
   version: 0.4.6
   stars: null
-  downloads: 3
+  downloads: 15
   recent_commits: []
 - name: message-extractor
   description: null
@@ -2293,106 +2558,6 @@
   - message: 'flow: sync main into develop'
     date: 2026-10-29T13:55:21Z
   readme: "# ltmx\n\nReconstruct what you actually worked on, and answer questions about it.\n\nltmx is a local-first replacement for Pieces LTM (\"Long-Term Memory\"), the\nWorkstream Pattern Engine that Pieces shipped and then disabled for users. It\nreads the durable traces already on your machine and serves them back over an\nMCP server.\n\n## The spike question\n\nBefore building anything further, this repository answers one question:\n\n> **Can local traces alone -- agent transcripts, git, notes -- answer the\n> questions Pieces LTM used to answer?**\n\nRun it against your own data:\n\n```sh\ncargo run -p ltmx-probe --release -- stats\ncargo run -p ltmx-probe --release -- eval\ncargo run -p ltmx-probe --release -- ask \"why did we switch to colima\"\n```\n\n`eval` runs the four query categories from the `pieces-ltm` skill -- temporal,\ndecision archaeology, prior art, and current-project context -- because those\nare the acceptance criteria, not a guess.\n\n## Source tiers\n\nSourcing capability is layered by cost, and each tier is behind a feature flag.\nBuild only the tier you need.\n\n| Tier | Sources                                                   | Cost                       | Feature              |\n| ---- | --------------------------------------------------------- | -------------------------- | -------------------- |\n| 0    | Claude Code transcripts (`~/.claude/projects/**/*.jsonl`) | none                       | `claude-transcripts` |\n| 0    | git history                                               | shells out to `git`        | _planned_            |\n| 0    | notes (Obsidian vault)                                    | none                       | _planned_            |\n| 1    | screen capture + OCR via `screencapture` / `tesseract`    | one `brew install`, no FFI | _planned_            |\n| 2    | Vision.framework OCR, accessibility tree                  | `objc2` bindings           | _planned_            |\n\nTier 2 is Objective-C. There is no pure-Rust path to it, so it stays optional.\nMost text "
-- name: langchainx
-  description: Rust port of LangChain — LLMs, chains, agents, vector stores, document loaders
-  url: https://github.com/89jobrien/langchainx
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:24:18Z
-  version: v0.4.6
-  stars: 1
-  downloads: null
-  recent_commits:
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:24:11Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:56:30Z
-  - message: Clarify changes in forked crate description
-    date: 2026-05-23T11:12:23Z
-  - message: 'Merge pull request #71 from 89jobrien/develop'
-    date: 2026-05-04T13:13:24Z
-  - message: 'fix(clippy): unnecessary_unwrap in text2speech and openai stream'
-    date: 2026-05-04T13:11:31Z
-  - message: 'Merge pull request #70 from 89jobrien/develop'
-    date: 2026-05-04T13:04:06Z
-  - message: 'fix(fmt): apply cargo fmt to fix CI fmt-check failures'
-    date: 2026-05-04T13:02:12Z
-  - message: 'fix(ci): add .cargo/config.toml with xtask alias'
-    date: 2026-05-04T13:00:52Z
-  - message: 'fix(ci): add .cargo/config.toml with xtask alias for CI runners'
-    date: 2026-05-04T12:59:43Z
-  - message: 'merge: harden loaders tools and vectorstores fixes #41'
-    date: 2026-05-04T12:54:46Z
-  readme: |-
-    # langchainx
-
-    Building applications with LLMs through composability, with Rust!
-
-    > **Upstream credit:** This crate is a fork of
-    > [langchain-rust](https://github.com/Abraxas-365/langchain-rust) by
-    > [Ryo Kanazawa (Abraxas-365)](https://github.com/Abraxas-365), used under the MIT License.
-    > Changes in this fork include custom error types, a three-tier e2e test suite, smolvm-based
-    > container tests, a Cargo workspace split into focused sub-crates, and ongoing architectural
-    > improvements tracked in [GitHub Issues](https://github.com/89jobrien/langchainx/issues).
-
-    ## What is this?
-
-    This is the Rust language implementation of [LangChain](https://github.com/langchain-ai/langchain).
-
-    ## Workspace Crates
-
-    The library is organized as a Cargo workspace. The root `langchainx` crate re-exports everything
-    for convenience; individual crates can be used directly for smaller dependency footprints.
-
-    | Crate                      | Contents                                              |
-    | -------------------------- | ----------------------------------------------------- |
-    | `langchainx-core`          | Shared schemas, document types, error primitives      |
-    | `langchainx-llm`           | LLM backends (OpenAI, Claude, DeepSeek, Qwen, Ollama) |
-    | `langchainx-prompt`        | Prompt templates and formatting macros                |
-    | `langchainx-memory`        | Conversation memory backends                          |
-    | `langchainx-embedding`     | Embedding backends (OpenAI, Ollama, FastEmbed, etc.)  |
-    | `langchainx-output-parsers`| Output parsers and structured extraction              |
-    | `langchainx-chain`         | Chain types (LLMChain, ConversationalChain, etc.)     |
-
-    ## Current Features
-
-    - LLMs
-        - [x] [OpenAI](https://github.com/89jobrien/langchainx/blob/main/examples/llm_openai.rs)
-        - [x] [Azure OpenAI](https://github.com/89jobrien/langchainx/blob/main/examples/llm_azure_open_ai.rs)
-        - [x] [Ollama](https://github.com/89jobrien/langchainx/blob/main/examples/llm_ollama.rs)
-- name: hooklings
-  description: YAML-driven developer preflight checks via crux pipelines
-  url: https://github.com/89jobrien/hooklings
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:24:03Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:23:57Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:42:19Z
-  - message: 'chore: update handoff state after session close-out'
-    date: 2026-11-19T19:29:45Z
-  - message: 'fix: silence clippy warnings in new test files for pre-push'
-    date: 2026-11-19T19:21:50Z
-  - message: 'feat(cli): add config validate subcommand and expand test coverage'
-    date: 2026-11-19T19:20:47Z
-  - message: 'test(hooklings): add regression coverage for config-fallback fix'
-    date: 2026-11-04T07:53:16Z
-  - message: Merge branch 'feat/check-op-conflicts'
-    date: 2026-11-04T07:38:24Z
-  - message: 'fix(hooklings): use Config::load_from_file instead of malformed fallback TOML in coalesce/handoff commands'
-    date: 2026-11-04T07:38:12Z
-  - message: 'feat(hooklings): add check-op-conflicts subcommand'
-    date: 2026-11-03T23:59:54Z
-  - message: 'config: make handoff db path approachable with default_db() helper'
-    date: 2026-11-03T17:13:15Z
-  readme: "# hooklings\n\nYAML-driven developer preflight checks via [crux](https://github.com/89jobrien/crux) pipelines.\n\n## Install\n\n```bash\ncargo install --path crates/hooklings\n```\n\n## Usage\n\n```bash\nhooklings preflight              # run all checks, emit JSON + markdown table\nhooklings preflight --emit table # markdown table only\nhooklings check detect_shell     # run a single check\nhooklings config show            # print merged config\nhooklings record <path>...       # record paths an agent harness just touched\nhooklings checkpoint             # commit everything recorded since the last one\nhooklings status                 # show the recorded checkpoint state\n```\n\n## Checkpoint\n\nCoalesced commits for agent-driven edits. A harness records each path it touches\nwhile it works; nothing is committed at that point. At a turn boundary, one\ncheckpoint commit collects everything recorded since the last commit, so a\nfive-file refactor lands as one coherent commit instead of five broken ones.\n\n```toml\n# .hooklings.toml — opt-in per repo\n[checkpoint]\nenabled = true\n```\n\n```bash\nhooklings record src/a.rs src/b.rs   # or: hooklings record --stdin < hook.json\nhooklings checkpoint --dry-run       # preview without committing\nhooklings checkpoint                 # commit\n```\n\nCommits carry an inferred Conventional Commit subject plus a per-file stat body:\n\n```text\nfeat(src): add 2 files\n\nFiles:\n  A src/alpha.rs  +1 -0\n  M src/beta.rs   +8 -2\n\nCoalesced checkpoint: 14 edit(s) since 2026-10-02T21:37:00Z.\n```\n\nType inference is deliberately conservative. A single-file changeset classifies by\nthat file's role (tests, docs, manifests, lockfiles); all-added becomes `feat`,\nall-removed or renamed becomes `refactor`. Everything else is `chore`. `fix` is\n**never** inferred, because nothing in a diff distinguishes a repair from any other\nedit — pass `--type fix --message \"fix(parser): handle empty input\"` when it matters.\n\n### Guardrails\n\nA checkpoint refuses rather than guesses:\n\n| Refusal    "
 - name: hj
   description: Handoff state, reconciliation, rendering, and handup surveys
   url: https://github.com/89jobrien/hj
@@ -2608,7 +2773,7 @@
   pushed_at: 2026-12-11T17:23:44Z
   version: 0.1.0
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits:
   - message: 'chore(automation): add reusable workflow caller stubs'
     date: 2026-12-11T17:23:39Z
@@ -3191,108 +3356,6 @@
   tags:
   - tools
   readme: "# looprs\n\nA Rust LLM agent loop CLI. Tools, loops, and conditions — no convoluted markdown parsing system.\n\n## Install\n\n```bash\ngit clone https://github.com/89jobrien/looprs.git\ncd looprs\ncargo build --release\n./target/release/looprs\n# or: cargo install --path crates/looprs-cli\n```\n\n## Local env\n\n```bash\ncp .envrc.example .envrc\ndirenv allow\n```\n\n## Configure\n\nPick a provider:\n\n```bash\n# Anthropic\nexport ANTHROPIC_API_KEY=\"sk-ant-...\"\nlooprs\n\n# OpenAI\nexport OPENAI_API_KEY=\"sk-...\"\nexport MODEL=\"gpt-4-turbo\"\nlooprs\n\n# Local (Ollama)\nollama serve  # in another terminal\nexport PROVIDER=\"local\"\nlooprs\n\n# Gemini\nexport GEMINI_API_KEY=\"...\"\nexport PROVIDER=\"gemini\"          # or: google\nlooprs\n\n# SDK-backed providers\nexport PROVIDER=\"openai-sdk\"      # openai-sdk | anthropic-sdk | claude-sdk\nlooprs\n```\n\nPersistent config: `.looprs/provider.json`. All env options: `.env.example`.\n\n## Built-in Tools\n\nThese are tool capabilities exposed to the model during a session (not slash commands typed at the REPL).\n\n| Tool | Description |\n|------|-------------|\n| `read` | Read files with line pagination |\n| `write` | Create or overwrite files |\n| `edit` | Replace text in files |\n| `glob` | Find files by name pattern (faster with `fd`) |\n| `grep` | Search file contents (faster with `rg`) |\n| `nu` | Execute a Nushell command |\n| `bash` | Execute shell commands |\n\nOptional speedups (auto-detected, falls back to pure Rust):\n\n```bash\ncargo install ripgrep fd-find\n```\n\n## File References\n\nReference files in prompts with `@filename` syntax — contents are injected into the conversation.\n\n```\nRefactor @crates/looprs-cli/src/main.rs for better error handling\nCompare @crates/looprs/src/agent.rs and @crates/looprs/src/api.rs\n```\n\n## Extensibility\n\nThe `.looprs/` directory defines repo-local agent configuration. All extension points support dual-source loading: user-level (`~/.looprs/`) and repo-level (`.looprs/`), with repo taking precedence.\n\n```\n.looprs/\n├── provider.json          # "
-- name: crux
-  description: Inspectable, serializable, replayable agent execution.
-  url: https://github.com/89jobrien/crux
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:21:32Z
-  version: v0.4.2
-  stars: 1
-  downloads: null
-  recent_commits:
-  - message: 'Merge pull request #141 from 89jobrien/develop'
-    date: 2026-12-11T15:26:09Z
-  - message: Merge branch main into develop
-    date: 2026-12-04T10:55:40Z
-  - message: 'docs: resolve TODO(docs) markers in AGENTS.md and walkthrough'
-    date: 2026-12-03T17:53:14Z
-  - message: 'docs(crux-script): mark TODO.md item 63 done'
-    date: 2026-12-03T17:53:12Z
-  - message: 'ci: add coverage report, validate examples, use RUNNER_TEMP'
-    date: 2026-12-03T17:52:44Z
-  - message: 'docs: move agent context into docs/agent-context and taskit pre-commit hook'
-    date: 2026-11-29T10:05:42Z
-  - message: 'chore(claude): remove hook entries for deleted nu scripts'
-    date: 2026-11-29T09:28:01Z
-  - message: 'docs: add crux-schema and crux-verify READMEs and fix doc drift'
-    date: 2026-11-24T00:24:32Z
-  - message: 'chore: update agent guides, drop stale test commands, extend handoff ignores'
-    date: 2026-11-23T05:26:59Z
-  - message: 'docs: use crux-dsl and crux-dsl-cli names in site and conformance'
-    date: 2026-11-23T05:17:59Z
-  tags:
-  - agents
-  readme: |-
-    # Crux
-
-    > **Website** &mdash; <https://89jobrien.github.io/crux/> &middot; source for the site is in [`site/`](site/)
-    > (landing, architecture, CLI reference, crate inventory, status, and FAQ)
-
-    Crux turns agentic execution into a typed Rust value.
-
-    Every run returns `Crux<T>`: a result or error together with the steps,
-    child runs, identity, and timing that produced it. That execution value is
-    inspectable in code, serializable as data, and replayable without
-    reconstructing the run from logs.
-
-    - **Start with YAML.** Define steps, fan-out, piping, and budgets in
-      `.crux` files while the runtime handles execution and recovery.
-    - **Use Rust when you need it.** Drop into `#[crux::agent]` for custom
-      logic, typed delegation, speculation, and confidence-based routing.
-    - **Keep execution as data.** YAML pipelines and Rust agents produce the
-      same `Crux<T>` value through the same runtime.
-
-    ## Why Crux?
-
-    A plain result tells you what happened. A trace helps explain why. A
-    checkpoint records where execution can continue. Crux keeps those concerns
-    connected instead of making callers correlate separate runtime systems:
-
-    ```text
-    Crux<T> = Result<T, CruxErr> + steps + child runs + run metadata
-    ```
-
-    The result remains typed as `T`, failures retain their causal steps,
-    delegations form a tree of child execution values, and snapshots can drive
-    replay. Observability is part of the value returned to the caller, not only
-    a side effect exported elsewhere.
-
-    ## Quick example
-
-    A pipeline as a `.crux` file:
-
-    ```yaml
-    pipeline: summarize
-    budget: { calls: 2 }
-
-    steps:
-      - step: count_words
-        handler: shell::capture
-        args:
-          cmd: "wc -w < input.txt"
-
-      - step: log_result
-        handler: ctrl::log
-    ```
-
-    Run it with the CLI:
-
-    ```bash
-    crux run pipeline.crux
-    ```
-
-    The same thing in Rust:
-
-    ```rust
-    use crux::prelude::*;
-
-    #[crux::agent]
-    async fn summarize(input: String) -> Crux<String> {
-        let count: usize = x.step("count_words", || async {
-            Ok(input.split_whitespace().count())
-        }).awai
 - name: agentlint
   description: Linter for AI coding agent harness files (Claude Code, Codex, Cursor, Gemini, OpenCode, Pi)
   url: https://github.com/89jobrien/agentlint
@@ -3335,7 +3398,7 @@
   pushed_at: 2026-12-11T17:19:01.093452Z
   version: 0.4.6
   stars: null
-  downloads: 4
+  downloads: 15
   recent_commits: []
 - name: langchainx-llm
   description: LLM backends and traits for langchainx
@@ -3346,7 +3409,7 @@
   pushed_at: 2026-12-11T17:07:36.036178Z
   version: 0.4.6
   stars: null
-  downloads: 3
+  downloads: 15
   recent_commits: []
 - name: langchainx-embedding
   description: Embedding backends for langchainx
@@ -3357,7 +3420,7 @@
   pushed_at: 2026-12-11T16:55:42.024761Z
   version: 0.4.6
   stars: null
-  downloads: 1
+  downloads: 11
   recent_commits: []
 - name: langchainx-output-parsers
   description: Output parsers for langchainx
@@ -3368,7 +3431,7 @@
   pushed_at: 2026-12-11T16:43:40.239988Z
   version: 0.4.6
   stars: null
-  downloads: 7
+  downloads: 18
   recent_commits: []
 - name: langchainx-core
   description: Core schemas, traits, and types for langchainx
@@ -3379,7 +3442,7 @@
   pushed_at: 2026-12-11T16:43:16.270777Z
   version: 0.4.6
   stars: null
-  downloads: 20
+  downloads: 34
   recent_commits: []
 - name: langchainx-diagnostics
   description: Shared diagnostic contracts for langchainx
@@ -3390,39 +3453,8 @@
   pushed_at: 2026-12-11T16:31:10.620435Z
   version: 0.4.6
   stars: null
-  downloads: 22
+  downloads: 38
   recent_commits: []
-- name: reap
-  description: List and close memory-hungry dev processes (Claude sessions, rust-analyzer, cargo/rustc)
-  url: https://github.com/89jobrien/reap
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T16:17:16Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'ci: pin the fuzz target triple and scope RUSTFLAGS to the main job'
-    date: 2026-12-11T16:17:04Z
-  - message: 'ci: add fuzz smoke and Kani proof jobs'
-    date: 2026-12-11T16:06:27Z
-  - message: 'test: fuzz the process parsers and prove the etime arithmetic'
-    date: 2026-12-10T07:11:43Z
-  - message: 'test: cover remaining unit branches across domain, render, and adapters'
-    date: 2026-12-10T07:00:59Z
-  - message: 'test(domain): strengthen generated-table invariants'
-    date: 2026-12-10T06:58:41Z
-  - message: 'test: add binary and ps adapter integration tests'
-    date: 2026-12-10T06:19:11Z
-  - message: 'refactor: expose domain and infra as a library target'
-    date: 2026-12-10T06:18:59Z
-  - message: 'fix(ps): reject overflowing etime instead of wrapping'
-    date: 2026-12-10T03:39:31Z
-  - message: 'feat(list): add --orphans for detached processes'
-    date: 2026-12-10T03:29:25Z
-  - message: 'test(domain): property-check forest partition and duration parsing'
-    date: 2026-12-10T03:29:00Z
 - name: devloop-components
   description: Shared domain models, ports, and services for devloop
   url: https://crates.io/crates/devloop-components
@@ -3432,7 +3464,7 @@
   pushed_at: 2026-12-11T16:13:28.922243Z
   version: 0.2.0
   stars: null
-  downloads: 2
+  downloads: 3
   recent_commits: []
 - name: rslm-harness
   description: Test harness and provider testing for rslm
@@ -3443,7 +3475,7 @@
   pushed_at: 2026-12-11T15:53:30.433509Z
   version: 0.1.0
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits: []
 - name: rslm-core
   description: RLM loop and Rhai environment for recursive language model inference
@@ -3454,7 +3486,7 @@
   pushed_at: 2026-12-11T15:43:30.679248Z
   version: 0.1.0
   stars: null
-  downloads: 8
+  downloads: 9
   recent_commits: []
 - name: rslm-store
   description: Session and cell storage for rslm (SQLite backend)
@@ -3465,7 +3497,7 @@
   pushed_at: 2026-12-11T15:33:54.668771Z
   version: 0.1.0
   stars: null
-  downloads: 6
+  downloads: 7
   recent_commits: []
 - name: notfiles
   description: Nix-based dotfiles and system configuration
@@ -3511,7 +3543,7 @@
   pushed_at: 2026-12-11T15:23:43.259386Z
   version: 0.1.0
   stars: null
-  downloads: 11
+  downloads: 12
   recent_commits: []
 - name: evidra-adapters
   description: Operational evidence source adapters for Evidra
@@ -3522,7 +3554,7 @@
   pushed_at: 2026-12-11T15:21:03.647862Z
   version: 0.1.0
   stars: null
-  downloads: 5
+  downloads: 6
   recent_commits: []
 - name: evidra-store
   description: Local persistence adapters for Evidra
@@ -3533,7 +3565,7 @@
   pushed_at: 2026-12-11T15:20:58.839998Z
   version: 0.1.0
   stars: null
-  downloads: 5
+  downloads: 6
   recent_commits: []
 - name: evidra-core
   description: Domain model and ports for Evidra operational evidence
@@ -3544,39 +3576,8 @@
   pushed_at: 2026-12-11T15:20:52.391060Z
   version: 0.1.0
   stars: null
-  downloads: 11
+  downloads: 12
   recent_commits: []
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
-  kinds:
-  - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-11T06:52:06Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-11T06:52:05Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-10T06:51:53Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-09T06:51:25Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-08T06:44:53Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-07T06:55:04Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-06T06:42:33Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-05T06:42:47Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-04T06:45:35Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-03T06:57:59Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-02T06:56:20Z
 - name: godmode
   description: Rust-native development methodology for Claude Code, Codex, and OpenCode
   url: https://github.com/89jobrien/godmode
@@ -3823,7 +3824,7 @@
   pushed_at: 2026-10-21T15:18:58.580158Z
   version: 0.5.0
   stars: null
-  downloads: 289
+  downloads: 291
   recent_commits: []
 - name: crux-plugin
   description: Subprocess plugin host for crux pipelines
@@ -3834,7 +3835,7 @@
   pushed_at: 2026-10-21T15:18:33.863232Z
   version: 0.5.0
   stars: null
-  downloads: 109
+  downloads: 111
   recent_commits: []
 - name: crux-stdlib
   description: Standard library handlers for crux-script pipelines (fs, git, json, text, ctrl)
@@ -3845,7 +3846,7 @@
   pushed_at: 2026-10-21T15:18:25.883489Z
   version: 0.5.0
   stars: null
-  downloads: 107
+  downloads: 109
   recent_commits: []
 - name: crux-typesafe
   description: TypeSafe System One judgment handlers for crux-script pipelines (calibrated score, choice, and noul)
@@ -3856,7 +3857,7 @@
   pushed_at: 2026-10-21T15:18:17.671439Z
   version: 0.5.0
   stars: null
-  downloads: 69
+  downloads: 71
   recent_commits: []
 - name: crux-baml
   description: BAML-powered LLM handlers for crux-script pipelines (analyze, confidence, complete, extract, decompose, plan)
@@ -3867,7 +3868,7 @@
   pushed_at: 2026-10-21T15:17:53.824838Z
   version: 0.5.0
   stars: null
-  downloads: 127
+  downloads: 129
   recent_commits: []
 - name: crux-regression
   description: Golden trace regression storage and evaluation for Crux
@@ -3900,7 +3901,7 @@
   pushed_at: 2026-10-21T15:11:06.092988Z
   version: 0.5.0
   stars: null
-  downloads: 122
+  downloads: 124
   recent_commits: []
 - name: crux-script
   description: YAML-driven pipeline scripting for the crux agentic DSL
@@ -3911,7 +3912,7 @@
   pushed_at: 2026-10-21T15:10:51.008547Z
   version: 0.5.0
   stars: null
-  downloads: 271
+  downloads: 273
   recent_commits: []
 - name: crux-runtime
   description: Core types, traits, and runtime for the crux agentic DSL
@@ -3922,7 +3923,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 563
+  downloads: 565
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -3944,7 +3945,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 623
+  downloads: 625
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -3955,7 +3956,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 287
+  downloads: 289
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -3966,7 +3967,7 @@
   pushed_at: 2026-10-21T15:09:57.606285Z
   version: 0.5.0
   stars: null
-  downloads: 243
+  downloads: 245
   recent_commits: []
 - name: crux-types
   description: Serializable wire-format types for the crux agentic DSL
@@ -3977,7 +3978,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 780
+  downloads: 782
   recent_commits: []
 - name: sifter
   description: Evidence-driven portfolio triage for public repositories
@@ -5033,7 +5034,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 246
+  downloads: 255
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
