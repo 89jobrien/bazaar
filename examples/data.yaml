@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-13T11:12:27Z
+  pushed_at: 2026-12-13T23:12:25Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-13T23:12:23Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-13T11:12:25Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-09T23:12:49Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-09T11:13:38Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-08T23:11:40Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,13 +129,236 @@
   recent_commits: []
   tags:
   - plugins
+- name: sparkfile
+  description: YAML-backed project scaffolder
+  url: https://github.com/89jobrien/sparkfile
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-14T10:37:18Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:37:22Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:54:07Z
+  - message: 'feat(site): capture the CLI surface by running each binary'
+    date: 2026-10-02T03:20:54Z
+  - message: 'feat(site): render shell examples as terminal components'
+    date: 2026-10-01T21:15:41Z
+  - message: 'feat(site): derive site sections from the codebase and the README'
+    date: 2026-10-01T21:06:39Z
+  - message: 'feat(cli): tell repo-site users to enable Pages'
+    date: 2026-10-01T10:43:29Z
+  - message: 'feat(site): add the missing Pages deploy workflow'
+    date: 2026-10-01T01:21:46Z
+  - message: 'fix(site): add the missing nav class across every page'
+    date: 2026-10-01T00:02:56Z
+  - message: 'feat(scaffold): add a repo-site preset and sparkfile''s own reference site'
+    date: 2026-09-30T22:49:15Z
+  - message: 'feat(domain,scaffold,fs): mark public types #[non_exhaustive] [moa-review]'
+    date: 2026-07-14T15:23:50Z
+  readme: |
+    # sparkfile
+
+    Project scaffolding CLI for creating new projects with consistent workspace conventions.
+
+    ## Usage
+
+    - `sparkfile new rust-cli <name>`
+    - `sparkfile new rust-cli <name> --description "Short description"`
+    - `sparkfile new rust-cli <name> --root /path/to/workspace`
+    - `sparkfile new repo-site <name> --description "Short description"`
+
+    The `rust-cli` preset creates a Rust 2024 CLI skeleton with local guidance, validation commands, ignore rules, and handoff context.
+
+    The `repo-site` preset creates a GitHub Pages reference site: `site/index.html`, a complete `tokens.css` defining all 62 tokens the shared layer references, a `signature.css` stub, `.nojekyll`, and a deploy workflow. The generated site passes `validate-css.mjs` as-is; what it does not contain is real content. Every placeholder is marked `REPLACE`.
+
+    ```bash
+    sparkfile new repo-site kiln --root ~/dev
+    bash ~/.agents/skills/repo-reference-site/scripts/fetch-fonts.sh ~/dev/kiln \
+      "ibm-plex-sans:var" "ibm-plex-mono:400" "ibm-plex-mono:700"
+    bash ~/.agents/skills/repo-reference-site/scripts/assemble-css.sh ~/dev/kiln \
+      ~/dev/kiln/site/tokens.css ~/dev/kiln/site/signature.css
+    ```
+
+    Run it against a directory whose `site/` does not already exist: generated files never overwrite existing paths.
+
+    ## Development
+
+    - `just check`: run `cargo check --all-targets`
+    - `just lint`: run `cargo clippy --all-targets -- -D warnings`
+    - `just test`: run `cargo test`
+    - `just gate`: run the local validation gate
+- name: maid
+  description: File organiser CLI — sorts, converts, and routes files to Obsidian vaults
+  url: https://github.com/89jobrien/maid
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-14T07:34:42Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:24:39Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:43:24Z
+  - message: 'fix(ci): grant checks:write to the dependency audit job (#8)'
+    date: 2026-12-11T16:26:01Z
+  - message: 'fix: green main CI (journal test ordering, serde_json advisories) (#6)'
+    date: 2026-12-11T16:18:04Z
+  - message: 'chore(deps): bump actions/checkout from 4 to 7 (#5)'
+    date: 2026-12-11T15:57:01Z
+  - message: 'chore(deps): bump dirs from 6.0.0 to 7.0.0 (#2)'
+    date: 2026-12-11T15:56:33Z
+  - message: Merge branch feat/project-maid-toml
+    date: 2026-11-17T21:54:33Z
+  - message: 'chore(release): bump filemaid to 0.2.0'
+    date: 2026-11-17T21:54:31Z
+  - message: 'feat: filename routes, audit-based secret gate, project maid.toml'
+    date: 2026-11-17T21:42:06Z
+  - message: Merge branch 'chore/reference-site-header-rename'
+    date: 2026-10-02T21:36:55Z
+  readme: |-
+    # maid
+
+    A clean, fast CLI tool that organises files in a directory by sorting them into
+    subfolders based on their file type. Built with Rust.
+
+    ```text
+    Downloads/
+    ├── invoice.pdf
+    ├── photo.jpg
+    ├── notes.txt
+    └── script.py
+            ↓  maid run
+    Downloads/
+    ├── documents/
+    │   ├── invoice.pdf
+    │   └── notes.txt
+    ├── images/
+    │   └── photo.jpg
+    └── code/
+        └── script.py
+    ```
+
+    ---
+
+    ## Features
+
+    - **Preview** — see exactly what would happen before any files are moved
+    - **Organise** — sort files into subfolders by type with a single command
+    - **Undo** — reverse the most recent run in a directory
+    - **Convert** — turn documents into markdown and archive the original
+    - **Quarantine** — route files that fail a secret scan out of the vault
+    - **Safe** — hidden files and subdirectories are never touched
+
+    ---
+
+    ## Installation
+
+    ### Prerequisites
+
+    - [Rust](https://www.rust-lang.org/tools/install) (1.88 or higher — the crate
+      uses edition 2024 and a let-chain, stable since 1.88. CI verifies this floor.)
+
+    ### Build from source
+
+    ```bash
+    git clone https://github.com/89jobrien/maid.git
+    cd maid
+    cargo install --path .
+    ```
+
+    After installation, `maid` is available from anywhere in your terminal.
+
+    ### Optional external tools
+
+    Maid shells out to these when your config asks for them. All are optional and
+    detected at call time — if one is missing, the affected step is skipped and a
+    warning is printed.
+
+    | Tool            | Used for                                   |
+    | --------------- | ------------------------------------------ |
+    | `pandoc`        | Document → markdown conversion             |
+    | `marker_single` | OCR-heavy documents → markdown (PDF/image) |
+    | `mutool`        | Fast text extraction from PDFs             |
+    | `obfsck`        | Secret scan gating `.md`/`.mdx` and output |
+
+    ### Secret scanning
+
+    `.md`/`.mdx` files and converted output are scanned with
+    `obfsck redact --audit` before being filed. Maid
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2026-12-14T07:03:19Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-14T07:03:18Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-13T06:48:39Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-12T06:48:23Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-11T06:52:05Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-10T06:51:53Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-09T06:51:25Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-08T06:44:53Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-07T06:55:04Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-06T06:42:33Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-05T06:42:47Z
+- name: plugin-forge
+  description: Build and verify agent harness plugins
+  url: https://github.com/89jobrien/plugin-forge
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-14T06:02:58Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:32:37Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:49:20Z
+  - message: 'feat: scaffold plugin-forge, a builder and verifier for harness plugins'
+    date: 2026-09-30T21:27:21Z
+  readme: |
+    # plugin-forge
+
+    Build and verify agent harness plugins
+
+    ## Development
+
+    - `just check`: run `cargo check --all-targets`
+    - `just lint`: run `cargo clippy --all-targets -- -D warnings`
+    - `just test`: run `cargo test`
+    - `just gate`: run format, lint, and test gates
 - name: minibox
   description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
   url: https://github.com/89jobrien/minibox
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-13T12:12:56Z
+  pushed_at: 2026-12-14T02:32:23Z
   version: v0.34.1
   stars: 1
   downloads: null
@@ -216,6 +439,71 @@
     - **Container exec** — `setns`-based exec with PTY support (`mbx exec -i`, or `--tty -i`);
       Linux (`native`) only
     - **Bridge
+- name: braid
+  description: Personal agent platform — Rust workspace
+  url: https://github.com/89jobrien/braid
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-14T01:56:28Z
+  version: v0.3.0
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:20:37Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:38:03Z
+  - message: 'chore: integrate crates.io release preparation'
+    date: 2026-08-26T19:08:31Z
+  - message: 'chore(release): prepare crates for 0.3.0'
+    date: 2026-08-26T19:01:04Z
+  - message: 'feat: add Nushell completion generation'
+    date: 2026-08-05T18:09:52Z
+  - message: 'fix: scope unwrap_used clippy lint to non-test code in braid'
+    date: 2026-07-22T08:45:29Z
+  - message: 'feat(braid-tui): split monolithic app.rs into focused modules + harness UI'
+    date: 2026-07-14T01:38:48Z
+  - message: 'chore: unify workspace dependencies via cargo-rail'
+    date: 2026-07-13T07:46:18Z
+  - message: 'chore: rename braid-core -> braid-engine (name taken on crates.io)'
+    date: 2026-07-13T07:39:22Z
+  - message: 'chore: add crates.io publish metadata to workspace'
+    date: 2026-07-13T07:32:10Z
+  readme: |
+    # Braid
+
+    Rust-first workspace for the Braid personal agent platform.
+
+    ## Crates
+
+    **Phase 1 — Core**
+    - `braid-model`: canonical domain types (messages, tool calls, transcripts, context)
+    - `braid-ports`: inner-ring port traits (`Provider`, `ToolExecutor`, `EventSink`, `SessionStorage`, `ContextProvider`)
+    - `braid-core`: runtime engine (`Engine<P, T, S, R, C>`), `SimpleLoopPlanner`, tool registry
+    - `braid-providers`: provider adapters (`MockProvider`, `OpenAiProvider`)
+    - `braid-cli`: thin operator entrypoint for local runs
+
+    **Phase 2 — Safety**
+    - `braid-redact`: `RedactionPipeline` with ordered rule chain (secrets, env vars, home paths)
+    - `braid-hooks`: `HookedExecutor` wrapping any `ToolExecutor` with pre/post hook gating
+    - `braid-mcp`: MCP server over stdio (JSON-RPC), tool registration and dispatch
+    - `braid-observe`: session event store; persists `Event` stream to disk
+
+    **Phase 3 — Context**
+    - `braid-context`: context assembly from `DoobSource` (todos) and `RepoSource` (git diff/log); two-stage compaction (staleness filter + token budget with rolling LLM summarization); injected into engine at session start via `ContextProvider` port
+
+    **UI**
+    - `braid-tui`: multi-pane session inspector (Ratatui)
+
+    ## Docs
+
+    - [Planning Docs](./docs/planning/README.md)
+    - [Workspace Overview](./docs/architecture/workspace-overview.md)
+    - [Braid](./docs/planning/Braid.md)
+    - [Braid - Rust Workspace Blueprint](./docs/planning/Braid%20-%20Rust%20Workspace%20Blueprint.md)
+    - [Braid - Rust Workspace Spec](./docs/planning/Braid%20-%20Rust%20Workspace%20Spec.md)
+    - [Braid - Crate Implementation Checklist](./docs/planning/Braid%20-%20Crate%20Implementation%20Checklist.md)
 - name: langchainx
   description: Rust port of LangChain — LLMs, chains, agents, vector stores, document loaders
   url: https://github.com/89jobrien/langchainx
@@ -294,7 +582,7 @@
   pushed_at: 2026-12-13T11:20:04.127430Z
   version: 0.1.0
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits: []
 - name: tailnet-tools
   description: 'Reusable tailnet tool crates: geo, device status, config parsing'
@@ -366,7 +654,7 @@
   pushed_at: 2026-12-13T11:19:21.915290Z
   version: 0.1.0
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits: []
 - name: tailgeo
   description: Location fixes, GPX/OwnTracks parsing, trip odometer, geofences, and slippy-tile math for tailnet tools
@@ -377,39 +665,8 @@
   pushed_at: 2026-12-13T11:19:20.062639Z
   version: 0.1.0
   stars: null
-  downloads: 1
+  downloads: 2
   recent_commits: []
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
-  kinds:
-  - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-13T06:48:39Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-13T06:48:39Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-12T06:48:23Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-11T06:52:05Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-10T06:51:53Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-09T06:51:25Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-08T06:44:53Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-07T06:55:04Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-06T06:42:33Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-05T06:42:47Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-04T06:45:35Z
 - name: phonekit
   description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
   url: https://github.com/89jobrien/phonekit
@@ -420,7 +677,7 @@
   pushed_at: 2026-12-12T18:39:49Z
   version: 0.1.1
   stars: null
-  downloads: 7
+  downloads: 9
   recent_commits:
   - message: 'docs: update handoff'
     date: 2026-12-12T18:39:45Z
@@ -554,7 +811,7 @@
   pushed_at: 2026-12-12T18:04:36.882193Z
   version: 0.1.0
   stars: null
-  downloads: 2
+  downloads: 3
   recent_commits: []
 - name: reap
   description: List and close memory-hungry dev processes (Claude sessions, rust-analyzer, cargo/rustc)
@@ -1535,69 +1792,6 @@
   - message: 'feat(testes-mutation): add mutate! macro with declaration, evidence, and assessment'
     date: 2026-11-24T18:09:02Z
   readme: "# testes\n\nRust testing declarations, native harnesses, and execution evidence for eight test dimensions: unit, property, fuzz, model check, conformance, integration, regression, and mutation.\n\ntestes is not a test runner. It lets a project state a verification claim, runs it through the native Rust test machinery or a port, and records what was actually executed. A deferral, an unavailable capability, or an unimplemented backend is reported as not executed, never as a pass.\n\n## Workspace\n\n| Crate                                                | Dimension               | Macro          | Status                                                               |\n| ---------------------------------------------------- | ----------------------- | -------------- | -------------------------------------------------------------------- |\n| [`testes-core`](testes-core/README.md)               | Shared types and traits | none           | Declaration, evidence, and policy types; ports                       |\n| [`testes-unit`](testes-unit/README.md)               | Unit                    | `unit!`        | Implemented                                                          |\n| [`testes-property`](testes-property/README.md)       | Property                | `property!`    | Implemented (Proptest)                                               |\n| [`testes-fuzz`](testes-fuzz/README.md)               | Fuzz                    | `fuzz!`        | Implemented as an in-process seed-corpus runner; not coverage-guided |\n| [`testes-model-check`](testes-model-check/README.md) | Model check             | `prove!`       | Implemented as a `ModelCheckBackend` port; no verifier bundled       |\n| [`testes-conformance`](testes-conformance/README.md) | Conformance             | `conformance!` | Not implemented                                                      |\n| [`testes-integration`](testes-integration/README.md) | Integration             | `integration!` | Implemented                           "
-- name: sparkfile
-  description: YAML-backed project scaffolder
-  url: https://github.com/89jobrien/sparkfile
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:37:27Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:37:22Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:54:07Z
-  - message: 'feat(site): capture the CLI surface by running each binary'
-    date: 2026-10-02T03:20:54Z
-  - message: 'feat(site): render shell examples as terminal components'
-    date: 2026-10-01T21:15:41Z
-  - message: 'feat(site): derive site sections from the codebase and the README'
-    date: 2026-10-01T21:06:39Z
-  - message: 'feat(cli): tell repo-site users to enable Pages'
-    date: 2026-10-01T10:43:29Z
-  - message: 'feat(site): add the missing Pages deploy workflow'
-    date: 2026-10-01T01:21:46Z
-  - message: 'fix(site): add the missing nav class across every page'
-    date: 2026-10-01T00:02:56Z
-  - message: 'feat(scaffold): add a repo-site preset and sparkfile''s own reference site'
-    date: 2026-09-30T22:49:15Z
-  - message: 'feat(domain,scaffold,fs): mark public types #[non_exhaustive] [moa-review]'
-    date: 2026-07-14T15:23:50Z
-  readme: |
-    # sparkfile
-
-    Project scaffolding CLI for creating new projects with consistent workspace conventions.
-
-    ## Usage
-
-    - `sparkfile new rust-cli <name>`
-    - `sparkfile new rust-cli <name> --description "Short description"`
-    - `sparkfile new rust-cli <name> --root /path/to/workspace`
-    - `sparkfile new repo-site <name> --description "Short description"`
-
-    The `rust-cli` preset creates a Rust 2024 CLI skeleton with local guidance, validation commands, ignore rules, and handoff context.
-
-    The `repo-site` preset creates a GitHub Pages reference site: `site/index.html`, a complete `tokens.css` defining all 62 tokens the shared layer references, a `signature.css` stub, `.nojekyll`, and a deploy workflow. The generated site passes `validate-css.mjs` as-is; what it does not contain is real content. Every placeholder is marked `REPLACE`.
-
-    ```bash
-    sparkfile new repo-site kiln --root ~/dev
-    bash ~/.agents/skills/repo-reference-site/scripts/fetch-fonts.sh ~/dev/kiln \
-      "ibm-plex-sans:var" "ibm-plex-mono:400" "ibm-plex-mono:700"
-    bash ~/.agents/skills/repo-reference-site/scripts/assemble-css.sh ~/dev/kiln \
-      ~/dev/kiln/site/tokens.css ~/dev/kiln/site/signature.css
-    ```
-
-    Run it against a directory whose `site/` does not already exist: generated files never overwrite existing paths.
-
-    ## Development
-
-    - `just check`: run `cargo check --all-targets`
-    - `just lint`: run `cargo clippy --all-targets -- -D warnings`
-    - `just test`: run `cargo test`
-    - `just gate`: run the local validation gate
 - name: slashcrux
   description: Shared vocabulary types for the Slash and Crux agentic Rust ecosystem
   url: https://github.com/89jobrien/slashcrux
@@ -1608,7 +1802,7 @@
   pushed_at: 2026-12-11T17:37:20Z
   version: 0.1.2
   stars: null
-  downloads: 5438
+  downloads: 5447
   recent_commits:
   - message: 'chore(automation): add reusable workflow caller stubs'
     date: 2026-12-11T17:37:14Z
@@ -2016,34 +2210,6 @@
 
     --- session-4: confident execution ---
       score: 0.93  |  success_rate: 100%  |  avg_confide
-- name: plugin-forge
-  description: Build and verify agent harness plugins
-  url: https://github.com/89jobrien/plugin-forge
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:32:42Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:32:37Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:49:20Z
-  - message: 'feat: scaffold plugin-forge, a builder and verifier for harness plugins'
-    date: 2026-09-30T21:27:21Z
-  readme: |
-    # plugin-forge
-
-    Build and verify agent harness plugins
-
-    ## Development
-
-    - `just check`: run `cargo check --all-targets`
-    - `just lint`: run `cargo clippy --all-targets -- -D warnings`
-    - `just test`: run `cargo test`
-    - `just gate`: run format, lint, and test gates
 - name: pick-rs
   description: Rust port of pick(1) — a fuzzy list selector for terminals
   url: https://github.com/89jobrien/pick-rs
@@ -2586,107 +2752,6 @@
   tags:
   - cli
   readme: "# mcpipe\n\n`mcpipe` turns discovered MCP tools, OpenAPI operations, GraphQL fields, and compatible CLI\ncommands into shell subcommands. It is a Rust 2024 binary with a shared library for backend,\ndiscovery, formatting, and schema-generation logic.\n\n## Install\n\n```bash\ncargo install --path .\nmcpipe --version\n```\n\n## Quick Start\n\nList operations from the included OpenAPI fixture:\n\n```bash\nmcpipe --spec tests/fixtures/petstore.json --list\n```\n\nInspect a generated operation:\n\n```bash\nmcpipe --spec tests/fixtures/petstore.json show-pet-by-id --help\n```\n\nUse the included MCP stdio fixture:\n\n```bash\nmcpipe --mcp-stdio \"python tests/fixtures/mcp_echo.py\" --list\n```\n\n## Backends\n\n| Source       | Selector               | Discovery and execution                                             |\n| ------------ | ---------------------- | ------------------------------------------------------------------- |\n| MCP stdio    | `--mcp-stdio <CMD>`    | Spawns the command for MCP JSON-RPC discovery or calls              |\n| MCP HTTP/SSE | `--mcp <URL>`          | Reads SSE responses and posts JSON-RPC requests                     |\n| OpenAPI      | `--spec <URL_OR_FILE>` | Loads JSON, YAML, TOML, or JSON5 and executes HTTP operations       |\n| GraphQL      | `--graphql <URL>`      | Introspects query and mutation fields, then posts GraphQL requests  |\n| CLI schema   | `--cli <COMMAND>`      | Runs `<COMMAND> schema --json`, then invokes discovered subcommands |\n\nExactly one source selector is required unless `--scan` is used.\n\n## CLI Reference\n\n| Option                       | Purpose                                                      |\n| ---------------------------- | ------------------------------------------------------------ |\n| `--mcp-stdio <CMD>`          | Use an MCP stdio server command                              |\n| `--mcp <URL>`                | Use an MCP HTTP/SSE endpoint                                 |\n| `--spec <URL_OR_FILE>`       | Use an OpenAPI spec URL or file    "
-- name: maid
-  description: File organiser CLI — sorts, converts, and routes files to Obsidian vaults
-  url: https://github.com/89jobrien/maid
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:24:44Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:24:39Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:43:24Z
-  - message: 'fix(ci): grant checks:write to the dependency audit job (#8)'
-    date: 2026-12-11T16:26:01Z
-  - message: 'fix: green main CI (journal test ordering, serde_json advisories) (#6)'
-    date: 2026-12-11T16:18:04Z
-  - message: 'chore(deps): bump actions/checkout from 4 to 7 (#5)'
-    date: 2026-12-11T15:57:01Z
-  - message: 'chore(deps): bump dirs from 6.0.0 to 7.0.0 (#2)'
-    date: 2026-12-11T15:56:33Z
-  - message: Merge branch feat/project-maid-toml
-    date: 2026-11-17T21:54:33Z
-  - message: 'chore(release): bump filemaid to 0.2.0'
-    date: 2026-11-17T21:54:31Z
-  - message: 'feat: filename routes, audit-based secret gate, project maid.toml'
-    date: 2026-11-17T21:42:06Z
-  - message: Merge branch 'chore/reference-site-header-rename'
-    date: 2026-10-02T21:36:55Z
-  readme: |-
-    # maid
-
-    A clean, fast CLI tool that organises files in a directory by sorting them into
-    subfolders based on their file type. Built with Rust.
-
-    ```text
-    Downloads/
-    ├── invoice.pdf
-    ├── photo.jpg
-    ├── notes.txt
-    └── script.py
-            ↓  maid run
-    Downloads/
-    ├── documents/
-    │   ├── invoice.pdf
-    │   └── notes.txt
-    ├── images/
-    │   └── photo.jpg
-    └── code/
-        └── script.py
-    ```
-
-    ---
-
-    ## Features
-
-    - **Preview** — see exactly what would happen before any files are moved
-    - **Organise** — sort files into subfolders by type with a single command
-    - **Undo** — reverse the most recent run in a directory
-    - **Convert** — turn documents into markdown and archive the original
-    - **Quarantine** — route files that fail a secret scan out of the vault
-    - **Safe** — hidden files and subdirectories are never touched
-
-    ---
-
-    ## Installation
-
-    ### Prerequisites
-
-    - [Rust](https://www.rust-lang.org/tools/install) (1.88 or higher — the crate
-      uses edition 2024 and a let-chain, stable since 1.88. CI verifies this floor.)
-
-    ### Build from source
-
-    ```bash
-    git clone https://github.com/89jobrien/maid.git
-    cd maid
-    cargo install --path .
-    ```
-
-    After installation, `maid` is available from anywhere in your terminal.
-
-    ### Optional external tools
-
-    Maid shells out to these when your config asks for them. All are optional and
-    detected at call time — if one is missing, the affected step is skipped and a
-    warning is printed.
-
-    | Tool            | Used for                                   |
-    | --------------- | ------------------------------------------ |
-    | `pandoc`        | Document → markdown conversion             |
-    | `marker_single` | OCR-heavy documents → markdown (PDF/image) |
-    | `mutool`        | Fast text extraction from PDFs             |
-    | `obfsck`        | Secret scan gating `.md`/`.mdx` and output |
-
-    ### Secret scanning
-
-    `.md`/`.mdx` files and converted output are scanned with
-    `obfsck redact --audit` before being filed. Maid
 - name: ltmx
   description: Local-first activity retrieval over Claude transcripts, git history, and notes.
   url: https://github.com/89jobrien/ltmx
@@ -3417,71 +3482,6 @@
     Skills in `skills/` invoke the `cnbl` binary and present results interactively.
     The `cannibalizer` skill in `skills/cnbl/SKILL.md` orchestrates the full
     scan-plan-gen-eat pipeline with approval ga
-- name: braid
-  description: Personal agent platform — Rust workspace
-  url: https://github.com/89jobrien/braid
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-11T17:22:40Z
-  version: v0.3.0
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:20:37Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:38:03Z
-  - message: 'chore: integrate crates.io release preparation'
-    date: 2026-08-26T19:08:31Z
-  - message: 'chore(release): prepare crates for 0.3.0'
-    date: 2026-08-26T19:01:04Z
-  - message: 'feat: add Nushell completion generation'
-    date: 2026-08-05T18:09:52Z
-  - message: 'fix: scope unwrap_used clippy lint to non-test code in braid'
-    date: 2026-07-22T08:45:29Z
-  - message: 'feat(braid-tui): split monolithic app.rs into focused modules + harness UI'
-    date: 2026-07-14T01:38:48Z
-  - message: 'chore: unify workspace dependencies via cargo-rail'
-    date: 2026-07-13T07:46:18Z
-  - message: 'chore: rename braid-core -> braid-engine (name taken on crates.io)'
-    date: 2026-07-13T07:39:22Z
-  - message: 'chore: add crates.io publish metadata to workspace'
-    date: 2026-07-13T07:32:10Z
-  readme: |
-    # Braid
-
-    Rust-first workspace for the Braid personal agent platform.
-
-    ## Crates
-
-    **Phase 1 — Core**
-    - `braid-model`: canonical domain types (messages, tool calls, transcripts, context)
-    - `braid-ports`: inner-ring port traits (`Provider`, `ToolExecutor`, `EventSink`, `SessionStorage`, `ContextProvider`)
-    - `braid-core`: runtime engine (`Engine<P, T, S, R, C>`), `SimpleLoopPlanner`, tool registry
-    - `braid-providers`: provider adapters (`MockProvider`, `OpenAiProvider`)
-    - `braid-cli`: thin operator entrypoint for local runs
-
-    **Phase 2 — Safety**
-    - `braid-redact`: `RedactionPipeline` with ordered rule chain (secrets, env vars, home paths)
-    - `braid-hooks`: `HookedExecutor` wrapping any `ToolExecutor` with pre/post hook gating
-    - `braid-mcp`: MCP server over stdio (JSON-RPC), tool registration and dispatch
-    - `braid-observe`: session event store; persists `Event` stream to disk
-
-    **Phase 3 — Context**
-    - `braid-context`: context assembly from `DoobSource` (todos) and `RepoSource` (git diff/log); two-stage compaction (staleness filter + token budget with rolling LLM summarization); injected into engine at session start via `ContextProvider` port
-
-    **UI**
-    - `braid-tui`: multi-pane session inspector (Ratatui)
-
-    ## Docs
-
-    - [Planning Docs](./docs/planning/README.md)
-    - [Workspace Overview](./docs/architecture/workspace-overview.md)
-    - [Braid](./docs/planning/Braid.md)
-    - [Braid - Rust Workspace Blueprint](./docs/planning/Braid%20-%20Rust%20Workspace%20Blueprint.md)
-    - [Braid - Rust Workspace Spec](./docs/planning/Braid%20-%20Rust%20Workspace%20Spec.md)
-    - [Braid - Crate Implementation Checklist](./docs/planning/Braid%20-%20Crate%20Implementation%20Checklist.md)
 - name: looprs
   description: Just tools in a loop.
   url: https://github.com/89jobrien/looprs
@@ -5195,7 +5195,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 264
+  downloads: 266
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
