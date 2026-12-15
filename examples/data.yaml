@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-14T23:13:06Z
+  pushed_at: 2026-12-15T11:13:56Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-15T11:13:54Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-14T23:13:04Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-11T11:13:40Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-10T23:13:58Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-10T11:13:46Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,6 +129,101 @@
   recent_commits: []
   tags:
   - plugins
+- name: obfsck
+  description: Secret-detection and redaction CLI for pre-commit hooks
+  url: https://github.com/89jobrien/obfsck
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-15T22:30:42Z
+  version: v0.1.0
+  stars: 1
+  downloads: 258
+  recent_commits:
+  - message: 'Merge pull request #73 from 89jobrien/fix/crates-io-metadata'
+    date: 2026-12-14T21:39:54Z
+  - message: 'fix(manifest): add description for crates.io publishing'
+    date: 2026-12-14T21:34:03Z
+  - message: 'fix(api): stop storing the unredacted alert text in the analysis cache (#66)'
+    date: 2026-12-11T20:05:50Z
+  - message: 'fix(api,analyzer): keep original-to-token mapping out of default output (#65)'
+    date: 2026-12-11T20:03:05Z
+  - message: 'test(redact): add labeled corpus with per-level recall and FP baseline (#64)'
+    date: 2026-12-11T20:00:20Z
+  - message: 'feat(redact): merge custom patterns over the bundled set by default (#63)'
+    date: 2026-12-11T19:57:07Z
+  - message: 'refactor(audit): derive --audit counts from the redaction pass (#62)'
+    date: 2026-12-11T19:49:51Z
+  - message: 'fix(redact): redact secrets that span lines, such as PEM key blocks (#61)'
+    date: 2026-12-11T19:46:40Z
+  - message: 'fix(cli): fail on unknown --level instead of falling back to minimal (#67)'
+    date: 2026-12-11T19:43:56Z
+  - message: 'fix: green main CI (hook module, advisories, site regen) (#72)'
+    date: 2026-12-11T19:37:04Z
+  tags:
+  - cli
+  readme: |-
+    # obfsck
+
+    Redacts secrets and PII from log lines and structured text.
+
+    ## Install
+
+    ```bash
+    cargo install --path .
+    ```
+
+    ## What it does
+
+    - Replaces secrets with labeled tokens (for example `[REDACTED-AWS-KEY]`)
+    - Obfuscates identifiers with stable mappings (same input => same token)
+    - Supports privacy levels based on how aggressive redaction should be
+
+    ## Obfuscation levels
+
+    - `Minimal`: secret pattern redaction only
+    - `Standard`: adds IP, email, container ID, user, and PII obfuscation
+    - `Paranoid`: adds path, hostname, and high-entropy token redaction
+
+    Path obfuscation supports Unix, Windows drive paths, and UNC paths.
+    Sensitive system paths are preserved.
+
+    Preserved path segments include common roots like `home`, `usr`, `etc`,
+    `windows`, `users`, and `programdata`.
+
+    ### What each level redacts
+
+    | Pattern category | minimal | standard | paranoid |
+    |-----------------|---------|----------|----------|
+    | Prefixed API keys & tokens (AWS, GitHub, Stripe, …) | yes | yes | yes |
+    | Generic `password = …` / `api_key = …` in source | — | — | — |
+    | IPs, emails, container IDs, usernames | — | yes | yes |
+    | PII (names, SSN, phone, credit card) | — | yes | yes |
+    | Paths, hostnames, high-entropy strings | — | — | yes |
+    | Paranoid-only PII (IBAN, passport, DL) | — | — | yes |
+
+    `standard` is the privacy-forward default for sharing logs externally.
+    `minimal` is safe for internal tooling where structural identifiers are useful.
+
+    Generic keyword-anchored patterns (`password = …`, `api_key = …`) live in the
+    `code_context` group, which is disabled by default because it false-positives
+    heavily on source code. Enable it in a custom config when scanning `.env`
+    files, config dumps, or log output rather than code.
+
+    ## obfsck CLI
+
+    Redact secrets and PII from a file or stdin.
+
+    ```bash
+    # Stdin -> stdout (default level: minimal — secrets only)
+    echo "key=sk-ant-api03-ABCDEF..." | obfsck redact
+
+    # File input
+    obfsck redact path/to/logfile.txt
+
+    # Write to output file
+    obfs
 - name: phonekit
   description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
   url: https://github.com/89jobrien/phonekit
@@ -354,7 +449,7 @@
   pushed_at: 2026-12-15T01:10:49Z
   version: v0.5.5
   stars: 1
-  downloads: 291
+  downloads: 293
   recent_commits:
   - message: 'feat: integrate runtime and release gate improvements (#60)'
     date: 2026-12-15T01:08:16Z
@@ -588,101 +683,6 @@
     `~/Library/Application Support/carapace/specs` on macOS, `%APPDATA%/carapace/specs` on
     Windows, and `~/.config/carapace/specs` elsewhere. It updates tracked specs without removing
     unrelate
-- name: obfsck
-  description: Secret-detection and redaction CLI for pre-commit hooks
-  url: https://github.com/89jobrien/obfsck
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-14T21:40:56Z
-  version: v0.1.0
-  stars: 1
-  downloads: 258
-  recent_commits:
-  - message: 'Merge pull request #73 from 89jobrien/fix/crates-io-metadata'
-    date: 2026-12-14T21:39:54Z
-  - message: 'fix(manifest): add description for crates.io publishing'
-    date: 2026-12-14T21:34:03Z
-  - message: 'fix(api): stop storing the unredacted alert text in the analysis cache (#66)'
-    date: 2026-12-11T20:05:50Z
-  - message: 'fix(api,analyzer): keep original-to-token mapping out of default output (#65)'
-    date: 2026-12-11T20:03:05Z
-  - message: 'test(redact): add labeled corpus with per-level recall and FP baseline (#64)'
-    date: 2026-12-11T20:00:20Z
-  - message: 'feat(redact): merge custom patterns over the bundled set by default (#63)'
-    date: 2026-12-11T19:57:07Z
-  - message: 'refactor(audit): derive --audit counts from the redaction pass (#62)'
-    date: 2026-12-11T19:49:51Z
-  - message: 'fix(redact): redact secrets that span lines, such as PEM key blocks (#61)'
-    date: 2026-12-11T19:46:40Z
-  - message: 'fix(cli): fail on unknown --level instead of falling back to minimal (#67)'
-    date: 2026-12-11T19:43:56Z
-  - message: 'fix: green main CI (hook module, advisories, site regen) (#72)'
-    date: 2026-12-11T19:37:04Z
-  tags:
-  - cli
-  readme: |-
-    # obfsck
-
-    Redacts secrets and PII from log lines and structured text.
-
-    ## Install
-
-    ```bash
-    cargo install --path .
-    ```
-
-    ## What it does
-
-    - Replaces secrets with labeled tokens (for example `[REDACTED-AWS-KEY]`)
-    - Obfuscates identifiers with stable mappings (same input => same token)
-    - Supports privacy levels based on how aggressive redaction should be
-
-    ## Obfuscation levels
-
-    - `Minimal`: secret pattern redaction only
-    - `Standard`: adds IP, email, container ID, user, and PII obfuscation
-    - `Paranoid`: adds path, hostname, and high-entropy token redaction
-
-    Path obfuscation supports Unix, Windows drive paths, and UNC paths.
-    Sensitive system paths are preserved.
-
-    Preserved path segments include common roots like `home`, `usr`, `etc`,
-    `windows`, `users`, and `programdata`.
-
-    ### What each level redacts
-
-    | Pattern category | minimal | standard | paranoid |
-    |-----------------|---------|----------|----------|
-    | Prefixed API keys & tokens (AWS, GitHub, Stripe, …) | yes | yes | yes |
-    | Generic `password = …` / `api_key = …` in source | — | — | — |
-    | IPs, emails, container IDs, usernames | — | yes | yes |
-    | PII (names, SSN, phone, credit card) | — | yes | yes |
-    | Paths, hostnames, high-entropy strings | — | — | yes |
-    | Paranoid-only PII (IBAN, passport, DL) | — | — | yes |
-
-    `standard` is the privacy-forward default for sharing logs externally.
-    `minimal` is safe for internal tooling where structural identifiers are useful.
-
-    Generic keyword-anchored patterns (`password = …`, `api_key = …`) live in the
-    `code_context` group, which is disabled by default because it false-positives
-    heavily on source code. Enable it in a custom config when scanning `.env`
-    files, config dumps, or log output rather than code.
-
-    ## obfsck CLI
-
-    Redact secrets and PII from a file or stdin.
-
-    ```bash
-    # Stdin -> stdout (default level: minimal — secrets only)
-    echo "key=sk-ant-api03-ABCDEF..." | obfsck redact
-
-    # File input
-    obfsck redact path/to/logfile.txt
-
-    # Write to output file
-    obfs
 - name: braid
   description: Personal agent platform — Rust workspace
   url: https://github.com/89jobrien/braid
@@ -1911,7 +1911,7 @@
   pushed_at: 2026-12-14T20:15:59Z
   version: v0.5.0
   stars: null
-  downloads: 201
+  downloads: 204
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:03:59Z
@@ -3095,7 +3095,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5508
+  downloads: 5525
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -4206,7 +4206,7 @@
   pushed_at: 2026-10-21T15:18:58.580158Z
   version: 0.5.0
   stars: null
-  downloads: 297
+  downloads: 299
   recent_commits: []
 - name: crux-plugin
   description: Subprocess plugin host for crux pipelines
@@ -4217,7 +4217,7 @@
   pushed_at: 2026-10-21T15:18:33.863232Z
   version: 0.5.0
   stars: null
-  downloads: 114
+  downloads: 117
   recent_commits: []
 - name: crux-stdlib
   description: Standard library handlers for crux-script pipelines (fs, git, json, text, ctrl)
@@ -4228,7 +4228,7 @@
   pushed_at: 2026-10-21T15:18:25.883489Z
   version: 0.5.0
   stars: null
-  downloads: 112
+  downloads: 115
   recent_commits: []
 - name: crux-typesafe
   description: TypeSafe System One judgment handlers for crux-script pipelines (calibrated score, choice, and noul)
@@ -4239,7 +4239,7 @@
   pushed_at: 2026-10-21T15:18:17.671439Z
   version: 0.5.0
   stars: null
-  downloads: 74
+  downloads: 77
   recent_commits: []
 - name: crux-baml
   description: BAML-powered LLM handlers for crux-script pipelines (analyze, confidence, complete, extract, decompose, plan)
@@ -4250,7 +4250,7 @@
   pushed_at: 2026-10-21T15:17:53.824838Z
   version: 0.5.0
   stars: null
-  downloads: 133
+  downloads: 137
   recent_commits: []
 - name: crux-regression
   description: Golden trace regression storage and evaluation for Crux
@@ -4261,7 +4261,7 @@
   pushed_at: 2026-10-21T15:11:28.352847Z
   version: 0.5.0
   stars: null
-  downloads: 33
+  downloads: 34
   recent_commits: []
 - name: crux-improve
   description: Improvement protocol types for the crux agent runtime
@@ -4272,7 +4272,7 @@
   pushed_at: 2026-10-21T15:11:14.640357Z
   version: 0.5.0
   stars: null
-  downloads: 142
+  downloads: 144
   recent_commits: []
 - name: crux-task
   description: Project task management for crux
@@ -4283,7 +4283,7 @@
   pushed_at: 2026-10-21T15:11:06.092988Z
   version: 0.5.0
   stars: null
-  downloads: 127
+  downloads: 130
   recent_commits: []
 - name: crux-script
   description: YAML-driven pipeline scripting for the crux agentic DSL
@@ -4294,7 +4294,7 @@
   pushed_at: 2026-10-21T15:10:51.008547Z
   version: 0.5.0
   stars: null
-  downloads: 281
+  downloads: 287
   recent_commits: []
 - name: crux-runtime
   description: Core types, traits, and runtime for the crux agentic DSL
@@ -4305,7 +4305,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 582
+  downloads: 590
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -4316,7 +4316,7 @@
   pushed_at: 2026-10-21T15:10:21.276792Z
   version: 0.5.0
   stars: null
-  downloads: 95
+  downloads: 96
   recent_commits: []
 - name: crux-domain
   description: Pure domain types for the crux agentic DSL — no async, no LLM deps
@@ -4327,7 +4327,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 643
+  downloads: 652
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -4338,7 +4338,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 305
+  downloads: 314
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -4349,7 +4349,7 @@
   pushed_at: 2026-10-21T15:09:57.606285Z
   version: 0.5.0
   stars: null
-  downloads: 254
+  downloads: 260
   recent_commits: []
 - name: crux-types
   description: Serializable wire-format types for the crux agentic DSL
@@ -4360,7 +4360,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 807
+  downloads: 819
   recent_commits: []
 - name: sifter
   description: Evidence-driven portfolio triage for public repositories
@@ -4445,7 +4445,7 @@
   pushed_at: 2026-10-04T00:26:42.198833Z
   version: 0.8.1
   stars: null
-  downloads: 55
+  downloads: 56
   recent_commits: []
 - name: devobs
   description: Public Obsidian vault for open-source project tracking
@@ -4632,7 +4632,7 @@
   pushed_at: 2026-09-28T11:14:55.567884Z
   version: 0.1.4
   stars: null
-  downloads: 130
+  downloads: 131
   recent_commits: []
 - name: filemaid
   description: A clean, fast CLI tool that organises files into subfolders by type, converts documents to markdown, and routes them to Obsidian vaults
@@ -5361,7 +5361,7 @@
   pushed_at: 2026-09-10T00:32:30.983491Z
   version: 0.5.4
   stars: null
-  downloads: 107
+  downloads: 108
   recent_commits: []
 - name: looprs-core
   description: Domain types, ports, and macros for looprs
@@ -5372,7 +5372,7 @@
   pushed_at: 2026-09-10T00:32:24.817094Z
   version: 0.5.4
   stars: null
-  downloads: 331
+  downloads: 334
   recent_commits: []
 - name: looprs-macros
   description: Reusable macro_rules! macros for looprs
@@ -5383,7 +5383,7 @@
   pushed_at: 2026-09-09T22:39:00.077887Z
   version: 0.5.4
   stars: null
-  downloads: 208
+  downloads: 212
   recent_commits: []
 - name: minibox-mcp
   description: MCP stdio server exposing minibox daemon operations
@@ -5405,7 +5405,7 @@
   pushed_at: 2026-09-06T09:35:09.342551Z
   version: 0.33.1
   stars: null
-  downloads: 627
+  downloads: 631
   recent_commits: []
 - name: minibox-domain
   description: Pure domain values and ports for the minibox container runtime
@@ -5416,7 +5416,7 @@
   pushed_at: 2026-09-06T09:33:53.764918Z
   version: 0.33.1
   stars: null
-  downloads: 254
+  downloads: 258
   recent_commits: []
 - name: minibox-macros
   description: Procedural macros for the minibox container runtime
@@ -5427,7 +5427,7 @@
   pushed_at: 2026-09-06T09:33:20.863262Z
   version: 0.33.1
   stars: null
-  downloads: 867
+  downloads: 873
   recent_commits: []
 - name: minibox-cli
   description: User-facing CLI for the minibox container runtime daemon
@@ -5449,7 +5449,7 @@
   pushed_at: 2026-08-26T22:35:58.085752Z
   version: 0.33.0
   stars: null
-  downloads: 65
+  downloads: 66
   recent_commits: []
 - name: minibox-crux-plugin
   description: Crux plugin binary exposing minibox container operations via JSON-RPC stdio
@@ -5471,7 +5471,7 @@
   pushed_at: 2026-08-26T20:14:35.927497Z
   version: 0.1.0
   stars: null
-  downloads: 57
+  downloads: 58
   recent_commits: []
 - name: coursers-types
   description: Domain types and port traits for the coursers workspace
@@ -5482,7 +5482,7 @@
   pushed_at: 2026-08-26T20:14:08.806708Z
   version: 0.1.0
   stars: null
-  downloads: 96
+  downloads: 98
   recent_commits: []
 - name: prefixe-cli
   description: CLI binary for the prefixe command-rewriting system
@@ -5800,7 +5800,7 @@
   pushed_at: 2026-07-16T14:08:42.342099Z
   version: 0.2.0
   stars: null
-  downloads: 169
+  downloads: 170
   recent_commits: []
 - name: secx
   description: Security scanning and audit reporting for Rust workspaces
@@ -5899,7 +5899,7 @@
   pushed_at: 2026-07-13T07:35:29.534149Z
   version: 0.3.0
   stars: null
-  downloads: 57
+  downloads: 58
   recent_commits: []
 - name: braid-ports
   description: Port traits for the braid agent platform (Provider, ToolExecutor, EventSink, ComponentRegistry)
@@ -5910,7 +5910,7 @@
   pushed_at: 2026-07-13T07:34:30.277211Z
   version: 0.3.0
   stars: null
-  downloads: 350
+  downloads: 357
   recent_commits: []
 - name: braid-model
   description: Canonical domain types for the braid agent platform
@@ -5921,7 +5921,7 @@
   pushed_at: 2026-07-13T07:33:22.653887Z
   version: 0.3.0
   stars: null
-  downloads: 440
+  downloads: 449
   recent_commits: []
 - name: git-get
   description: Fork of grdl/git-get with XDG-aware TOML config file support
@@ -6020,7 +6020,7 @@
   pushed_at: 2026-06-08T05:39:24.236954Z
   version: 0.1.0
   stars: null
-  downloads: 99
+  downloads: 100
   recent_commits: []
 - name: disyn-memory
   description: Memory store implementation for the disyn agent pipeline
@@ -6031,7 +6031,7 @@
   pushed_at: 2026-06-08T05:26:27.409395Z
   version: 0.1.0
   stars: null
-  downloads: 98
+  downloads: 99
   recent_commits: []
 - name: disyn-neural
   description: Neural proposal engine and fact extractor for the disyn agent pipeline
@@ -6042,7 +6042,7 @@
   pushed_at: 2026-06-08T05:26:18.193930Z
   version: 0.1.0
   stars: null
-  downloads: 97
+  downloads: 98
   recent_commits: []
 - name: disyn-symbolic
   description: Symbolic verifier and repair engine for the disyn agent pipeline
@@ -6053,7 +6053,7 @@
   pushed_at: 2026-06-08T05:26:07.254857Z
   version: 0.1.0
   stars: null
-  downloads: 98
+  downloads: 99
   recent_commits: []
 - name: disyn-core
   description: Domain types, port traits, and errors for the disyn agent pipeline
@@ -6064,7 +6064,7 @@
   pushed_at: 2026-06-08T05:25:56.523924Z
   version: 0.1.0
   stars: null
-  downloads: 362
+  downloads: 366
   recent_commits: []
 - name: cruxx
   description: An agentic DSL for Rust — inspectable, serializable, replayable agent execution
@@ -6097,7 +6097,7 @@
   pushed_at: 2026-05-18T05:22:46.040541Z
   version: 0.2.6
   stars: null
-  downloads: 133
+  downloads: 134
   recent_commits: []
 - name: cruxx-agentic
   description: Built-in step handlers for cruxx-script pipelines
@@ -6108,7 +6108,7 @@
   pushed_at: 2026-05-18T05:22:28.264138Z
   version: 0.2.6
   stars: null
-  downloads: 214
+  downloads: 216
   recent_commits: []
 - name: cruxx-plugin
   description: Subprocess plugin host for cruxx pipelines
@@ -6119,7 +6119,7 @@
   pushed_at: 2026-05-18T05:21:57.540178Z
   version: 0.2.6
   stars: null
-  downloads: 313
+  downloads: 316
   recent_commits: []
 - name: cruxx-script
   description: YAML-driven pipeline scripting for the cruxx agentic DSL
@@ -6130,7 +6130,7 @@
   pushed_at: 2026-05-18T05:21:50.865259Z
   version: 0.2.6
   stars: null
-  downloads: 482
+  downloads: 485
   recent_commits: []
 - name: cruxx-core
   description: Core types, traits, and runtime for the cruxx agentic DSL
@@ -6141,7 +6141,7 @@
   pushed_at: 2026-05-18T05:18:38.899927Z
   version: 0.2.6
   stars: null
-  downloads: 654
+  downloads: 657
   recent_commits: []
 - name: cruxx-domain
   description: Pure domain types for the cruxx agentic DSL — no async, no LLM deps
@@ -6152,7 +6152,7 @@
   pushed_at: 2026-05-18T05:12:27.135394Z
   version: 0.2.6
   stars: null
-  downloads: 543
+  downloads: 547
   recent_commits: []
 - name: cruxx-model
   description: Canonical model ID types and provider-specific parsers for cruxx
@@ -6163,7 +6163,7 @@
   pushed_at: 2026-05-18T05:11:58.442747Z
   version: 0.2.6
   stars: null
-  downloads: 312
+  downloads: 315
   recent_commits: []
 - name: cruxx-macros
   description: Proc macros for the cruxx agentic DSL
@@ -6174,7 +6174,7 @@
   pushed_at: 2026-05-18T05:11:55.864725Z
   version: 0.2.6
   stars: null
-  downloads: 145
+  downloads: 146
   recent_commits: []
 - name: cruxx-types
   description: Serializable wire-format types for the cruxx agentic DSL
@@ -6185,7 +6185,7 @@
   pushed_at: 2026-05-18T05:11:52.924923Z
   version: 0.2.6
   stars: null
-  downloads: 15732
+  downloads: 15737
   recent_commits: []
 - name: agentlint-opencode
   description: agentlint validator for OpenCode AGENTS.md and opencode.json files
@@ -6196,7 +6196,7 @@
   pushed_at: 2026-05-16T04:04:45.475950Z
   version: 0.3.0
   stars: null
-  downloads: 158
+  downloads: 159
   recent_commits: []
 - name: agentlint-pi
   description: agentlint validator for Pi AGENTS.md and SYSTEM.md files
@@ -6207,7 +6207,7 @@
   pushed_at: 2026-05-16T04:04:23.718026Z
   version: 0.3.0
   stars: null
-  downloads: 160
+  downloads: 161
   recent_commits: []
 - name: agentlint-gemini
   description: agentlint validator for Google Gemini GEMINI.md files
@@ -6218,7 +6218,7 @@
   pushed_at: 2026-05-16T04:04:00.508658Z
   version: 0.3.0
   stars: null
-  downloads: 182
+  downloads: 183
   recent_commits: []
 - name: agentlint-codex
   description: agentlint validator for OpenAI Codex AGENTS.md files
@@ -6229,7 +6229,7 @@
   pushed_at: 2026-05-16T04:03:38.113837Z
   version: 0.3.0
   stars: null
-  downloads: 180
+  downloads: 181
   recent_commits: []
 - name: agentlint-cursor
   description: agentlint validator for Cursor rule files (.mdc, .md, .cursorrules)
@@ -6240,7 +6240,7 @@
   pushed_at: 2026-05-16T04:03:15.391246Z
   version: 0.3.0
   stars: null
-  downloads: 181
+  downloads: 182
   recent_commits: []
 - name: agentlint-claude
   description: agentlint validator for Claude Code agent harness files (agents, skills, commands, hooks, settings)
@@ -6251,7 +6251,7 @@
   pushed_at: 2026-05-16T04:02:52.382445Z
   version: 0.3.0
   stars: null
-  downloads: 157
+  downloads: 158
   recent_commits: []
 - name: agentlint-frontmatter
   description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
@@ -6262,7 +6262,7 @@
   pushed_at: 2026-05-16T04:02:28.958456Z
   version: 0.3.0
   stars: null
-  downloads: 353
+  downloads: 356
   recent_commits: []
 - name: agentlint-core
   description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
@@ -6273,7 +6273,7 @@
   pushed_at: 2026-05-16T04:02:06.365522Z
   version: 0.3.0
   stars: null
-  downloads: 693
+  downloads: 701
   recent_commits: []
 - name: tailbox
   description: Tailscale-rs network adapter for minibox containers
@@ -6317,7 +6317,7 @@
   pushed_at: 2026-04-24T19:51:23.920171Z
   version: 0.19.0
   stars: null
-  downloads: 238
+  downloads: 239
   recent_commits: []
 - name: mlrs-core
   description: Core RLM engine — recursive LLM inference via Rhai scripting
@@ -6361,7 +6361,7 @@
   pushed_at: 2026-04-18T07:04:12.919826Z
   version: 0.1.0
   stars: null
-  downloads: 205
+  downloads: 207
   recent_commits: []
 - name: cruxai
   description: An agentic DSL for Rust — inspectable, serializable, replayable agent execution
@@ -6383,7 +6383,7 @@
   pushed_at: 2026-04-17T20:22:19.898003Z
   version: 0.2.1
   stars: null
-  downloads: 371
+  downloads: 372
   recent_commits: []
 - name: cruxai-macros
   description: Proc macros for the cruxai agentic DSL
@@ -6394,7 +6394,7 @@
   pushed_at: 2026-04-17T20:22:07.564880Z
   version: 0.2.1
   stars: null
-  downloads: 171
+  downloads: 172
   recent_commits: []
 - name: cruxai-core
   description: Core types, traits, and runtime for the cruxai agentic DSL
@@ -6405,7 +6405,7 @@
   pushed_at: 2026-04-17T20:21:56.223989Z
   version: 0.2.1
   stars: null
-  downloads: 467
+  downloads: 469
   recent_commits: []
 - name: hj-cli
   description: CLI for handoff state, reconciliation, and handup surveys
@@ -6427,7 +6427,7 @@
   pushed_at: 2026-04-16T10:48:40.318249Z
   version: 0.1.2
   stars: null
-  downloads: 143
+  downloads: 144
   recent_commits: []
 - name: hj-doob
   description: Doob integration helpers for hj handoff workflows
@@ -6438,7 +6438,7 @@
   pushed_at: 2026-04-16T10:48:40.097995Z
   version: 0.1.2
   stars: null
-  downloads: 146
+  downloads: 147
   recent_commits: []
 - name: hj-sqlite
   description: SQLite backing stores for hj handoff workflows
@@ -6449,7 +6449,7 @@
   pushed_at: 2026-04-16T10:48:39.860929Z
   version: 0.1.2
   stars: null
-  downloads: 141
+  downloads: 142
   recent_commits: []
 - name: hj-git
   description: Git and repo discovery utilities for hj handoff workflows
@@ -6460,7 +6460,7 @@
   pushed_at: 2026-04-16T10:48:37.111269Z
   version: 0.1.2
   stars: null
-  downloads: 141
+  downloads: 142
   recent_commits: []
 - name: hj-core
   description: Core data types for hj handoff workflows
@@ -6471,7 +6471,7 @@
   pushed_at: 2026-04-16T10:48:15.416904Z
   version: 0.1.2
   stars: null
-  downloads: 491
+  downloads: 494
   recent_commits: []
 - name: rx-install
   description: Install rust-script scripts from local directories, files, and URLs
