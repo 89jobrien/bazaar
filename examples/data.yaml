@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-16T23:09:22Z
+  pushed_at: 2026-12-17T11:10:56Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-17T11:10:53Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-16T23:09:20Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-13T11:12:25Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-12T23:12:03Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-12T11:11:59Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,37 +129,6 @@
   recent_commits: []
   tags:
   - plugins
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
-  kinds:
-  - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-17T06:41:41Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-17T06:41:40Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-16T06:41:59Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-15T06:52:57Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-14T07:03:18Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-13T06:48:39Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-12T06:48:23Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-11T06:52:05Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-10T06:51:53Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-09T06:51:25Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-08T06:44:53Z
 - name: phonekit
   description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
   url: https://github.com/89jobrien/phonekit
@@ -167,7 +136,7 @@
   - GitHubRepo
   - CratesIo
   language: Rust
-  pushed_at: 2026-12-17T03:23:05Z
+  pushed_at: 2026-12-17T11:40:38Z
   version: 0.2.0
   stars: null
   downloads: 13
@@ -222,6 +191,37 @@
       (`index-photos`), blake3 dedupe report + quarantine, EXIF-date renaming.
     - **Location**: OwnTracks HTTP posts, GPS Logger GPX exports, and
       Termux:API polls, Mac-side i
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2026-12-17T06:41:41Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-17T06:41:40Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-16T06:41:59Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-15T06:52:57Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-14T07:03:18Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-13T06:48:39Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-12T06:48:23Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-11T06:52:05Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-10T06:51:53Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-09T06:51:25Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-08T06:44:53Z
 - name: crux
   description: Inspectable, serializable, replayable agent execution.
   url: https://github.com/89jobrien/crux
