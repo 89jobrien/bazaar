@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-19T11:09:19Z
+  pushed_at: 2026-12-19T23:08:40Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-19T23:08:39Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-19T11:09:16Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-15T23:13:14Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-15T11:13:54Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-14T23:13:04Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -135,11 +135,13 @@
   kinds:
   - GitHubRepo
   language: HTML
-  pushed_at: 2026-12-19T06:38:48Z
+  pushed_at: 2026-12-20T06:40:05Z
   version: null
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-20T06:40:04Z
   - message: 'chore: sync showcase from bazaar'
     date: 2026-12-19T06:38:47Z
   - message: 'chore: sync showcase from bazaar'
@@ -158,15 +160,13 @@
     date: 2026-12-12T06:48:23Z
   - message: 'chore: sync showcase from bazaar'
     date: 2026-12-11T06:52:05Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-10T06:51:53Z
 - name: minibox
   description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
   url: https://github.com/89jobrien/minibox
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-19T02:23:15Z
+  pushed_at: 2026-12-20T02:22:04Z
   version: v0.34.1
   stars: 1
   downloads: null
@@ -609,7 +609,7 @@
   pushed_at: 2026-12-15T22:30:42Z
   version: v0.1.0
   stars: 1
-  downloads: 265
+  downloads: 266
   recent_commits:
   - message: 'Merge pull request #73 from 89jobrien/fix/crates-io-metadata'
     date: 2026-12-14T21:39:54Z
@@ -3230,7 +3230,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5597
+  downloads: 5611
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -5361,7 +5361,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 293
+  downloads: 298
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -5558,7 +5558,7 @@
   language: Python
   pushed_at: 2026-08-26T17:49:27Z
   version: null
-  stars: 4
+  stars: 5
   downloads: null
   recent_commits:
   - message: 'chore: integrate daily orchestration remediation'
