@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-20T23:11:54Z
+  pushed_at: 2026-12-21T11:10:56Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-21T11:10:54Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-20T23:11:52Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-17T11:10:53Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-16T23:09:20Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-16T11:11:32Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,6 +129,68 @@
   recent_commits: []
   tags:
   - plugins
+- name: phonekit
+  description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
+  url: https://github.com/89jobrien/phonekit
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-21T23:08:55Z
+  version: 0.2.0
+  stars: null
+  downloads: 13
+  recent_commits:
+  - message: 'docs: sync crate and root READMEs with the workspace + location store'
+    date: 2026-12-14T21:32:26Z
+  - message: 'feat(phonekit-mac): prefer direct tailnet access, SSH tunnel as backup'
+    date: 2026-12-14T18:13:44Z
+  - message: 'feat(phonekit-mac): continuous Mac location tracking via launchd drop file'
+    date: 2026-12-14T17:43:08Z
+  - message: 'feat: hexagonal workspace + shared location store (Mac canonical, phone outbox)'
+    date: 2026-12-14T17:15:50Z
+  - message: 'docs: update handoff'
+    date: 2026-12-12T19:24:59Z
+  - message: 'docs: update handoff'
+    date: 2026-12-12T18:39:45Z
+  - message: 'feat: migrate phone config to TOML with legacy fallback'
+    date: 2026-12-12T18:23:17Z
+  - message: 'feat: initial phonekit + phonekit-mac release'
+    date: 2026-12-12T18:03:35Z
+  readme: |-
+    # phonekit
+
+    A tailnet toolkit for a phone that lives on the road full-time: a Rust daemon + CLI that
+    runs in Termux on Android, plus a macOS companion for operating it. Built for
+    a Galaxy S25 living in an RV — status page with map, photo pipeline, location
+    logging, and everything reachable over Tailscale.
+
+    ## Crates
+
+    | Crate                                   | Runs on          | What it does                                                                       |
+    | --------------------------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+    | `phonekit`                              | Android (Termux) | Daemon + CLI: status page, photo watcher, location, gallery, hooks                 |
+    | `phonekit-mac` (`crates/phonekit-mac/`) | macOS            | Companion: doctor, tunnel supervisor, thumbnail pre-generation, deploy/smoke/check |
+
+    Workspace layout (hexagonal): `crates/phonekit-domain` is pure logic +
+    port traits with zero external dependencies, `crates/phonekit-infra`
+    holds the adapters (Termux probes, rsync, HTTP server, config store),
+    `crates/phonekit` is the composition-root binary, and
+    `crates/phonekit-mac` is the macOS companion. Outstanding SOLID/testing
+    work items are stubbed as TODO comments in each crate (search `TODO(solid`
+    and `TODO(testing`); fuzz targets live in `fuzz/` (excluded from the
+    workspace, nightly `cargo-fuzz` only).
+
+    ## Features
+
+    - **Status page** (`phonekit serve`): battery/disk/uptime/services/Syncthing
+      state, location + age, odometer, driving detection, battery sparkline,
+      notes rendering, photo gallery with server-side thumbnails, interactive
+      map. Hooks: clipboard set, battery JSON, sync-now, check-ins, OwnTracks ingest.
+    - **Photo pipeline**: watch DCIM → rsync new files to the Mac; EXIF index
+      (`index-photos`), blake3 dedupe report + quarantine, EXIF-date renaming.
+    - **Location**: OwnTracks HTTP posts, GPS Logger GPX exports, and
+      Termux:API polls, Mac-side i
 - name: notfiles
   description: Nix-based dotfiles and system configuration
   url: https://github.com/89jobrien/notfiles
@@ -437,68 +499,6 @@
   tags:
   - tools
   readme: "# looprs\n\nA Rust LLM agent loop CLI. Tools, loops, and conditions — no convoluted markdown parsing system.\n\n## Install\n\n```bash\ngit clone https://github.com/89jobrien/looprs.git\ncd looprs\ncargo build --release\n./target/release/looprs\n# or: cargo install --path crates/looprs-cli\n```\n\n## Local env\n\n```bash\ncp .envrc.example .envrc\ndirenv allow\n```\n\n## Configure\n\nPick a provider:\n\n```bash\n# Anthropic\nexport ANTHROPIC_API_KEY=\"sk-ant-...\"\nlooprs\n\n# OpenAI\nexport OPENAI_API_KEY=\"sk-...\"\nexport MODEL=\"gpt-4-turbo\"\nlooprs\n\n# Local (Ollama)\nollama serve  # in another terminal\nexport PROVIDER=\"local\"\nlooprs\n\n# Gemini\nexport GEMINI_API_KEY=\"...\"\nexport PROVIDER=\"gemini\"          # or: google\nlooprs\n\n# SDK-backed providers\nexport PROVIDER=\"openai-sdk\"      # openai-sdk | anthropic-sdk | claude-sdk\nlooprs\n```\n\nPersistent config: `.looprs/provider.json`. All env options: `.env.example`.\n\n## Built-in Tools\n\nThese are tool capabilities exposed to the model during a session (not slash commands typed at the REPL).\n\n| Tool | Description |\n|------|-------------|\n| `read` | Read files with line pagination |\n| `write` | Create or overwrite files |\n| `edit` | Replace text in files |\n| `glob` | Find files by name pattern (faster with `fd`) |\n| `grep` | Search file contents (faster with `rg`) |\n| `nu` | Execute a Nushell command |\n| `bash` | Execute shell commands |\n\nOptional speedups (auto-detected, falls back to pure Rust):\n\n```bash\ncargo install ripgrep fd-find\n```\n\n## File References\n\nReference files in prompts with `@filename` syntax — contents are injected into the conversation.\n\n```\nRefactor @crates/looprs-cli/src/main.rs for better error handling\nCompare @crates/looprs/src/agent.rs and @crates/looprs/src/api.rs\n```\n\n## Extensibility\n\nThe `.looprs/` directory defines repo-local agent configuration. All extension points support dual-source loading: user-level (`~/.looprs/`) and repo-level (`.looprs/`), with repo taking precedence.\n\n```\n.looprs/\n├── provider.json          # "
-- name: phonekit
-  description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
-  url: https://github.com/89jobrien/phonekit
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-17T11:40:38Z
-  version: 0.2.0
-  stars: null
-  downloads: 13
-  recent_commits:
-  - message: 'docs: sync crate and root READMEs with the workspace + location store'
-    date: 2026-12-14T21:32:26Z
-  - message: 'feat(phonekit-mac): prefer direct tailnet access, SSH tunnel as backup'
-    date: 2026-12-14T18:13:44Z
-  - message: 'feat(phonekit-mac): continuous Mac location tracking via launchd drop file'
-    date: 2026-12-14T17:43:08Z
-  - message: 'feat: hexagonal workspace + shared location store (Mac canonical, phone outbox)'
-    date: 2026-12-14T17:15:50Z
-  - message: 'docs: update handoff'
-    date: 2026-12-12T19:24:59Z
-  - message: 'docs: update handoff'
-    date: 2026-12-12T18:39:45Z
-  - message: 'feat: migrate phone config to TOML with legacy fallback'
-    date: 2026-12-12T18:23:17Z
-  - message: 'feat: initial phonekit + phonekit-mac release'
-    date: 2026-12-12T18:03:35Z
-  readme: |-
-    # phonekit
-
-    A tailnet toolkit for a phone that lives on the road full-time: a Rust daemon + CLI that
-    runs in Termux on Android, plus a macOS companion for operating it. Built for
-    a Galaxy S25 living in an RV — status page with map, photo pipeline, location
-    logging, and everything reachable over Tailscale.
-
-    ## Crates
-
-    | Crate                                   | Runs on          | What it does                                                                       |
-    | --------------------------------------- | ---------------- | ---------------------------------------------------------------------------------- |
-    | `phonekit`                              | Android (Termux) | Daemon + CLI: status page, photo watcher, location, gallery, hooks                 |
-    | `phonekit-mac` (`crates/phonekit-mac/`) | macOS            | Companion: doctor, tunnel supervisor, thumbnail pre-generation, deploy/smoke/check |
-
-    Workspace layout (hexagonal): `crates/phonekit-domain` is pure logic +
-    port traits with zero external dependencies, `crates/phonekit-infra`
-    holds the adapters (Termux probes, rsync, HTTP server, config store),
-    `crates/phonekit` is the composition-root binary, and
-    `crates/phonekit-mac` is the macOS companion. Outstanding SOLID/testing
-    work items are stubbed as TODO comments in each crate (search `TODO(solid`
-    and `TODO(testing`); fuzz targets live in `fuzz/` (excluded from the
-    workspace, nightly `cargo-fuzz` only).
-
-    ## Features
-
-    - **Status page** (`phonekit serve`): battery/disk/uptime/services/Syncthing
-      state, location + age, odometer, driving detection, battery sparkline,
-      notes rendering, photo gallery with server-side thumbnails, interactive
-      map. Hooks: clipboard set, battery JSON, sync-now, check-ins, OwnTracks ingest.
-    - **Photo pipeline**: watch DCIM → rsync new files to the Mac; EXIF index
-      (`index-photos`), blake3 dedupe report + quarantine, EXIF-date renaming.
-    - **Location**: OwnTracks HTTP posts, GPS Logger GPX exports, and
-      Termux:API polls, Mac-side i
 - name: crux
   description: Inspectable, serializable, replayable agent execution.
   url: https://github.com/89jobrien/crux
@@ -3230,7 +3230,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5618
+  downloads: 5639
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -4327,7 +4327,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 607
+  downloads: 610
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -4349,7 +4349,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 671
+  downloads: 674
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -4382,7 +4382,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 843
+  downloads: 846
   recent_commits: []
 - name: sifter
   description: Evidence-driven portfolio triage for public repositories
