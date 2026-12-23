@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-22T23:10:37Z
+  pushed_at: 2026-12-23T11:10:59Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-23T11:10:57Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-22T23:10:35Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-19T11:09:16Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-18T23:09:00Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-18T11:10:59Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,192 +129,13 @@
   recent_commits: []
   tags:
   - plugins
-- name: agentlint
-  description: Linter for AI coding agent harness files (Claude Code, Codex, Cursor, Gemini, OpenCode, Pi)
-  url: https://github.com/89jobrien/agentlint
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-23T09:37:15Z
-  version: v0.6.0
-  stars: null
-  downloads: 70
-  recent_commits:
-  - message: 'chore: ignore local mise config'
-    date: 2026-12-23T09:36:37Z
-  - message: 'fix(plugins): move embedded TOMLs into agentlint-plugins for packaging'
-    date: 2026-12-23T09:34:50Z
-  - message: Merge branch 'main' of github.com:89jobrien/agentlint
-    date: 2026-12-23T02:31:35Z
-  - message: 'chore: fix clippy warnings in test code'
-    date: 2026-12-23T02:31:26Z
-  - message: 'feat(handoff): add hj handoff document plugin and full fixture corpus'
-    date: 2026-12-23T02:31:15Z
-  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
-    date: 2026-12-14T20:03:49Z
-  - message: 'chore(deps): disable cargo version updates'
-    date: 2026-12-14T18:54:33Z
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:20:15Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:37:40Z
-  - message: 'chore: checkpoint workspace and Rust documentation'
-    date: 2026-09-21T22:26:48Z
-  readme: "# agentlint\n\nLinter for AI coding agent harness files. Validates agents, skills, commands, hooks, settings,\nMCP config, and docs frontmatter across the major coding agent platforms.\n\n```text\n$ agentlint\n.claude/agents/debugger.md:1:1: error: missing required field 'name'\n.claude/commands/deploy.md:3:1: error: missing required field 'description'\n.claude/settings.json:1:1: error: unknown top-level key 'theme'\n.mcp.json:1:1: error: mcpServers.my-server: server entry must have 'command' or 'url' transport\n\n  Files checked : 14\n    agents        : 3\n    claude-md     : 1\n    commands      : 2\n    docs          : 4\n    mcp           : 1\n    settings      : 1\n    skills        : 2\n  Validators    : 55\n  Errors        : 4\n  Warnings      : 0\n```\n\n## Supported platforms\n\n| Platform    | Files validated                                                                                                                                       |\n| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Claude Code | `.claude/agents/**/*.md`, `.claude/skills/**/*.md`, `.claude/commands/**/*.md`, `.claude/hooks/**`, `.claude/settings.json`, `.mcp.json`, `CLAUDE.md` |\n| Cursor      | `.cursor/rules/**/*.mdc`, `.cursor/rules/**/*.md`, `.cursorrules`                                                                                     |\n| Codex       | `AGENTS.md`                                                                                                                                           |\n| OpenCode    | `AGENTS.md`, `opencode.json`                                                                                                                          |\n| Gemini      | `GEMINI.md`                                                                                                                                           |\n| Pi          | `AGENTS.md`, `SYSTEM.md`          "
-- name: agentlint-plugins
-  description: Embedded declarative plugin definitions for agentlint
-  url: https://crates.io/crates/agentlint-plugins
-  kinds:
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-23T09:36:07.171437Z
-  version: 0.6.0
-  stars: null
-  downloads: 0
-  recent_commits: []
-- name: agentlint-docs
-  description: agentlint validator for docs/**/*.md frontmatter
-  url: https://crates.io/crates/agentlint-docs
-  kinds:
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-23T09:30:57.804470Z
-  version: 0.6.0
-  stars: null
-  downloads: 0
-  recent_commits: []
-- name: agentlint-frontmatter
-  description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
-  url: https://crates.io/crates/agentlint-frontmatter
-  kinds:
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-23T09:30:31.834514Z
-  version: 0.6.0
-  stars: null
-  downloads: 363
-  recent_commits: []
-- name: agentlint-core
-  description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
-  url: https://crates.io/crates/agentlint-core
-  kinds:
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-23T09:30:07.708165Z
-  version: 0.6.0
-  stars: null
-  downloads: 716
-  recent_commits: []
-- name: crux
-  description: Inspectable, serializable, replayable agent execution.
-  url: https://github.com/89jobrien/crux
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-23T09:26:28Z
-  version: v0.4.2
-  stars: 1
-  downloads: null
-  recent_commits:
-  - message: 'fix(deps): bump rusqlite to 0.41 for bundled SQLite CVE-2026-119375'
-    date: 2026-12-11T23:36:36Z
-  - message: 'Merge pull request #141 from 89jobrien/develop'
-    date: 2026-12-11T15:26:09Z
-  - message: Merge branch main into develop
-    date: 2026-12-04T10:55:40Z
-  - message: 'docs: resolve TODO(docs) markers in AGENTS.md and walkthrough'
-    date: 2026-12-03T17:53:14Z
-  - message: 'docs(crux-script): mark TODO.md item 63 done'
-    date: 2026-12-03T17:53:12Z
-  - message: 'ci: add coverage report, validate examples, use RUNNER_TEMP'
-    date: 2026-12-03T17:52:44Z
-  - message: 'docs: move agent context into docs/agent-context and taskit pre-commit hook'
-    date: 2026-11-29T10:05:42Z
-  - message: 'chore(claude): remove hook entries for deleted nu scripts'
-    date: 2026-11-29T09:28:01Z
-  - message: 'docs: add crux-schema and crux-verify READMEs and fix doc drift'
-    date: 2026-11-24T00:24:32Z
-  - message: 'chore: update agent guides, drop stale test commands, extend handoff ignores'
-    date: 2026-11-23T05:26:59Z
-  tags:
-  - agents
-  readme: |-
-    # Crux
-
-    > **Website** &mdash; <https://89jobrien.github.io/crux/> &middot; source for the site is in [`site/`](site/)
-    > (landing, architecture, CLI reference, crate inventory, status, and FAQ)
-
-    Crux turns agentic execution into a typed Rust value.
-
-    Every run returns `Crux<T>`: a result or error together with the steps,
-    child runs, identity, and timing that produced it. That execution value is
-    inspectable in code, serializable as data, and replayable without
-    reconstructing the run from logs.
-
-    - **Start with YAML.** Define steps, fan-out, piping, and budgets in
-      `.crux` files while the runtime handles execution and recovery.
-    - **Use Rust when you need it.** Drop into `#[crux::agent]` for custom
-      logic, typed delegation, speculation, and confidence-based routing.
-    - **Keep execution as data.** YAML pipelines and Rust agents produce the
-      same `Crux<T>` value through the same runtime.
-
-    ## Why Crux?
-
-    A plain result tells you what happened. A trace helps explain why. A
-    checkpoint records where execution can continue. Crux keeps those concerns
-    connected instead of making callers correlate separate runtime systems:
-
-    ```text
-    Crux<T> = Result<T, CruxErr> + steps + child runs + run metadata
-    ```
-
-    The result remains typed as `T`, failures retain their causal steps,
-    delegations form a tree of child execution values, and snapshots can drive
-    replay. Observability is part of the value returned to the caller, not only
-    a side effect exported elsewhere.
-
-    ## Quick example
-
-    A pipeline as a `.crux` file:
-
-    ```yaml
-    pipeline: summarize
-    budget: { calls: 2 }
-
-    steps:
-      - step: count_words
-        handler: shell::capture
-        args:
-          cmd: "wc -w < input.txt"
-
-      - step: log_result
-        handler: ctrl::log
-    ```
-
-    Run it with the CLI:
-
-    ```bash
-    crux run pipeline.crux
-    ```
-
-    The same thing in Rust:
-
-    ```rust
-    use crux::prelude::*;
-
-    #[crux::agent]
-    async fn summarize(input: String) -> Crux<String> {
-        let count: usize = x.step("count_words", || async {
-            Ok(input.split_whitespace().count())
-        }).awai
 - name: minibox
   description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
   url: https://github.com/89jobrien/minibox
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-23T09:23:47Z
+  pushed_at: 2026-12-23T22:53:57Z
   version: v0.34.1
   stars: 1
   downloads: null
@@ -395,37 +216,41 @@
     - **Container exec** — `setns`-based exec with PTY support (`mbx exec -i`, or `--tty -i`);
       Linux (`native`) only
     - **Bridge
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
+- name: notfiles
+  description: Nix-based dotfiles and system configuration
+  url: https://github.com/89jobrien/notfiles
   kinds:
   - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-23T06:43:01Z
+  language: Rust
+  pushed_at: 2026-12-23T22:52:45Z
   version: null
   stars: null
   downloads: null
   recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-23T06:43:00Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-22T06:43:33Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-21T06:50:03Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-20T06:40:04Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-19T06:38:47Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-18T06:43:28Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-17T06:41:40Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-16T06:41:59Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-15T06:52:57Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-14T07:03:18Z
+  - message: 'refactor(notfiles): split binary into notfiles-cli, add bootstrap, --version flags (archived develop) (#29)'
+    date: 2026-12-21T09:40:46Z
+  - message: 'feat: publish notfiles crates to crates.io'
+    date: 2026-12-11T15:26:27Z
+  - message: Delete .superpowers directory (#35)
+    date: 2026-12-06T00:38:58Z
+  - message: Delete .superpowers/brainstorm/72758-1776397235 directory (#34)
+    date: 2026-12-06T00:37:43Z
+  - message: 'fix(linker): refresh state when relinking an already-linked file (#33)'
+    date: 2026-12-04T12:03:21Z
+  - message: 'feat(config): add defaults.packages_dir to locate package directories (#32)'
+    date: 2026-12-04T11:57:05Z
+  - message: Merge origin/main into main
+    date: 2026-11-24T21:59:22Z
+  - message: 'docs: slim AGENTS.md to pointer index, split detail into docs/AGENTS-notfiles.md'
+    date: 2026-11-24T18:19:29Z
+  - message: 'Merge pull request #25 from 89jobrien/claude/todo-implementation-d47jm5'
+    date: 2026-11-23T04:43:03Z
+  - message: 'docs: add per-crate CLAUDE.md/AGENTS.md context files'
+    date: 2026-08-21T06:30:48Z
+  tags:
+  - cli
+  - infra
+  readme: "# notfiles\n\nA pure-Rust dotfiles manager — and eventually, a complete new-machine bootstrap system.\n\n`notfiles` started as a Rust replacement for [GNU Stow](https://www.gnu.org/software/stow/). It's growing into a **Cargo workspace** of focused crates that together replace an entire shell-script-based dotfiles ecosystem.\n\n---\n\n## Quick Start\n\n```bash\n# Symlink your dotfiles\nnotfiles link\n\n# Check status\nnotfiles status\n\n# Validate config without changes (CI-friendly)\nnotfiles check\n\n# Show copy-method divergence\nnotfiles diff\n\n# Move an existing file into a package\nnotfiles adopt git .gitconfig\n\n# Find the source package behind a managed path\nnotfiles which ~/.gitconfig\n\n# Remove symlinks\nnotfiles unlink\n\n# Generate shell completions\nnotfiles completions bash > ~/.bash_completion.d/notfiles\n```\n\nAll commands support `--dry-run`, `--verbose`, and `--json` flags.\n\nOn a new machine (once `notstrap` ships):\n\n```bash\ncargo install notstrap\nnotstrap run\n```\n\n---\n\n## Workspace Architecture\n\n```\nnotfiles/\n├── crates/\n│   ├── notcore/        # shared types, config, paths, errors, Reporter trait\n│   ├── notfiles/       # symlink engine (stow replacement)  ← you are here\n│   ├── notsecrets/     # multi-provider secret resolution + age crypto\n│   ├── nothooks/       # hook execution engine\n│   ├── notnet/         # network utilities (Tailscale, Yubikey)\n│   ├── notstrap/       # new-machine bootstrap orchestrator\n│   ├── notgraph/       # Rust dependency graph visualizer\n│   └── nottools/       # tool and alias reconciliation (notfiles doctor)\n├── notfiles.toml       # symlink package config\n└── notstrap.toml       # bootstrap hook/phase config\n```\n\n### Crate responsibilities\n\n| Crate        | Type      | Does                                                                          |\n| ------------ | --------- | ----------------------------------------------------------------------------- |\n| "
 - name: doob
   description: Modern, agent-first todo CLI built with Rust and SurrealDB
   url: https://github.com/89jobrien/doob
@@ -433,11 +258,13 @@
   - GitHubRepo
   - CratesIo
   language: Rust
-  pushed_at: 2026-12-22T21:13:56Z
+  pushed_at: 2026-12-23T22:49:24Z
   version: 0.1.0
   stars: null
   downloads: 26
   recent_commits:
+  - message: 'docs: update handoff (#61)'
+    date: 2026-12-23T22:49:22Z
   - message: 'feat(deps)!: SurrealDB 4.1 migration (clears RUSTSEC-2026-0452/0453/0454) (#60)'
     date: 2026-12-22T21:13:05Z
   - message: 'feat: agent ergonomics — JSON errors, SQLite archive backend, wider doobdash search (#59)'
@@ -456,8 +283,6 @@
     date: 2026-12-11T17:23:24Z
   - message: 'chore(templates): add issue forms, PR template, and repo meta files'
     date: 2026-12-11T16:41:39Z
-  - message: 'refactor(site): move the reference site to site/, make it dark, and render (#24)'
-    date: 2026-09-29T21:14:42Z
   tags:
   - cli
   readme: |-
@@ -546,99 +371,37 @@
     ### Roadmap
 
     **Phase 3: Metadata & Repository** (Next
-- name: phonekit
-  description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
-  url: https://github.com/89jobrien/phonekit
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-22T20:42:46Z
-  version: 0.2.0
-  stars: null
-  downloads: 13
-  recent_commits:
-  - message: 'docs: sync crate and root READMEs with the workspace + location store'
-    date: 2026-12-14T21:32:26Z
-  - message: 'feat(phonekit-mac): prefer direct tailnet access, SSH tunnel as backup'
-    date: 2026-12-14T18:13:44Z
-  - message: 'feat(phonekit-mac): continuous Mac location tracking via launchd drop file'
-    date: 2026-12-14T17:43:08Z
-  - message: 'feat: hexagonal workspace + shared location store (Mac canonical, phone outbox)'
-    date: 2026-12-14T17:15:50Z
-  - message: 'docs: update handoff'
-    date: 2026-12-12T19:24:59Z
-  - message: 'docs: update handoff'
-    date: 2026-12-12T18:39:45Z
-  - message: 'feat: migrate phone config to TOML with legacy fallback'
-    date: 2026-12-12T18:23:17Z
-  - message: 'feat: initial phonekit + phonekit-mac release'
-    date: 2026-12-12T18:03:35Z
-  readme: |-
-    # phonekit
-
-    A tailnet toolkit for a phone that lives on the road full-time: a Rust daemon + CLI that
-    runs in Termux on Android, plus a macOS companion for operating it. Built for
-    a Galaxy S25 living in an RV — status page with map, photo pipeline, location
-    logging, and everything reachable over Tailscale.
-
-    ## Crates
-
-    | Crate                                   | Runs on          | What it does                                                                       |
-    | --------------------------------------- | ---------------- | ---------------------------------------------------------------------------------- |
-    | `phonekit`                              | Android (Termux) | Daemon + CLI: status page, photo watcher, location, gallery, hooks                 |
-    | `phonekit-mac` (`crates/phonekit-mac/`) | macOS            | Companion: doctor, tunnel supervisor, thumbnail pre-generation, deploy/smoke/check |
-
-    Workspace layout (hexagonal): `crates/phonekit-domain` is pure logic +
-    port traits with zero external dependencies, `crates/phonekit-infra`
-    holds the adapters (Termux probes, rsync, HTTP server, config store),
-    `crates/phonekit` is the composition-root binary, and
-    `crates/phonekit-mac` is the macOS companion. Outstanding SOLID/testing
-    work items are stubbed as TODO comments in each crate (search `TODO(solid`
-    and `TODO(testing`); fuzz targets live in `fuzz/` (excluded from the
-    workspace, nightly `cargo-fuzz` only).
-
-    ## Features
-
-    - **Status page** (`phonekit serve`): battery/disk/uptime/services/Syncthing
-      state, location + age, odometer, driving detection, battery sparkline,
-      notes rendering, photo gallery with server-side thumbnails, interactive
-      map. Hooks: clipboard set, battery JSON, sync-now, check-ins, OwnTracks ingest.
-    - **Photo pipeline**: watch DCIM → rsync new files to the Mac; EXIF index
-      (`index-photos`), blake3 dedupe report + quarantine, EXIF-date renaming.
-    - **Location**: OwnTracks HTTP posts, GPS Logger GPX exports, and
-      Termux:API polls, Mac-side i
 - name: hj
   description: Handoff state, reconciliation, rendering, and handup surveys
   url: https://github.com/89jobrien/hj
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-22T20:39:46Z
+  pushed_at: 2026-12-23T22:45:20Z
   version: v0.1.4
   stars: null
   downloads: null
   recent_commits:
   - message: 'flow: finish release into main'
-    date: 2026-12-22T12:11:26Z
-  - message: 'docs(hj): document handoff resolution order'
-    date: 2026-12-22T12:04:32Z
-  - message: 'feat(hjlib): scan-all project resolution for detect'
-    date: 2026-12-22T12:04:01Z
-  - message: 'feat(hjx): read legacy .state.yaml fallback'
-    date: 2026-12-22T11:39:26Z
-  - message: 'refactor(hjlib): lean refresh writes only .ctx/.initialized'
-    date: 2026-12-22T11:37:45Z
-  - message: 'docs(hj): use hj subcommands in examples and README'
-    date: 2026-12-21T11:22:26Z
-  - message: 'ci(release): package only hj'
-    date: 2026-12-21T09:30:13Z
-  - message: 'refactor(hjx): install only the hj binary'
-    date: 2026-12-21T07:20:16Z
-  - message: 'refactor(hjx): drop argv0 alias rewriting'
-    date: 2026-12-20T23:50:48Z
-  - message: 'refactor(hjx): ship only the hj binary'
-    date: 2026-12-20T23:50:11Z
+    date: 2026-12-23T22:45:03Z
+  - message: 'flow: stage staging into release'
+    date: 2026-12-23T22:44:56Z
+  - message: 'flow: promote develop into staging'
+    date: 2026-12-23T22:44:56Z
+  - message: 'spike(index-eval): record comparison results and decision'
+    date: 2026-12-22T20:45:35Z
+  - message: 'spike(index-eval): comparison harness and report binary'
+    date: 2026-12-22T20:44:43Z
+  - message: 'spike(index-eval): hjlib-style SQLite FTS and vector arm'
+    date: 2026-12-22T20:42:32Z
+  - message: 'spike(index-eval): ltmx hybrid retrieval arm'
+    date: 2026-12-22T20:42:01Z
+  - message: 'spike(index-eval): deterministic hash embedder'
+    date: 2026-12-22T20:41:41Z
+  - message: 'spike(index-eval): load HANDOFF files into chunks'
+    date: 2026-12-22T20:41:18Z
+  - message: 'spike(index-eval): scaffold standalone crate'
+    date: 2026-12-22T20:40:32Z
   tags:
   - agents
   readme: |-
@@ -718,41 +481,373 @@
     ```
 
     Supported target
-- name: notfiles
-  description: Nix-based dotfiles and system configuration
-  url: https://github.com/89jobrien/notfiles
+- name: phonekit
+  description: 'Tailnet toolkit for a phone on the road: Termux status page, photo pipeline, location, maps'
+  url: https://github.com/89jobrien/phonekit
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T22:40:45Z
+  version: 0.2.0
+  stars: null
+  downloads: 13
+  recent_commits:
+  - message: 'docs: sync crate and root READMEs with the workspace + location store'
+    date: 2026-12-14T21:32:26Z
+  - message: 'feat(phonekit-mac): prefer direct tailnet access, SSH tunnel as backup'
+    date: 2026-12-14T18:13:44Z
+  - message: 'feat(phonekit-mac): continuous Mac location tracking via launchd drop file'
+    date: 2026-12-14T17:43:08Z
+  - message: 'feat: hexagonal workspace + shared location store (Mac canonical, phone outbox)'
+    date: 2026-12-14T17:15:50Z
+  - message: 'docs: update handoff'
+    date: 2026-12-12T19:24:59Z
+  - message: 'docs: update handoff'
+    date: 2026-12-12T18:39:45Z
+  - message: 'feat: migrate phone config to TOML with legacy fallback'
+    date: 2026-12-12T18:23:17Z
+  - message: 'feat: initial phonekit + phonekit-mac release'
+    date: 2026-12-12T18:03:35Z
+  readme: |-
+    # phonekit
+
+    A tailnet toolkit for a phone that lives on the road full-time: a Rust daemon + CLI that
+    runs in Termux on Android, plus a macOS companion for operating it. Built for
+    a Galaxy S25 living in an RV — status page with map, photo pipeline, location
+    logging, and everything reachable over Tailscale.
+
+    ## Crates
+
+    | Crate                                   | Runs on          | What it does                                                                       |
+    | --------------------------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+    | `phonekit`                              | Android (Termux) | Daemon + CLI: status page, photo watcher, location, gallery, hooks                 |
+    | `phonekit-mac` (`crates/phonekit-mac/`) | macOS            | Companion: doctor, tunnel supervisor, thumbnail pre-generation, deploy/smoke/check |
+
+    Workspace layout (hexagonal): `crates/phonekit-domain` is pure logic +
+    port traits with zero external dependencies, `crates/phonekit-infra`
+    holds the adapters (Termux probes, rsync, HTTP server, config store),
+    `crates/phonekit` is the composition-root binary, and
+    `crates/phonekit-mac` is the macOS companion. Outstanding SOLID/testing
+    work items are stubbed as TODO comments in each crate (search `TODO(solid`
+    and `TODO(testing`); fuzz targets live in `fuzz/` (excluded from the
+    workspace, nightly `cargo-fuzz` only).
+
+    ## Features
+
+    - **Status page** (`phonekit serve`): battery/disk/uptime/services/Syncthing
+      state, location + age, odometer, driving detection, battery sparkline,
+      notes rendering, photo gallery with server-side thumbnails, interactive
+      map. Hooks: clipboard set, battery JSON, sync-now, check-ins, OwnTracks ingest.
+    - **Photo pipeline**: watch DCIM → rsync new files to the Mac; EXIF index
+      (`index-photos`), blake3 dedupe report + quarantine, EXIF-date renaming.
+    - **Location**: OwnTracks HTTP posts, GPS Logger GPX exports, and
+      Termux:API polls, Mac-side i
+- name: crux
+  description: Inspectable, serializable, replayable agent execution.
+  url: https://github.com/89jobrien/crux
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-21T09:40:48Z
+  pushed_at: 2026-12-23T22:20:58Z
+  version: v0.4.2
+  stars: 1
+  downloads: null
+  recent_commits:
+  - message: 'flow: finish release into main'
+    date: 2026-12-23T22:19:48Z
+  - message: 'flow: stage staging into release'
+    date: 2026-12-23T22:17:40Z
+  - message: 'flow: promote develop into staging'
+    date: 2026-12-23T22:17:39Z
+  - message: 'flow: sync main into develop'
+    date: 2026-12-23T22:17:39Z
+  - message: 'flow: sync origin/main into main'
+    date: 2026-12-23T22:15:04Z
+  - message: 'flow: sync main into develop'
+    date: 2026-12-23T22:13:16Z
+  - message: 'flow: finish release into main'
+    date: 2026-12-23T22:13:16Z
+  - message: 'flow: stage staging into release'
+    date: 2026-12-23T22:11:52Z
+  - message: 'flow: promote develop into staging'
+    date: 2026-12-23T22:11:52Z
+  - message: 'chore(crux-agentic): move crux-plugin to dev-dependencies'
+    date: 2026-12-23T09:25:05Z
+  tags:
+  - agents
+  readme: |-
+    # Crux
+
+    > **Website** &mdash; <https://89jobrien.github.io/crux/> &middot; source for the site is in [`site/`](site/)
+    > (landing, architecture, CLI reference, crate inventory, status, and FAQ)
+
+    Crux turns agentic execution into a typed Rust value.
+
+    Every run returns `Crux<T>`: a result or error together with the steps,
+    child runs, identity, and timing that produced it. That execution value is
+    inspectable in code, serializable as data, and replayable without
+    reconstructing the run from logs.
+
+    - **Start with YAML.** Define steps, fan-out, piping, and budgets in
+      `.crux` files while the runtime handles execution and recovery.
+    - **Use Rust when you need it.** Drop into `#[crux::agent]` for custom
+      logic, typed delegation, speculation, and confidence-based routing.
+    - **Keep execution as data.** YAML pipelines and Rust agents produce the
+      same `Crux<T>` value through the same runtime.
+
+    ## Why Crux?
+
+    A plain result tells you what happened. A trace helps explain why. A
+    checkpoint records where execution can continue. Crux keeps those concerns
+    connected instead of making callers correlate separate runtime systems:
+
+    ```text
+    Crux<T> = Result<T, CruxErr> + steps + child runs + run metadata
+    ```
+
+    The result remains typed as `T`, failures retain their causal steps,
+    delegations form a tree of child execution values, and snapshots can drive
+    replay. Observability is part of the value returned to the caller, not only
+    a side effect exported elsewhere.
+
+    ## Quick example
+
+    A pipeline as a `.crux` file:
+
+    ```yaml
+    pipeline: summarize
+    budget: { calls: 2 }
+
+    steps:
+      - step: count_words
+        handler: shell::capture
+        args:
+          cmd: "wc -w < input.txt"
+
+      - step: log_result
+        handler: ctrl::log
+    ```
+
+    Run it with the CLI:
+
+    ```bash
+    crux run pipeline.crux
+    ```
+
+    The same thing in Rust:
+
+    ```rust
+    use crux::prelude::*;
+
+    #[crux::agent]
+    async fn summarize(input: String) -> Crux<String> {
+        let count: usize = x.step("count_words", || async {
+            Ok(input.split_whitespace().count())
+        }).awai
+- name: taskit
+  description: Config-driven cargo xtask runner with affected-crate detection, protocol-drift tracking, and CI pipeline orchestration
+  url: https://github.com/89jobrien/taskit
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T21:44:17Z
+  version: v0.10.0
+  stars: 1
+  downloads: 715
+  recent_commits:
+  - message: 'fix(taskit-types): derive package name from last dir component'
+    date: 2026-11-23T05:48:11Z
+  - message: 'fix(taskit): name surfaces under crates/ by crate, not by the ''crates'' dir'
+    date: 2026-11-20T04:07:03Z
+  - message: 'flow: promote release into main'
+    date: 2026-11-03T20:11:52Z
+  - message: 'flow: promote staging into release'
+    date: 2026-11-03T16:17:54Z
+  - message: 'flow: promote develop into staging'
+    date: 2026-11-03T08:51:24Z
+  - message: 'fix(ci): discard Cargo.lock drift from CI gate before promoting develop'
+    date: 2026-11-03T08:45:57Z
+  - message: 'feat(ci): automate develop -> staging -> release promotion with docs and publish'
+    date: 2026-11-03T08:37:12Z
+  - message: 'chore: ignore local mcpmem database files'
+    date: 2026-11-03T07:56:56Z
+  - message: 'feat(taskit-engine): add --features passthrough to check lint and test run'
+    date: 2026-11-03T07:50:21Z
+  - message: Merge branch 'develop'
+    date: 2026-11-01T05:59:10Z
+  readme: |-
+    # taskit
+
+    Config-driven CI pipeline runner with affected-crate detection, protocol-drift tracking,
+    and pipeline orchestration for Rust workspaces.
+
+    ## Install
+
+    ```bash
+    cargo install taskit
+    ```
+
+    ## Quick start
+
+    Run from the root of any Rust workspace:
+
+    ```bash
+    taskit check fmt    # format all crates
+    taskit check lint   # clippy on all crates
+    taskit test run     # nextest on all crates
+    taskit check ci     # full local CI pipeline
+    taskit check quick  # fast feedback: fmt-check + lint + test (affected crates, offline)
+    taskit changelog preview  # preview unreleased changelog entries
+    ```
+
+    Subcommands are grouped by category: `dev` (build/cleanup/setup), `check` (fmt/lint/CI
+    gates), `test` (nextest/coverage/proptest/fuzz/bench), `health` (baselines/metrics),
+    `protocol` (contract drift/TODO sync/dependency audit), `release` (version bumps/publish),
+    `flow` (git branching), and `self` (taskit installation/testing/tool checks), plus top-level
+    `dashboard`, `init`, and `changelog`. Run `taskit --help` or `taskit <category> --help` to
+    see each group.
+
+    Add `--dry-run` to any command to print the commands that would run without executing them.
+
+    ## Configuration
+
+    Create `taskit.toml` at the workspace root to customise behaviour. Every field is optional —
+    taskit works without any configuration by discovering crates via `cargo metadata`.
+
+    ```toml
+    [workspace]
+    # Ordered list of crates for affected-crate detection.
+    # 'dir' is the directory name relative to workspace root.
+    # 'pkg' is the Cargo package name (defaults to dir if omitted).
+    [[workspace.crates]]
+    dir = "my-common"
+
+    [[workspace.crates]]
+    dir = "my-api"
+
+    # If 'source' changes, 'dependents' are also treated as affected.
+    [[workspace.propagation]]
+    source = "my-common"
+    dependents = ["my-api", "my-cli"]
+
+    # Protocol-drift: files whose content hash is tracked in a lockfile.
+    # CI fails when any surface changes without updating the lock.
+    [[protocol.surfaces]]
+    name = "api-types"
+    path = "my-api/src/types.rs"
+
+    [[protocol.surfaces]]
+    name = "c
+- name: agentlint
+  description: Linter for AI coding agent harness files (Claude Code, Codex, Cursor, Gemini, OpenCode, Pi)
+  url: https://github.com/89jobrien/agentlint
+  kinds:
+  - GitHubRepo
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T09:37:15Z
+  version: v0.6.0
+  stars: null
+  downloads: 71
+  recent_commits:
+  - message: 'chore: ignore local mise config'
+    date: 2026-12-23T09:36:37Z
+  - message: 'fix(plugins): move embedded TOMLs into agentlint-plugins for packaging'
+    date: 2026-12-23T09:34:50Z
+  - message: Merge branch 'main' of github.com:89jobrien/agentlint
+    date: 2026-12-23T02:31:35Z
+  - message: 'chore: fix clippy warnings in test code'
+    date: 2026-12-23T02:31:26Z
+  - message: 'feat(handoff): add hj handoff document plugin and full fixture corpus'
+    date: 2026-12-23T02:31:15Z
+  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
+    date: 2026-12-14T20:03:49Z
+  - message: 'chore(deps): disable cargo version updates'
+    date: 2026-12-14T18:54:33Z
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:20:15Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:37:40Z
+  - message: 'chore: checkpoint workspace and Rust documentation'
+    date: 2026-09-21T22:26:48Z
+  readme: "# agentlint\n\nLinter for AI coding agent harness files. Validates agents, skills, commands, hooks, settings,\nMCP config, and docs frontmatter across the major coding agent platforms.\n\n```text\n$ agentlint\n.claude/agents/debugger.md:1:1: error: missing required field 'name'\n.claude/commands/deploy.md:3:1: error: missing required field 'description'\n.claude/settings.json:1:1: error: unknown top-level key 'theme'\n.mcp.json:1:1: error: mcpServers.my-server: server entry must have 'command' or 'url' transport\n\n  Files checked : 14\n    agents        : 3\n    claude-md     : 1\n    commands      : 2\n    docs          : 4\n    mcp           : 1\n    settings      : 1\n    skills        : 2\n  Validators    : 55\n  Errors        : 4\n  Warnings      : 0\n```\n\n## Supported platforms\n\n| Platform    | Files validated                                                                                                                                       |\n| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Claude Code | `.claude/agents/**/*.md`, `.claude/skills/**/*.md`, `.claude/commands/**/*.md`, `.claude/hooks/**`, `.claude/settings.json`, `.mcp.json`, `CLAUDE.md` |\n| Cursor      | `.cursor/rules/**/*.mdc`, `.cursor/rules/**/*.md`, `.cursorrules`                                                                                     |\n| Codex       | `AGENTS.md`                                                                                                                                           |\n| OpenCode    | `AGENTS.md`, `opencode.json`                                                                                                                          |\n| Gemini      | `GEMINI.md`                                                                                                                                           |\n| Pi          | `AGENTS.md`, `SYSTEM.md`          "
+- name: agentlint-plugins
+  description: Embedded declarative plugin definitions for agentlint
+  url: https://crates.io/crates/agentlint-plugins
+  kinds:
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T09:36:07.171437Z
+  version: 0.6.0
+  stars: null
+  downloads: 5
+  recent_commits: []
+- name: agentlint-docs
+  description: agentlint validator for docs/**/*.md frontmatter
+  url: https://crates.io/crates/agentlint-docs
+  kinds:
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T09:30:57.804470Z
+  version: 0.6.0
+  stars: null
+  downloads: 5
+  recent_commits: []
+- name: agentlint-frontmatter
+  description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
+  url: https://crates.io/crates/agentlint-frontmatter
+  kinds:
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T09:30:31.834514Z
+  version: 0.6.0
+  stars: null
+  downloads: 373
+  recent_commits: []
+- name: agentlint-core
+  description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
+  url: https://crates.io/crates/agentlint-core
+  kinds:
+  - CratesIo
+  language: Rust
+  pushed_at: 2026-12-23T09:30:07.708165Z
+  version: 0.6.0
+  stars: null
+  downloads: 736
+  recent_commits: []
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2026-12-23T06:43:01Z
   version: null
   stars: null
   downloads: null
   recent_commits:
-  - message: 'refactor(notfiles): split binary into notfiles-cli, add bootstrap, --version flags (archived develop) (#29)'
-    date: 2026-12-21T09:40:46Z
-  - message: 'feat: publish notfiles crates to crates.io'
-    date: 2026-12-11T15:26:27Z
-  - message: Delete .superpowers directory (#35)
-    date: 2026-12-06T00:38:58Z
-  - message: Delete .superpowers/brainstorm/72758-1776397235 directory (#34)
-    date: 2026-12-06T00:37:43Z
-  - message: 'fix(linker): refresh state when relinking an already-linked file (#33)'
-    date: 2026-12-04T12:03:21Z
-  - message: 'feat(config): add defaults.packages_dir to locate package directories (#32)'
-    date: 2026-12-04T11:57:05Z
-  - message: Merge origin/main into main
-    date: 2026-11-24T21:59:22Z
-  - message: 'docs: slim AGENTS.md to pointer index, split detail into docs/AGENTS-notfiles.md'
-    date: 2026-11-24T18:19:29Z
-  - message: 'Merge pull request #25 from 89jobrien/claude/todo-implementation-d47jm5'
-    date: 2026-11-23T04:43:03Z
-  - message: 'docs: add per-crate CLAUDE.md/AGENTS.md context files'
-    date: 2026-08-21T06:30:48Z
-  tags:
-  - cli
-  - infra
-  readme: "# notfiles\n\nA pure-Rust dotfiles manager — and eventually, a complete new-machine bootstrap system.\n\n`notfiles` started as a Rust replacement for [GNU Stow](https://www.gnu.org/software/stow/). It's growing into a **Cargo workspace** of focused crates that together replace an entire shell-script-based dotfiles ecosystem.\n\n---\n\n## Quick Start\n\n```bash\n# Symlink your dotfiles\nnotfiles link\n\n# Check status\nnotfiles status\n\n# Validate config without changes (CI-friendly)\nnotfiles check\n\n# Show copy-method divergence\nnotfiles diff\n\n# Move an existing file into a package\nnotfiles adopt git .gitconfig\n\n# Find the source package behind a managed path\nnotfiles which ~/.gitconfig\n\n# Remove symlinks\nnotfiles unlink\n\n# Generate shell completions\nnotfiles completions bash > ~/.bash_completion.d/notfiles\n```\n\nAll commands support `--dry-run`, `--verbose`, and `--json` flags.\n\nOn a new machine (once `notstrap` ships):\n\n```bash\ncargo install notstrap\nnotstrap run\n```\n\n---\n\n## Workspace Architecture\n\n```\nnotfiles/\n├── crates/\n│   ├── notcore/        # shared types, config, paths, errors, Reporter trait\n│   ├── notfiles/       # symlink engine (stow replacement)  ← you are here\n│   ├── notsecrets/     # multi-provider secret resolution + age crypto\n│   ├── nothooks/       # hook execution engine\n│   ├── notnet/         # network utilities (Tailscale, Yubikey)\n│   ├── notstrap/       # new-machine bootstrap orchestrator\n│   ├── notgraph/       # Rust dependency graph visualizer\n│   └── nottools/       # tool and alias reconciliation (notfiles doctor)\n├── notfiles.toml       # symlink package config\n└── notstrap.toml       # bootstrap hook/phase config\n```\n\n### Crate responsibilities\n\n| Crate        | Type      | Does                                                                          |\n| ------------ | --------- | ----------------------------------------------------------------------------- |\n| "
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-23T06:43:00Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-22T06:43:33Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-21T06:50:03Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-20T06:40:04Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-19T06:38:47Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-18T06:43:28Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-17T06:41:40Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-16T06:41:59Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-15T06:52:57Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-14T07:03:18Z
 - name: looprs
   description: Just tools in a loop.
   url: https://github.com/89jobrien/looprs
@@ -3271,7 +3366,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5713
+  downloads: 5720
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -3644,101 +3739,6 @@
   stars: null
   downloads: 11
   recent_commits: []
-- name: taskit
-  description: Config-driven cargo xtask runner with affected-crate detection, protocol-drift tracking, and CI pipeline orchestration
-  url: https://github.com/89jobrien/taskit
-  kinds:
-  - GitHubRepo
-  - CratesIo
-  language: Rust
-  pushed_at: 2026-12-11T17:40:19Z
-  version: v0.10.0
-  stars: 1
-  downloads: 715
-  recent_commits:
-  - message: 'fix(taskit-types): derive package name from last dir component'
-    date: 2026-11-23T05:48:11Z
-  - message: 'fix(taskit): name surfaces under crates/ by crate, not by the ''crates'' dir'
-    date: 2026-11-20T04:07:03Z
-  - message: 'flow: promote release into main'
-    date: 2026-11-03T20:11:52Z
-  - message: 'flow: promote staging into release'
-    date: 2026-11-03T16:17:54Z
-  - message: 'flow: promote develop into staging'
-    date: 2026-11-03T08:51:24Z
-  - message: 'fix(ci): discard Cargo.lock drift from CI gate before promoting develop'
-    date: 2026-11-03T08:45:57Z
-  - message: 'feat(ci): automate develop -> staging -> release promotion with docs and publish'
-    date: 2026-11-03T08:37:12Z
-  - message: 'chore: ignore local mcpmem database files'
-    date: 2026-11-03T07:56:56Z
-  - message: 'feat(taskit-engine): add --features passthrough to check lint and test run'
-    date: 2026-11-03T07:50:21Z
-  - message: Merge branch 'develop'
-    date: 2026-11-01T05:59:10Z
-  readme: |-
-    # taskit
-
-    Config-driven CI pipeline runner with affected-crate detection, protocol-drift tracking,
-    and pipeline orchestration for Rust workspaces.
-
-    ## Install
-
-    ```bash
-    cargo install taskit
-    ```
-
-    ## Quick start
-
-    Run from the root of any Rust workspace:
-
-    ```bash
-    taskit check fmt    # format all crates
-    taskit check lint   # clippy on all crates
-    taskit test run     # nextest on all crates
-    taskit check ci     # full local CI pipeline
-    taskit check quick  # fast feedback: fmt-check + lint + test (affected crates, offline)
-    taskit changelog preview  # preview unreleased changelog entries
-    ```
-
-    Subcommands are grouped by category: `dev` (build/cleanup/setup), `check` (fmt/lint/CI
-    gates), `test` (nextest/coverage/proptest/fuzz/bench), `health` (baselines/metrics),
-    `protocol` (contract drift/TODO sync/dependency audit), `release` (version bumps/publish),
-    `flow` (git branching), and `self` (taskit installation/testing/tool checks), plus top-level
-    `dashboard`, `init`, and `changelog`. Run `taskit --help` or `taskit <category> --help` to
-    see each group.
-
-    Add `--dry-run` to any command to print the commands that would run without executing them.
-
-    ## Configuration
-
-    Create `taskit.toml` at the workspace root to customise behaviour. Every field is optional —
-    taskit works without any configuration by discovering crates via `cargo metadata`.
-
-    ```toml
-    [workspace]
-    # Ordered list of crates for affected-crate detection.
-    # 'dir' is the directory name relative to workspace root.
-    # 'pkg' is the Cargo package name (defaults to dir if omitted).
-    [[workspace.crates]]
-    dir = "my-common"
-
-    [[workspace.crates]]
-    dir = "my-api"
-
-    # If 'source' changes, 'dependents' are also treated as affected.
-    [[workspace.propagation]]
-    source = "my-common"
-    dependents = ["my-api", "my-cli"]
-
-    # Protocol-drift: files whose content hash is tracked in a lockfile.
-    # CI fails when any surface changes without updating the lock.
-    [[protocol.surfaces]]
-    name = "api-types"
-    path = "my-api/src/types.rs"
-
-    [[protocol.surfaces]]
-    name = "c
 - name: tracers
   description: 'trace:: — Trace<T> as a first-class value: Rust crates for execution provenance, task graphs with checkpointing, and escalating multi-agent runtimes'
   url: https://github.com/89jobrien/tracers
@@ -6259,7 +6259,7 @@
   pushed_at: 2026-05-16T04:04:45.475950Z
   version: 0.3.0
   stars: null
-  downloads: 162
+  downloads: 164
   recent_commits: []
 - name: agentlint-pi
   description: agentlint validator for Pi AGENTS.md and SYSTEM.md files
@@ -6270,7 +6270,7 @@
   pushed_at: 2026-05-16T04:04:23.718026Z
   version: 0.3.0
   stars: null
-  downloads: 164
+  downloads: 166
   recent_commits: []
 - name: agentlint-gemini
   description: agentlint validator for Google Gemini GEMINI.md files
@@ -6281,7 +6281,7 @@
   pushed_at: 2026-05-16T04:04:00.508658Z
   version: 0.3.0
   stars: null
-  downloads: 186
+  downloads: 188
   recent_commits: []
 - name: agentlint-codex
   description: agentlint validator for OpenAI Codex AGENTS.md files
@@ -6292,7 +6292,7 @@
   pushed_at: 2026-05-16T04:03:38.113837Z
   version: 0.3.0
   stars: null
-  downloads: 184
+  downloads: 186
   recent_commits: []
 - name: agentlint-cursor
   description: agentlint validator for Cursor rule files (.mdc, .md, .cursorrules)
@@ -6303,7 +6303,7 @@
   pushed_at: 2026-05-16T04:03:15.391246Z
   version: 0.3.0
   stars: null
-  downloads: 185
+  downloads: 187
   recent_commits: []
 - name: agentlint-claude
   description: agentlint validator for Claude Code agent harness files (agents, skills, commands, hooks, settings)
@@ -6314,7 +6314,7 @@
   pushed_at: 2026-05-16T04:02:52.382445Z
   version: 0.3.0
   stars: null
-  downloads: 161
+  downloads: 163
   recent_commits: []
 - name: tailbox
   description: Tailscale-rs network adapter for minibox containers
