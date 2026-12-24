@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-23T11:10:59Z
+  pushed_at: 2026-12-23T23:10:41Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-23T23:10:39Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-23T11:10:57Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-19T23:08:39Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-19T11:09:16Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-18T23:09:00Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,13 +129,44 @@
   recent_commits: []
   tags:
   - plugins
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2026-12-24T06:44:07Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-24T06:44:06Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-23T06:43:00Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-22T06:43:33Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-21T06:50:03Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-20T06:40:04Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-19T06:38:47Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-18T06:43:28Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-17T06:41:40Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-16T06:41:59Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-15T06:52:57Z
 - name: minibox
   description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
   url: https://github.com/89jobrien/minibox
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-23T22:53:57Z
+  pushed_at: 2026-12-24T02:23:36Z
   version: v0.34.1
   stars: 1
   downloads: null
@@ -750,7 +781,7 @@
   pushed_at: 2026-12-23T09:37:15Z
   version: v0.6.0
   stars: null
-  downloads: 71
+  downloads: 72
   recent_commits:
   - message: 'chore: ignore local mise config'
     date: 2026-12-23T09:36:37Z
@@ -782,7 +813,7 @@
   pushed_at: 2026-12-23T09:36:07.171437Z
   version: 0.6.0
   stars: null
-  downloads: 5
+  downloads: 6
   recent_commits: []
 - name: agentlint-docs
   description: agentlint validator for docs/**/*.md frontmatter
@@ -793,7 +824,7 @@
   pushed_at: 2026-12-23T09:30:57.804470Z
   version: 0.6.0
   stars: null
-  downloads: 5
+  downloads: 6
   recent_commits: []
 - name: agentlint-frontmatter
   description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
@@ -804,7 +835,7 @@
   pushed_at: 2026-12-23T09:30:31.834514Z
   version: 0.6.0
   stars: null
-  downloads: 373
+  downloads: 374
   recent_commits: []
 - name: agentlint-core
   description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
@@ -815,39 +846,8 @@
   pushed_at: 2026-12-23T09:30:07.708165Z
   version: 0.6.0
   stars: null
-  downloads: 736
+  downloads: 737
   recent_commits: []
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
-  kinds:
-  - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-23T06:43:01Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-23T06:43:00Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-22T06:43:33Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-21T06:50:03Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-20T06:40:04Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-19T06:38:47Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-18T06:43:28Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-17T06:41:40Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-16T06:41:59Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-15T06:52:57Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-14T07:03:18Z
 - name: looprs
   description: Just tools in a loop.
   url: https://github.com/89jobrien/looprs
@@ -1042,7 +1042,7 @@
   pushed_at: 2026-12-14T21:45:36.791671Z
   version: 0.3.1
   stars: null
-  downloads: 202
+  downloads: 203
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1053,7 +1053,7 @@
   pushed_at: 2026-12-14T21:45:33.364346Z
   version: 0.3.1
   stars: null
-  downloads: 557
+  downloads: 558
   recent_commits: []
 - name: slash
   description: Command orchestration language for AI agents — slash-command parser and executor in Rust
@@ -3366,7 +3366,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5720
+  downloads: 5745
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -5402,7 +5402,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 307
+  downloads: 309
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -6248,7 +6248,7 @@
   pushed_at: 2026-05-18T05:11:52.924923Z
   version: 0.2.6
   stars: null
-  downloads: 15752
+  downloads: 15754
   recent_commits: []
 - name: agentlint-opencode
   description: agentlint validator for OpenCode AGENTS.md and opencode.json files
@@ -6512,7 +6512,7 @@
   pushed_at: 2026-04-16T10:48:15.416904Z
   version: 0.1.2
   stars: null
-  downloads: 504
+  downloads: 505
   recent_commits: []
 - name: rx-install
   description: Install rust-script scripts from local directories, files, and URLs
