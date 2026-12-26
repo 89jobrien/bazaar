@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-25T23:09:59Z
+  pushed_at: 2026-12-26T11:09:15Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-26T11:09:14Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-25T23:09:56Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-22T11:10:44Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-21T23:10:43Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-21T11:10:54Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -794,7 +794,7 @@
   pushed_at: 2026-12-23T22:40:45Z
   version: 0.2.0
   stars: null
-  downloads: 13
+  downloads: 14
   recent_commits:
   - message: 'docs: sync crate and root READMEs with the workspace + location store'
     date: 2026-12-14T21:32:26Z
@@ -1130,7 +1130,7 @@
   pushed_at: 2026-12-21T02:14:18Z
   version: v0.5.5
   stars: 1
-  downloads: 301
+  downloads: 302
   recent_commits:
   - message: 'chore(deps): bump log from 0.4.29 to 0.4.35 (#79)'
     date: 2026-12-16T20:41:20Z
@@ -1164,7 +1164,7 @@
   pushed_at: 2026-12-16T05:16:27.215366Z
   version: 0.2.0
   stars: null
-  downloads: 5
+  downloads: 6
   recent_commits: []
 - name: phonekit-infra
   description: 'phonekit infrastructure adapters: Termux probes, rsync photo sync, HTTP server, tile store, config persistence'
@@ -1219,7 +1219,7 @@
   pushed_at: 2026-12-14T21:45:36.791671Z
   version: 0.3.1
   stars: null
-  downloads: 206
+  downloads: 207
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1230,7 +1230,7 @@
   pushed_at: 2026-12-14T21:45:33.364346Z
   version: 0.3.1
   stars: null
-  downloads: 562
+  downloads: 563
   recent_commits: []
 - name: slash
   description: Command orchestration language for AI agents — slash-command parser and executor in Rust
@@ -3366,7 +3366,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5777
+  downloads: 5778
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -4148,7 +4148,7 @@
   pushed_at: 2026-11-01T05:58:02.169257Z
   version: 0.10.0
   stars: null
-  downloads: 546
+  downloads: 547
   recent_commits: []
 - name: taskit-init
   description: Config and Cruxfile generator for taskit
@@ -4280,7 +4280,7 @@
   pushed_at: 2026-10-21T15:18:33.863232Z
   version: 0.5.0
   stars: null
-  downloads: 126
+  downloads: 127
   recent_commits: []
 - name: crux-stdlib
   description: Standard library handlers for crux-script pipelines (fs, git, json, text, ctrl)
@@ -4313,7 +4313,7 @@
   pushed_at: 2026-10-21T15:17:53.824838Z
   version: 0.5.0
   stars: null
-  downloads: 150
+  downloads: 151
   recent_commits: []
 - name: crux-regression
   description: Golden trace regression storage and evaluation for Crux
@@ -4335,7 +4335,7 @@
   pushed_at: 2026-10-21T15:11:14.640357Z
   version: 0.5.0
   stars: null
-  downloads: 155
+  downloads: 156
   recent_commits: []
 - name: crux-task
   description: Project task management for crux
@@ -4368,7 +4368,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 637
+  downloads: 638
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -4379,7 +4379,7 @@
   pushed_at: 2026-10-21T15:10:21.276792Z
   version: 0.5.0
   stars: null
-  downloads: 99
+  downloads: 100
   recent_commits: []
 - name: crux-domain
   description: Pure domain types for the crux agentic DSL — no async, no LLM deps
@@ -4390,7 +4390,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 703
+  downloads: 705
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -4401,7 +4401,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 354
+  downloads: 355
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -4423,7 +4423,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 880
+  downloads: 882
   recent_commits: []
 - name: sifter
   description: Evidence-driven portfolio triage for public repositories
@@ -4508,7 +4508,7 @@
   pushed_at: 2026-10-04T00:26:42.198833Z
   version: 0.8.1
   stars: null
-  downloads: 62
+  downloads: 63
   recent_commits: []
 - name: devobs
   description: Public Obsidian vault for open-source project tracking
@@ -5402,7 +5402,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 317
+  downloads: 318
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -5424,7 +5424,7 @@
   pushed_at: 2026-09-10T00:32:30.983491Z
   version: 0.5.4
   stars: null
-  downloads: 112
+  downloads: 113
   recent_commits: []
 - name: looprs-core
   description: Domain types, ports, and macros for looprs
@@ -5468,7 +5468,7 @@
   pushed_at: 2026-09-06T09:35:09.342551Z
   version: 0.33.1
   stars: null
-  downloads: 650
+  downloads: 651
   recent_commits: []
 - name: minibox-domain
   description: Pure domain values and ports for the minibox container runtime
@@ -5479,7 +5479,7 @@
   pushed_at: 2026-09-06T09:33:53.764918Z
   version: 0.33.1
   stars: null
-  downloads: 272
+  downloads: 273
   recent_commits: []
 - name: minibox-macros
   description: Procedural macros for the minibox container runtime
@@ -5490,7 +5490,7 @@
   pushed_at: 2026-09-06T09:33:20.863262Z
   version: 0.33.1
   stars: null
-  downloads: 896
+  downloads: 899
   recent_commits: []
 - name: minibox-cli
   description: User-facing CLI for the minibox container runtime daemon
@@ -5697,7 +5697,7 @@
   pushed_at: 2026-08-22T04:09:49.374662Z
   version: 0.2.2
   stars: null
-  downloads: 196
+  downloads: 197
   recent_commits: []
 - name: fraude
   description: Fraude — Rust port of the claw-code agent runtime
@@ -5828,7 +5828,7 @@
   pushed_at: 2026-07-16T14:14:07.226425Z
   version: 0.2.0
   stars: null
-  downloads: 21
+  downloads: 22
   recent_commits: []
 - name: checkup-parsex
   description: Source parsing utilities for the checkup toolchain
@@ -5907,7 +5907,7 @@
   pushed_at: 2026-07-13T08:04:46.563067Z
   version: 0.3.0
   stars: null
-  downloads: 19
+  downloads: 20
   recent_commits: []
 - name: braid-providers
   description: LLM provider adapters for the braid agent platform (OpenAI, Ollama)
@@ -5929,7 +5929,7 @@
   pushed_at: 2026-07-13T07:43:39.240721Z
   version: 0.3.0
   stars: null
-  downloads: 19
+  downloads: 20
   recent_commits: []
 - name: braid-engine
   description: Agent loop engine for the braid platform
@@ -5962,7 +5962,7 @@
   pushed_at: 2026-07-13T07:35:29.534149Z
   version: 0.3.0
   stars: null
-  downloads: 61
+  downloads: 62
   recent_commits: []
 - name: braid-ports
   description: Port traits for the braid agent platform (Provider, ToolExecutor, EventSink, ComponentRegistry)
@@ -6083,7 +6083,7 @@
   pushed_at: 2026-06-08T05:39:24.236954Z
   version: 0.1.0
   stars: null
-  downloads: 103
+  downloads: 104
   recent_commits: []
 - name: disyn-memory
   description: Memory store implementation for the disyn agent pipeline
@@ -6094,7 +6094,7 @@
   pushed_at: 2026-06-08T05:26:27.409395Z
   version: 0.1.0
   stars: null
-  downloads: 102
+  downloads: 103
   recent_commits: []
 - name: disyn-neural
   description: Neural proposal engine and fact extractor for the disyn agent pipeline
@@ -6105,7 +6105,7 @@
   pushed_at: 2026-06-08T05:26:18.193930Z
   version: 0.1.0
   stars: null
-  downloads: 101
+  downloads: 102
   recent_commits: []
 - name: disyn-symbolic
   description: Symbolic verifier and repair engine for the disyn agent pipeline
@@ -6116,7 +6116,7 @@
   pushed_at: 2026-06-08T05:26:07.254857Z
   version: 0.1.0
   stars: null
-  downloads: 102
+  downloads: 103
   recent_commits: []
 - name: disyn-core
   description: Domain types, port traits, and errors for the disyn agent pipeline
@@ -6435,7 +6435,7 @@
   pushed_at: 2026-04-17T20:22:07.564880Z
   version: 0.2.1
   stars: null
-  downloads: 176
+  downloads: 177
   recent_commits: []
 - name: cruxai-core
   description: Core types, traits, and runtime for the cruxai agentic DSL
