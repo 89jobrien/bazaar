@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-26T11:09:15Z
+  pushed_at: 2026-12-26T23:09:28Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-26T23:09:26Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-26T11:09:14Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-22T23:10:35Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-22T11:10:44Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-21T23:10:43Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -135,11 +135,13 @@
   kinds:
   - GitHubRepo
   language: HTML
-  pushed_at: 2026-12-26T06:41:40Z
+  pushed_at: 2026-12-27T06:41:11Z
   version: null
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-27T06:41:09Z
   - message: 'chore: sync showcase from bazaar'
     date: 2026-12-26T06:41:39Z
   - message: 'chore: sync showcase from bazaar'
@@ -158,8 +160,93 @@
     date: 2026-12-19T06:38:47Z
   - message: 'chore: sync showcase from bazaar'
     date: 2026-12-18T06:43:28Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-17T06:41:40Z
+- name: minibox
+  description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
+  url: https://github.com/89jobrien/minibox
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2026-12-27T02:28:04Z
+  version: v0.34.1
+  stars: 1
+  downloads: null
+  recent_commits:
+  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped (#627)'
+    date: 2026-12-14T20:07:47Z
+  - message: 'chore(deps): disable cargo version updates (#625)'
+    date: 2026-12-14T18:59:53Z
+  - message: 'Merge pull request #614 from 89jobrien/release'
+    date: 2026-12-13T12:02:18Z
+  - message: 'Merge pull request #613 from 89jobrien/staging'
+    date: 2026-12-13T12:00:28Z
+  - message: 'Merge pull request #612 from 89jobrien/develop'
+    date: 2026-12-13T11:58:12Z
+  - message: 'fix(ci): update protocol drift lockfile and verify gate docs'
+    date: 2026-12-13T11:47:11Z
+  - message: 'Merge pull request #611 from 89jobrien/develop'
+    date: 2026-12-13T11:36:04Z
+  - message: 'fix(ci): gate self-hosted e2e jobs behind ENABLE_SELFHOSTED_E2E var'
+    date: 2026-12-13T11:31:24Z
+  - message: 'flow: sync main into develop'
+    date: 2026-12-12T01:30:40Z
+  - message: 'flow: finish release into main'
+    date: 2026-12-12T01:30:40Z
+  tags:
+  - infra
+  topics:
+  - cgroups
+  - container-runtime
+  - linux
+  - namespaces
+  - oci
+  - rust
+  - systems-programming
+  readme: |-
+    # minibox
+
+    [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+
+    > **Status**: The stabilization freeze was lifted on 2026-08-18. The standing promotion
+    > gates remain in force; see [CONTRIBUTING.md](CONTRIBUTING.md) and
+    > [docs/core/STABILITY_CHECKLIST.mbx.md](docs/core/STABILITY_CHECKLIST.mbx.md).
+
+    An agent-controllable container runtime written in Rust. Daemon/CLI split, OCI image pulling,
+    Linux namespace isolation, cgroups v2 resource limits, and overlay filesystem support. Hexagonal
+    architecture keeps adapter suites swappable at startup with no recompile. A built-in MCP stdio
+    server exposes policy-gated daemon operations directly to MCP clients so agents can drive container
+    lifecycle without shelling out to the CLI.
+
+    **Status:** Active development — `v0.34.1`. Linux runs natively and is production-ready; macOS feels like native but requires `smolvm`
+    (VM-backed). See the [Platform Support](#platform-support) table.
+
+    ---
+
+    ## Why
+
+    Most container runtimes are large, opaque, and hard to embed or extend. Minibox is an
+    intentionally small Rust implementation where every layer — protocol, domain traits, adapters,
+    daemon — is readable and swappable. It exists as both a working runtime and a reference for
+    how I structure systems software in Rust: hexagonal architecture, async/sync boundaries,
+    structured tracing, property testing.
+
+    ---
+
+    ## What Works Today
+
+    ### Linux (production)
+
+    - Container lifecycle — pull, run, stop, rm, ps, pause/resume
+    - OCI image pull — Docker Hub v2 + ghcr.io, anonymous auth, parallel layers
+    - Image management — local `search`, `prune` / `rmi` with lease-based GC
+    - Bind mounts and privileged mode — `-v`/`--mount`, `--privileged`
+    - Log capture — `mbx logs <id>` for stored stdout/stderr
+    - Container events — `mbx events` streams lifecycle events
+
+    ### Experimental-ish
+
+    - **Container exec** — `setns`-based exec with PTY support (`mbx exec -i`, or `--tty -i`);
+      Linux (`native`) only
+    - **Bridge
 - name: nu_libs
   description: A library of Nushell scripts organized by category
   url: https://github.com/89jobrien/nu_libs
@@ -341,93 +428,6 @@
 
     # Write to output file
     obfs
-- name: minibox
-  description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
-  url: https://github.com/89jobrien/minibox
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-26T02:27:06Z
-  version: v0.34.1
-  stars: 1
-  downloads: null
-  recent_commits:
-  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped (#627)'
-    date: 2026-12-14T20:07:47Z
-  - message: 'chore(deps): disable cargo version updates (#625)'
-    date: 2026-12-14T18:59:53Z
-  - message: 'Merge pull request #614 from 89jobrien/release'
-    date: 2026-12-13T12:02:18Z
-  - message: 'Merge pull request #613 from 89jobrien/staging'
-    date: 2026-12-13T12:00:28Z
-  - message: 'Merge pull request #612 from 89jobrien/develop'
-    date: 2026-12-13T11:58:12Z
-  - message: 'fix(ci): update protocol drift lockfile and verify gate docs'
-    date: 2026-12-13T11:47:11Z
-  - message: 'Merge pull request #611 from 89jobrien/develop'
-    date: 2026-12-13T11:36:04Z
-  - message: 'fix(ci): gate self-hosted e2e jobs behind ENABLE_SELFHOSTED_E2E var'
-    date: 2026-12-13T11:31:24Z
-  - message: 'flow: sync main into develop'
-    date: 2026-12-12T01:30:40Z
-  - message: 'flow: finish release into main'
-    date: 2026-12-12T01:30:40Z
-  tags:
-  - infra
-  topics:
-  - cgroups
-  - container-runtime
-  - linux
-  - namespaces
-  - oci
-  - rust
-  - systems-programming
-  readme: |-
-    # minibox
-
-    [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-
-    > **Status**: The stabilization freeze was lifted on 2026-08-18. The standing promotion
-    > gates remain in force; see [CONTRIBUTING.md](CONTRIBUTING.md) and
-    > [docs/core/STABILITY_CHECKLIST.mbx.md](docs/core/STABILITY_CHECKLIST.mbx.md).
-
-    An agent-controllable container runtime written in Rust. Daemon/CLI split, OCI image pulling,
-    Linux namespace isolation, cgroups v2 resource limits, and overlay filesystem support. Hexagonal
-    architecture keeps adapter suites swappable at startup with no recompile. A built-in MCP stdio
-    server exposes policy-gated daemon operations directly to MCP clients so agents can drive container
-    lifecycle without shelling out to the CLI.
-
-    **Status:** Active development — `v0.34.1`. Linux runs natively and is production-ready; macOS feels like native but requires `smolvm`
-    (VM-backed). See the [Platform Support](#platform-support) table.
-
-    ---
-
-    ## Why
-
-    Most container runtimes are large, opaque, and hard to embed or extend. Minibox is an
-    intentionally small Rust implementation where every layer — protocol, domain traits, adapters,
-    daemon — is readable and swappable. It exists as both a working runtime and a reference for
-    how I structure systems software in Rust: hexagonal architecture, async/sync boundaries,
-    structured tracing, property testing.
-
-    ---
-
-    ## What Works Today
-
-    ### Linux (production)
-
-    - Container lifecycle — pull, run, stop, rm, ps, pause/resume
-    - OCI image pull — Docker Hub v2 + ghcr.io, anonymous auth, parallel layers
-    - Image management — local `search`, `prune` / `rmi` with lease-based GC
-    - Bind mounts and privileged mode — `-v`/`--mount`, `--privileged`
-    - Log capture — `mbx logs <id>` for stored stdout/stderr
-    - Container events — `mbx events` streams lifecycle events
-
-    ### Experimental-ish
-
-    - **Container exec** — `setns`-based exec with PTY support (`mbx exec -i`, or `--tty -i`);
-      Linux (`native`) only
-    - **Bridge
 - name: coursers
   description: Claude Code hook — blocks anti-pattern CLI commands and tracks failures
   url: https://github.com/89jobrien/coursers
@@ -3366,7 +3366,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 5778
+  downloads: 5794
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -3603,7 +3603,7 @@
   pushed_at: 2026-12-11T18:51:53.269518Z
   version: 0.4.6
   stars: null
-  downloads: 8
+  downloads: 9
   recent_commits: []
 - name: langchainx-macros
   description: Convenience macros for langchainx (tool!, etc.)
@@ -4170,7 +4170,7 @@
   pushed_at: 2026-11-01T05:57:48.279273Z
   version: 0.10.0
   stars: null
-  downloads: 633
+  downloads: 634
   recent_commits: []
 - name: taskit-macros
   description: 'Proc macros for taskit: #[taskit_test], #[derive(ConfigDefaults)]'
@@ -5402,7 +5402,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 318
+  downloads: 323
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
@@ -5424,7 +5424,7 @@
   pushed_at: 2026-09-10T00:32:30.983491Z
   version: 0.5.4
   stars: null
-  downloads: 113
+  downloads: 114
   recent_commits: []
 - name: looprs-core
   description: Domain types, ports, and macros for looprs
@@ -6468,7 +6468,7 @@
   pushed_at: 2026-04-16T10:48:40.318249Z
   version: 0.1.2
   stars: null
-  downloads: 148
+  downloads: 149
   recent_commits: []
 - name: hj-doob
   description: Doob integration helpers for hj handoff workflows
@@ -6479,7 +6479,7 @@
   pushed_at: 2026-04-16T10:48:40.097995Z
   version: 0.1.2
   stars: null
-  downloads: 151
+  downloads: 152
   recent_commits: []
 - name: hj-sqlite
   description: SQLite backing stores for hj handoff workflows
@@ -6490,7 +6490,7 @@
   pushed_at: 2026-04-16T10:48:39.860929Z
   version: 0.1.2
   stars: null
-  downloads: 146
+  downloads: 147
   recent_commits: []
 - name: hj-git
   description: Git and repo discovery utilities for hj handoff workflows
@@ -6501,7 +6501,7 @@
   pushed_at: 2026-04-16T10:48:37.111269Z
   version: 0.1.2
   stars: null
-  downloads: 146
+  downloads: 147
   recent_commits: []
 - name: hj-core
   description: Core data types for hj handoff workflows
