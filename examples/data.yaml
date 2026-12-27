@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-26T23:09:28Z
+  pushed_at: 2026-12-27T11:11:10Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-27T11:11:07Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-26T23:09:26Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-23T11:10:57Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-22T23:10:35Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-22T11:10:44Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -1053,7 +1053,7 @@
   pushed_at: 2026-12-23T09:37:15Z
   version: v0.6.0
   stars: null
-  downloads: 73
+  downloads: 74
   recent_commits:
   - message: 'chore: ignore local mise config'
     date: 2026-12-23T09:36:37Z
@@ -1085,7 +1085,7 @@
   pushed_at: 2026-12-23T09:36:07.171437Z
   version: 0.6.0
   stars: null
-  downloads: 6
+  downloads: 7
   recent_commits: []
 - name: agentlint-docs
   description: agentlint validator for docs/**/*.md frontmatter
@@ -1096,7 +1096,7 @@
   pushed_at: 2026-12-23T09:30:57.804470Z
   version: 0.6.0
   stars: null
-  downloads: 6
+  downloads: 7
   recent_commits: []
 - name: agentlint-frontmatter
   description: YAML frontmatter parser for agentlint — shared by Claude Code and Cursor validators
@@ -1107,7 +1107,7 @@
   pushed_at: 2026-12-23T09:30:31.834514Z
   version: 0.6.0
   stars: null
-  downloads: 375
+  downloads: 376
   recent_commits: []
 - name: agentlint-core
   description: 'Core primitives for agentlint: Diagnostic, Validator trait, file runner, and output formatters'
@@ -1118,7 +1118,7 @@
   pushed_at: 2026-12-23T09:30:07.708165Z
   version: 0.6.0
   stars: null
-  downloads: 740
+  downloads: 741
   recent_commits: []
 - name: looprs
   description: Just tools in a loop.
@@ -1219,7 +1219,7 @@
   pushed_at: 2026-12-14T21:45:36.791671Z
   version: 0.3.1
   stars: null
-  downloads: 207
+  downloads: 208
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1230,7 +1230,7 @@
   pushed_at: 2026-12-14T21:45:33.364346Z
   version: 0.3.1
   stars: null
-  downloads: 563
+  downloads: 564
   recent_commits: []
 - name: slash
   description: Command orchestration language for AI agents — slash-command parser and executor in Rust
