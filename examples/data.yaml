@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-31T23:10:24Z
+  pushed_at: 2027-01-01T11:10:39Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2027-01-01T11:10:37Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-31T23:10:22Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-28T11:11:20Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-27T23:09:37Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-27T11:11:07Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -129,6 +129,62 @@
   recent_commits: []
   tags:
   - plugins
+- name: homeserver
+  description: 'Config and provisioning for an always-on RV home server: Home Assistant, Mosquitto, AdGuard Home, Tailscale'
+  url: https://github.com/89jobrien/homeserver
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2027-01-01T20:59:06Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: Run fuzzing daily, only when develop has new commits
+    date: 2027-01-01T20:19:50Z
+  - message: Add home server config, provisioning, tests and fuzzing
+    date: 2027-01-01T20:16:24Z
+  readme: |-
+    # homeserver
+
+    Turn the Razer Blade Pro 17 into the always-on server a Raspberry Pi would be,
+    living in a full-time RV: Home Assistant, an MQTT broker, DNS filtering, and a
+    private VPN over Tailscale. Same job, better hardware.
+
+    ## RV setup
+
+    The server is built for a full-time RV, not a house. What that assumes:
+
+    - **LAN:** your own RV router, so the LAN (192.168.2.0/24) is the same at every
+      stop. Reserve the server's address in that router. Only the uplink changes.
+    - **Uplink:** a cellular router is primary and treated as metered; Starlink is
+      secondary. Failovers change the public IP and briefly drop connections, so
+      nothing here depends on the public IP, and the health check shows the uplink
+      as information instead of alerting on it. Alerts that cannot be sent while
+      offline are retried on the next run.
+    - **Data:** images are pinned, so `just update` only downloads when a version
+      changes (Home Assistant is about 1 GB). Use the exit node knowingly: all of a
+      client's traffic then rides the RV's cellular.
+    - **Power:** a 12V DC supply. The health check alerts when the laptop falls
+      back to its battery (external power lost) and never shuts the box down.
+      Whether the firmware powers back on by itself after the battery dies is
+      unverified on this laptop.
+    - **Time zone:** the host zone follows you. `just tz America/Denver` sets it
+      and restarts Home Assistant, which reads `/etc/localtime` at container start.
+      HA may also keep its own zone in its settings; check that after a change.
+    - **Heartbeat:** if you use `HS_HEARTBEAT_URL`, give the external service a long
+      grace period (30 minutes or more). Cellular and Starlink drops will otherwise
+      page you while the server is fine.
+
+    ## Scope
+
+    In: Home Assistant (Container), Mosquitto, Tailscale, laptop hardening.
+    Out: personal-cloud services (Nextcloud, Immich, ...), Govee and Cync lights.
+    Those can be added to `compose.yaml` later.
+
+    ## Decisions
+
+    - Ubuntu Server 26.04 LTS, installed from scratch (wipes Windows a
 - name: minibox
   description: Linux VM/VPS manager — Tailscale, QEMU, SSH provisioning
   url: https://github.com/89jobrien/minibox
@@ -3423,7 +3479,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 6036
+  downloads: 6054
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -4368,7 +4424,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 667
+  downloads: 668
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -4390,7 +4446,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 734
+  downloads: 735
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -4423,7 +4479,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 922
+  downloads: 923
   recent_commits: []
 - name: sifter
   description: Evidence-driven portfolio triage for public repositories
