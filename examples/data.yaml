@@ -4,11 +4,13 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-31T11:10:31Z
+  pushed_at: 2026-12-31T23:10:24Z
   version: v0.4.0
   stars: null
   downloads: null
   recent_commits:
+  - message: 'chore: regenerate showcase [skip ci]'
+    date: 2026-12-31T23:10:22Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-31T11:10:29Z
   - message: 'chore: regenerate showcase [skip ci]'
@@ -27,8 +29,6 @@
     date: 2026-12-27T23:09:37Z
   - message: 'chore: regenerate showcase [skip ci]'
     date: 2026-12-27T11:11:07Z
-  - message: 'chore: regenerate showcase [skip ci]'
-    date: 2026-12-26T23:09:26Z
   readme: "# Open Source\n\nProjects I maintain or contribute to.\n\n_Generated 2026-08-18_\n\n| Project                                                                       | Kind          | Tags          | Description                                                                                                                                                                                            | Updated    |\n| ----------------------------------------------------------------------------- | ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |\n| [bazaar](https://github.com/89jobrien/bazaar)                                 | Repo          | —             | Claude Code plugin marketplace and showcase generator                                                                                                                                                  | 2026-08-17 |\n| [atelier](https://github.com/89jobrien/atelier)                               | Repo / Plugin | `plugins`     | Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse                                                                                                   | 2026-07-20 |\n| [orca-strait](https://github.com/89jobrien/orca-strait)                       | Repo / Plugin | `plugins`     | Parallel TDD sub-agent orchestrator for Rust workspaces                                                                                                                                                | 2026-06-08 |\n| [obfsck](https://github.com/89jobrien/obfsck)                                 | Repo / Crate  | `cli`         | Secret-detection and redaction CLI for pre-commit hooks                                                                                                             "
 - name: atelier
   description: Personal Claude Code dev workflow plugin — Rust gates, code review, CI, git safety, multi-repo pulse
@@ -135,7 +135,7 @@
   kinds:
   - GitHubRepo
   language: Rust
-  pushed_at: 2026-12-31T12:04:17Z
+  pushed_at: 2027-01-01T10:16:17Z
   version: v0.34.1
   stars: 1
   downloads: null
@@ -216,6 +216,235 @@
     - **Container exec** — `setns`-based exec with PTY support (`mbx exec -i`, or `--tty -i`);
       Linux (`native`) only
     - **Bridge
+- name: maid
+  description: File organiser CLI — sorts, converts, and routes files to Obsidian vaults
+  url: https://github.com/89jobrien/maid
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2027-01-01T07:39:15Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
+    date: 2026-12-14T20:02:13Z
+  - message: 'chore(deps): disable cargo version updates'
+    date: 2026-12-14T18:53:03Z
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:24:39Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:43:24Z
+  - message: 'fix(ci): grant checks:write to the dependency audit job (#8)'
+    date: 2026-12-11T16:26:01Z
+  - message: 'fix: green main CI (journal test ordering, serde_json advisories) (#6)'
+    date: 2026-12-11T16:18:04Z
+  - message: 'chore(deps): bump actions/checkout from 4 to 7 (#5)'
+    date: 2026-12-11T15:57:01Z
+  - message: 'chore(deps): bump dirs from 6.0.0 to 7.0.0 (#2)'
+    date: 2026-12-11T15:56:33Z
+  - message: Merge branch feat/project-maid-toml
+    date: 2026-11-17T21:54:33Z
+  - message: 'chore(release): bump filemaid to 0.2.0'
+    date: 2026-11-17T21:54:31Z
+  readme: |-
+    # maid
+
+    A clean, fast CLI tool that organises files in a directory by sorting them into
+    subfolders based on their file type. Built with Rust.
+
+    ```text
+    Downloads/
+    ├── invoice.pdf
+    ├── photo.jpg
+    ├── notes.txt
+    └── script.py
+            ↓  maid run
+    Downloads/
+    ├── documents/
+    │   ├── invoice.pdf
+    │   └── notes.txt
+    ├── images/
+    │   └── photo.jpg
+    └── code/
+        └── script.py
+    ```
+
+    ---
+
+    ## Features
+
+    - **Preview** — see exactly what would happen before any files are moved
+    - **Organise** — sort files into subfolders by type with a single command
+    - **Undo** — reverse the most recent run in a directory
+    - **Convert** — turn documents into markdown and archive the original
+    - **Quarantine** — route files that fail a secret scan out of the vault
+    - **Safe** — hidden files and subdirectories are never touched
+
+    ---
+
+    ## Installation
+
+    ### Prerequisites
+
+    - [Rust](https://www.rust-lang.org/tools/install) (1.88 or higher — the crate
+      uses edition 2024 and a let-chain, stable since 1.88. CI verifies this floor.)
+
+    ### Build from source
+
+    ```bash
+    git clone https://github.com/89jobrien/maid.git
+    cd maid
+    cargo install --path .
+    ```
+
+    After installation, `maid` is available from anywhere in your terminal.
+
+    ### Optional external tools
+
+    Maid shells out to these when your config asks for them. All are optional and
+    detected at call time — if one is missing, the affected step is skipped and a
+    warning is printed.
+
+    | Tool            | Used for                                   |
+    | --------------- | ------------------------------------------ |
+    | `pandoc`        | Document → markdown conversion             |
+    | `marker_single` | OCR-heavy documents → markdown (PDF/image) |
+    | `mutool`        | Fast text extraction from PDFs             |
+    | `obfsck`        | Secret scan gating `.md`/`.mdx` and output |
+
+    ### Secret scanning
+
+    `.md`/`.mdx` files and converted output are scanned with
+    `obfsck redact --audit` before being filed. Maid
+- name: 89jobrien.github.io
+  description: Personal site
+  url: https://github.com/89jobrien/89jobrien.github.io
+  kinds:
+  - GitHubRepo
+  language: HTML
+  pushed_at: 2027-01-01T06:45:04Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore: sync showcase from bazaar'
+    date: 2027-01-01T06:45:03Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-31T06:45:54Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-30T06:44:27Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-29T06:44:43Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-28T06:52:45Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-27T06:41:09Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-26T06:41:39Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-25T06:43:26Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-24T06:44:06Z
+  - message: 'chore: sync showcase from bazaar'
+    date: 2026-12-23T06:43:00Z
+- name: testes
+  description: Rust testing declarations, reusable harnesses, and execution evidence for seven-dimensional testing and mutation analysis.
+  url: https://github.com/89jobrien/testes
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2027-01-01T03:15:27Z
+  version: null
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
+    date: 2026-12-14T20:03:08Z
+  - message: 'chore(deps): disable cargo version updates'
+    date: 2026-12-14T18:53:54Z
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:37:31Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:54:16Z
+  - message: 'docs: add workspace and crate READMEs and sync status docs (#11)'
+    date: 2026-12-11T15:56:26Z
+  - message: 'merge: wave 1 (#2, #3, #5, #6, #7) fuzz!, prove!, integration!, regression!, mutate!'
+    date: 2026-11-24T18:12:57Z
+  - message: 'merge: issue #7 mutate! macro'
+    date: 2026-11-24T18:10:24Z
+  - message: 'merge: issue #6 regression! macro'
+    date: 2026-11-24T18:09:31Z
+  - message: 'merge: issue #5 integration! macro'
+    date: 2026-11-24T18:09:22Z
+  - message: 'merge: issue #3 prove! model-check macro'
+    date: 2026-11-24T18:09:21Z
+  readme: "# testes\n\nRust testing declarations, native harnesses, and execution evidence for eight test dimensions: unit, property, fuzz, model check, conformance, integration, regression, and mutation.\n\ntestes is not a test runner. It lets a project state a verification claim, runs it through the native Rust test machinery or a port, and records what was actually executed. A deferral, an unavailable capability, or an unimplemented backend is reported as not executed, never as a pass.\n\n## Workspace\n\n| Crate                                                | Dimension               | Macro          | Status                                                               |\n| ---------------------------------------------------- | ----------------------- | -------------- | -------------------------------------------------------------------- |\n| [`testes-core`](testes-core/README.md)               | Shared types and traits | none           | Declaration, evidence, and policy types; ports                       |\n| [`testes-unit`](testes-unit/README.md)               | Unit                    | `unit!`        | Implemented                                                          |\n| [`testes-property`](testes-property/README.md)       | Property                | `property!`    | Implemented (Proptest)                                               |\n| [`testes-fuzz`](testes-fuzz/README.md)               | Fuzz                    | `fuzz!`        | Implemented as an in-process seed-corpus runner; not coverage-guided |\n| [`testes-model-check`](testes-model-check/README.md) | Model check             | `prove!`       | Implemented as a `ModelCheckBackend` port; no verifier bundled       |\n| [`testes-conformance`](testes-conformance/README.md) | Conformance             | `conformance!` | Not implemented                                                      |\n| [`testes-integration`](testes-integration/README.md) | Integration             | `integration!` | Implemented                           "
+- name: braid
+  description: Personal agent platform — Rust workspace
+  url: https://github.com/89jobrien/braid
+  kinds:
+  - GitHubRepo
+  language: Rust
+  pushed_at: 2027-01-01T01:57:54Z
+  version: v0.3.0
+  stars: null
+  downloads: null
+  recent_commits:
+  - message: 'feat(braid-cli): add --version flag to braid CLI (#46)'
+    date: 2026-12-14T21:34:44Z
+  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
+    date: 2026-12-14T20:04:02Z
+  - message: 'chore(deps): disable cargo version updates'
+    date: 2026-12-14T18:54:47Z
+  - message: 'chore(automation): add reusable workflow caller stubs'
+    date: 2026-12-11T17:20:37Z
+  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
+    date: 2026-12-11T16:38:03Z
+  - message: 'chore: integrate crates.io release preparation'
+    date: 2026-08-26T19:08:31Z
+  - message: 'chore(release): prepare crates for 0.3.0'
+    date: 2026-08-26T19:01:04Z
+  - message: 'feat: add Nushell completion generation'
+    date: 2026-08-05T18:09:52Z
+  - message: 'fix: scope unwrap_used clippy lint to non-test code in braid'
+    date: 2026-07-22T08:45:29Z
+  - message: 'feat(braid-tui): split monolithic app.rs into focused modules + harness UI'
+    date: 2026-07-14T01:38:48Z
+  readme: |
+    # Braid
+
+    Rust-first workspace for the Braid personal agent platform.
+
+    ## Crates
+
+    **Phase 1 — Core**
+    - `braid-model`: canonical domain types (messages, tool calls, transcripts, context)
+    - `braid-ports`: inner-ring port traits (`Provider`, `ToolExecutor`, `EventSink`, `SessionStorage`, `ContextProvider`)
+    - `braid-core`: runtime engine (`Engine<P, T, S, R, C>`), `SimpleLoopPlanner`, tool registry
+    - `braid-providers`: provider adapters (`MockProvider`, `OpenAiProvider`)
+    - `braid-cli`: thin operator entrypoint for local runs
+
+    **Phase 2 — Safety**
+    - `braid-redact`: `RedactionPipeline` with ordered rule chain (secrets, env vars, home paths)
+    - `braid-hooks`: `HookedExecutor` wrapping any `ToolExecutor` with pre/post hook gating
+    - `braid-mcp`: MCP server over stdio (JSON-RPC), tool registration and dispatch
+    - `braid-observe`: session event store; persists `Event` stream to disk
+
+    **Phase 3 — Context**
+    - `braid-context`: context assembly from `DoobSource` (todos) and `RepoSource` (git diff/log); two-stage compaction (staleness filter + token budget with rolling LLM summarization); injected into engine at session start via `ContextProvider` port
+
+    **UI**
+    - `braid-tui`: multi-pane session inspector (Ratatui)
+
+    ## Docs
+
+    - [Planning Docs](./docs/planning/README.md)
+    - [Workspace Overview](./docs/architecture/workspace-overview.md)
+    - [Braid](./docs/planning/Braid.md)
+    - [Braid - Rust Workspace Blueprint](./docs/planning/Braid%20-%20Rust%20Workspace%20Blueprint.md)
+    - [Braid - Rust Workspace Spec](./docs/planning/Braid%20-%20Rust%20Workspace%20Spec.md)
+    - [Braid - Crate Implementation Checklist](./docs/planning/Braid%20-%20Crate%20Implementation%20Checklist.md)
 - name: .github
   description: Default community templates (issues, PRs) for 89jobrien repositories
   url: https://github.com/89jobrien/.github
@@ -273,37 +502,6 @@
     - `dependabot-auto-merge.yml` — auto-merges dependabot patch/minor PRs once checks pass (majors stay manual)
     - `dependency-review.yml` — fails PRs introducing known-vulnerable dependencies
     - `cargo-audit.yml` — runs `cargo audit` against the caller's `Cargo.lock`
-- name: 89jobrien.github.io
-  description: Personal site
-  url: https://github.com/89jobrien/89jobrien.github.io
-  kinds:
-  - GitHubRepo
-  language: HTML
-  pushed_at: 2026-12-31T06:45:55Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-31T06:45:54Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-30T06:44:27Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-29T06:44:43Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-28T06:52:45Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-27T06:41:09Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-26T06:41:39Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-25T06:43:26Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-24T06:44:06Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-23T06:43:00Z
-  - message: 'chore: sync showcase from bazaar'
-    date: 2026-12-22T06:43:33Z
 - name: coursers
   description: Claude Code hook — blocks anti-pattern CLI commands and tracks failures
   url: https://github.com/89jobrien/coursers
@@ -1276,7 +1474,7 @@
   pushed_at: 2026-12-14T21:45:36.791671Z
   version: 0.3.1
   stars: null
-  downloads: 215
+  downloads: 216
   recent_commits: []
 - name: slash-lang
   description: Parser and AST for the slash-command language
@@ -1287,7 +1485,7 @@
   pushed_at: 2026-12-14T21:45:33.364346Z
   version: 0.3.1
   stars: null
-  downloads: 575
+  downloads: 576
   recent_commits: []
 - name: slash
   description: Command orchestration language for AI agents — slash-command parser and executor in Rust
@@ -1368,71 +1566,6 @@
     | `camelCase`                    | Medium   |
     | `kebab-case` / plain lowercase | Low      |
     | `snake_
-- name: braid
-  description: Personal agent platform — Rust workspace
-  url: https://github.com/89jobrien/braid
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-14T21:34:46Z
-  version: v0.3.0
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'feat(braid-cli): add --version flag to braid CLI (#46)'
-    date: 2026-12-14T21:34:44Z
-  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
-    date: 2026-12-14T20:04:02Z
-  - message: 'chore(deps): disable cargo version updates'
-    date: 2026-12-14T18:54:47Z
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:20:37Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:38:03Z
-  - message: 'chore: integrate crates.io release preparation'
-    date: 2026-08-26T19:08:31Z
-  - message: 'chore(release): prepare crates for 0.3.0'
-    date: 2026-08-26T19:01:04Z
-  - message: 'feat: add Nushell completion generation'
-    date: 2026-08-05T18:09:52Z
-  - message: 'fix: scope unwrap_used clippy lint to non-test code in braid'
-    date: 2026-07-22T08:45:29Z
-  - message: 'feat(braid-tui): split monolithic app.rs into focused modules + harness UI'
-    date: 2026-07-14T01:38:48Z
-  readme: |
-    # Braid
-
-    Rust-first workspace for the Braid personal agent platform.
-
-    ## Crates
-
-    **Phase 1 — Core**
-    - `braid-model`: canonical domain types (messages, tool calls, transcripts, context)
-    - `braid-ports`: inner-ring port traits (`Provider`, `ToolExecutor`, `EventSink`, `SessionStorage`, `ContextProvider`)
-    - `braid-core`: runtime engine (`Engine<P, T, S, R, C>`), `SimpleLoopPlanner`, tool registry
-    - `braid-providers`: provider adapters (`MockProvider`, `OpenAiProvider`)
-    - `braid-cli`: thin operator entrypoint for local runs
-
-    **Phase 2 — Safety**
-    - `braid-redact`: `RedactionPipeline` with ordered rule chain (secrets, env vars, home paths)
-    - `braid-hooks`: `HookedExecutor` wrapping any `ToolExecutor` with pre/post hook gating
-    - `braid-mcp`: MCP server over stdio (JSON-RPC), tool registration and dispatch
-    - `braid-observe`: session event store; persists `Event` stream to disk
-
-    **Phase 3 — Context**
-    - `braid-context`: context assembly from `DoobSource` (todos) and `RepoSource` (git diff/log); two-stage compaction (staleness filter + token budget with rolling LLM summarization); injected into engine at session start via `ContextProvider` port
-
-    **UI**
-    - `braid-tui`: multi-pane session inspector (Ratatui)
-
-    ## Docs
-
-    - [Planning Docs](./docs/planning/README.md)
-    - [Workspace Overview](./docs/architecture/workspace-overview.md)
-    - [Braid](./docs/planning/Braid.md)
-    - [Braid - Rust Workspace Blueprint](./docs/planning/Braid%20-%20Rust%20Workspace%20Blueprint.md)
-    - [Braid - Rust Workspace Spec](./docs/planning/Braid%20-%20Rust%20Workspace%20Spec.md)
-    - [Braid - Crate Implementation Checklist](./docs/planning/Braid%20-%20Crate%20Implementation%20Checklist.md)
 - name: sitex
   description: 'Personal site: project write-ups and blog, built with Zola from a zk notebook'
   url: https://github.com/89jobrien/sitex
@@ -1608,38 +1741,6 @@
 
     ```powershell
     # Windows — PowerShell
-- name: testes
-  description: Rust testing declarations, reusable harnesses, and execution evidence for seven-dimensional testing and mutation analysis.
-  url: https://github.com/89jobrien/testes
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-14T20:22:29Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
-    date: 2026-12-14T20:03:08Z
-  - message: 'chore(deps): disable cargo version updates'
-    date: 2026-12-14T18:53:54Z
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:37:31Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:54:16Z
-  - message: 'docs: add workspace and crate READMEs and sync status docs (#11)'
-    date: 2026-12-11T15:56:26Z
-  - message: 'merge: wave 1 (#2, #3, #5, #6, #7) fuzz!, prove!, integration!, regression!, mutate!'
-    date: 2026-11-24T18:12:57Z
-  - message: 'merge: issue #7 mutate! macro'
-    date: 2026-11-24T18:10:24Z
-  - message: 'merge: issue #6 regression! macro'
-    date: 2026-11-24T18:09:31Z
-  - message: 'merge: issue #5 integration! macro'
-    date: 2026-11-24T18:09:22Z
-  - message: 'merge: issue #3 prove! model-check macro'
-    date: 2026-11-24T18:09:21Z
-  readme: "# testes\n\nRust testing declarations, native harnesses, and execution evidence for eight test dimensions: unit, property, fuzz, model check, conformance, integration, regression, and mutation.\n\ntestes is not a test runner. It lets a project state a verification claim, runs it through the native Rust test machinery or a port, and records what was actually executed. A deferral, an unavailable capability, or an unimplemented backend is reported as not executed, never as a pass.\n\n## Workspace\n\n| Crate                                                | Dimension               | Macro          | Status                                                               |\n| ---------------------------------------------------- | ----------------------- | -------------- | -------------------------------------------------------------------- |\n| [`testes-core`](testes-core/README.md)               | Shared types and traits | none           | Declaration, evidence, and policy types; ports                       |\n| [`testes-unit`](testes-unit/README.md)               | Unit                    | `unit!`        | Implemented                                                          |\n| [`testes-property`](testes-property/README.md)       | Property                | `property!`    | Implemented (Proptest)                                               |\n| [`testes-fuzz`](testes-fuzz/README.md)               | Fuzz                    | `fuzz!`        | Implemented as an in-process seed-corpus runner; not coverage-guided |\n| [`testes-model-check`](testes-model-check/README.md) | Model check             | `prove!`       | Implemented as a `ModelCheckBackend` port; no verifier bundled       |\n| [`testes-conformance`](testes-conformance/README.md) | Conformance             | `conformance!` | Not implemented                                                      |\n| [`testes-integration`](testes-integration/README.md) | Integration             | `integration!` | Implemented                           "
 - name: sparkfile
   description: YAML-backed project scaffolder
   url: https://github.com/89jobrien/sparkfile
@@ -3312,107 +3413,6 @@
   - message: 'feat(cli): add config validate subcommand and expand test coverage'
     date: 2026-11-19T19:20:47Z
   readme: "# hooklings\n\nYAML-driven developer preflight checks via [crux](https://github.com/89jobrien/crux) pipelines.\n\n## Install\n\n```bash\ncargo install --path crates/hooklings\n```\n\n## Usage\n\n```bash\nhooklings preflight              # run all checks, emit JSON + markdown table\nhooklings preflight --emit table # markdown table only\nhooklings check detect_shell     # run a single check\nhooklings config show            # print merged config\nhooklings record <path>...       # record paths an agent harness just touched\nhooklings checkpoint             # commit everything recorded since the last one\nhooklings status                 # show the recorded checkpoint state\n```\n\n## Checkpoint\n\nCoalesced commits for agent-driven edits. A harness records each path it touches\nwhile it works; nothing is committed at that point. At a turn boundary, one\ncheckpoint commit collects everything recorded since the last commit, so a\nfive-file refactor lands as one coherent commit instead of five broken ones.\n\n```toml\n# .hooklings.toml — opt-in per repo\n[checkpoint]\nenabled = true\n```\n\n```bash\nhooklings record src/a.rs src/b.rs   # or: hooklings record --stdin < hook.json\nhooklings checkpoint --dry-run       # preview without committing\nhooklings checkpoint                 # commit\n```\n\nCommits carry an inferred Conventional Commit subject plus a per-file stat body:\n\n```text\nfeat(src): add 2 files\n\nFiles:\n  A src/alpha.rs  +1 -0\n  M src/beta.rs   +8 -2\n\nCoalesced checkpoint: 14 edit(s) since 2026-10-02T21:37:00Z.\n```\n\nType inference is deliberately conservative. A single-file changeset classifies by\nthat file's role (tests, docs, manifests, lockfiles); all-added becomes `feat`,\nall-removed or renamed becomes `refactor`. Everything else is `chore`. `fix` is\n**never** inferred, because nothing in a diff distinguishes a repair from any other\nedit — pass `--type fix --message \"fix(parser): handle empty input\"` when it matters.\n\n### Guardrails\n\nA checkpoint refuses rather than guesses:\n\n| Refusal    "
-- name: maid
-  description: File organiser CLI — sorts, converts, and routes files to Obsidian vaults
-  url: https://github.com/89jobrien/maid
-  kinds:
-  - GitHubRepo
-  language: Rust
-  pushed_at: 2026-12-14T20:03:15Z
-  version: null
-  stars: null
-  downloads: null
-  recent_commits:
-  - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
-    date: 2026-12-14T20:02:13Z
-  - message: 'chore(deps): disable cargo version updates'
-    date: 2026-12-14T18:53:03Z
-  - message: 'chore(automation): add reusable workflow caller stubs'
-    date: 2026-12-11T17:24:39Z
-  - message: 'chore(templates): add issue forms, PR template, and repo meta files'
-    date: 2026-12-11T16:43:24Z
-  - message: 'fix(ci): grant checks:write to the dependency audit job (#8)'
-    date: 2026-12-11T16:26:01Z
-  - message: 'fix: green main CI (journal test ordering, serde_json advisories) (#6)'
-    date: 2026-12-11T16:18:04Z
-  - message: 'chore(deps): bump actions/checkout from 4 to 7 (#5)'
-    date: 2026-12-11T15:57:01Z
-  - message: 'chore(deps): bump dirs from 6.0.0 to 7.0.0 (#2)'
-    date: 2026-12-11T15:56:33Z
-  - message: Merge branch feat/project-maid-toml
-    date: 2026-11-17T21:54:33Z
-  - message: 'chore(release): bump filemaid to 0.2.0'
-    date: 2026-11-17T21:54:31Z
-  readme: |-
-    # maid
-
-    A clean, fast CLI tool that organises files in a directory by sorting them into
-    subfolders based on their file type. Built with Rust.
-
-    ```text
-    Downloads/
-    ├── invoice.pdf
-    ├── photo.jpg
-    ├── notes.txt
-    └── script.py
-            ↓  maid run
-    Downloads/
-    ├── documents/
-    │   ├── invoice.pdf
-    │   └── notes.txt
-    ├── images/
-    │   └── photo.jpg
-    └── code/
-        └── script.py
-    ```
-
-    ---
-
-    ## Features
-
-    - **Preview** — see exactly what would happen before any files are moved
-    - **Organise** — sort files into subfolders by type with a single command
-    - **Undo** — reverse the most recent run in a directory
-    - **Convert** — turn documents into markdown and archive the original
-    - **Quarantine** — route files that fail a secret scan out of the vault
-    - **Safe** — hidden files and subdirectories are never touched
-
-    ---
-
-    ## Installation
-
-    ### Prerequisites
-
-    - [Rust](https://www.rust-lang.org/tools/install) (1.88 or higher — the crate
-      uses edition 2024 and a let-chain, stable since 1.88. CI verifies this floor.)
-
-    ### Build from source
-
-    ```bash
-    git clone https://github.com/89jobrien/maid.git
-    cd maid
-    cargo install --path .
-    ```
-
-    After installation, `maid` is available from anywhere in your terminal.
-
-    ### Optional external tools
-
-    Maid shells out to these when your config asks for them. All are optional and
-    detected at call time — if one is missing, the affected step is skipped and a
-    warning is printed.
-
-    | Tool            | Used for                                   |
-    | --------------- | ------------------------------------------ |
-    | `pandoc`        | Document → markdown conversion             |
-    | `marker_single` | OCR-heavy documents → markdown (PDF/image) |
-    | `mutool`        | Fast text extraction from PDFs             |
-    | `obfsck`        | Secret scan gating `.md`/`.mdx` and output |
-
-    ### Secret scanning
-
-    `.md`/`.mdx` files and converted output are scanned with
-    `obfsck redact --audit` before being filed. Maid
 - name: slashcrux
   description: Shared vocabulary types for the Slash and Crux agentic Rust ecosystem
   url: https://github.com/89jobrien/slashcrux
@@ -3423,7 +3423,7 @@
   pushed_at: 2026-12-14T20:02:35Z
   version: 0.1.2
   stars: null
-  downloads: 6025
+  downloads: 6036
   recent_commits:
   - message: 'chore(deps): throttle github-actions dependabot to monthly grouped'
     date: 2026-12-14T20:02:35Z
@@ -4335,7 +4335,7 @@
   pushed_at: 2026-10-21T15:11:14.640357Z
   version: 0.5.0
   stars: null
-  downloads: 161
+  downloads: 162
   recent_commits: []
 - name: crux-task
   description: Project task management for crux
@@ -4368,7 +4368,7 @@
   pushed_at: 2026-10-21T15:10:33.227638Z
   version: 0.5.0
   stars: null
-  downloads: 665
+  downloads: 667
   recent_commits: []
 - name: crux-derive
   description: Proc macros for the crux agentic DSL
@@ -4390,7 +4390,7 @@
   pushed_at: 2026-10-21T15:10:15.307838Z
   version: 0.5.0
   stars: null
-  downloads: 732
+  downloads: 734
   recent_commits: []
 - name: crux-schema
   description: Runtime-independent trace schema and combinators for Crux
@@ -4401,7 +4401,7 @@
   pushed_at: 2026-10-21T15:10:07.640171Z
   version: 0.5.0
   stars: null
-  downloads: 384
+  downloads: 385
   recent_commits: []
 - name: crux-model
   description: Canonical model ID types and provider-specific parsers for crux
@@ -4423,7 +4423,7 @@
   pushed_at: 2026-10-21T15:09:52.246550Z
   version: 0.5.0
   stars: null
-  downloads: 919
+  downloads: 922
   recent_commits: []
 - name: sifter
   description: Evidence-driven portfolio triage for public repositories
@@ -5402,7 +5402,7 @@
   pushed_at: 2026-09-18T03:10:36.702440Z
   version: 0.1.1
   stars: null
-  downloads: 337
+  downloads: 340
   recent_commits: []
 - name: looprs-cli
   description: 'looprs binary: interactive REPL and scriptable entrypoint'
